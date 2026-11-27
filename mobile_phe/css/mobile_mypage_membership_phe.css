@@ -1,0 +1,114 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color: #000 }
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+
+/* 페이지 이동 버튼 */
+section {margin-bottom: 30px;}
+.btn {margin-top: 40px; width: 100%;}
+.btn ul {display: flex; justify-content: space-around; text-align: center;}
+.btn::after {content: ""; width: 90%; height: 2px; background: lightgray;
+            display: block; margin: 20px auto;}
+
+
+/* 나의 등급 표시 */
+
+/* 등급 아이콘 나열 */
+.level {width: 100%;}
+.level .icon {width: 90%; 
+           margin: 0 auto; 
+           display: flex;
+           justify-content: space-around;} 
+.level .icon img {width: 25px; height: 25px; }
+.level .icon img.gold {width: 40px; height: auto;
+                       position: relative; bottom: 10px;}
+
+/* 그라데이션 막대 */
+.level .line {width: 90%;margin: 0 auto;
+    position: relative;}                       
+.level .line img {width: 100%; height: 25px; 
+                  margin: 0 auto; 
+                  display: block;} 
+   
+.level .line .p1 {position: absolute; top: 0; right: 10px;
+                 color: #fff;
+                 font-weight: normal;
+                 font-size: 0.7rem;}  
+
+.level .line .ptxt {margin-left: auto;
+                    width: 70px;
+                    font-size: 0.8rem;}
+
+.level .line .pbox {width: 80px;
+                   background: #E8E8E8;
+                   margin-left: auto;
+                   font-size: 0.8rem;
+                   text-align: center;}
+
+
+/* 올해 현재까지 진행 상황 */
+.ing {width: 90%; margin-left: 20px;}
+.ing > p {font-size: 1.1rem; font-weight: bold;
+         margin-bottom: 20px;}
+.ing .ingbox {display: flex;}
+.ing .ingbox div {margin-right: 40px;}
+.ing .ingbox p {font-size: 0.8rem;
+                text-align: center;}
+
+.ing .ibox {background: #E8E8E8;
+            margin-top: 5px;}
+
+/* 나의 혜택 */
+.benefit {width: 90%; margin: 0 auto; }
+.benefit p {font-size: 1.1rem; font-weight: bold;
+           margin-bottom: 5px;}
+.benefit ul {border: solid 1px #030066; 
+             width: 100%;
+            padding: 10px;
+            display:flex ; flex-wrap: wrap; align-items: center;}
+.benefit ul li {width: 50%;
+               display: flex;
+               margin-bottom: 10px;}
+
+.benefit ul li span {font-size: 0.8rem; width: 110px; height: 40px;
+                   
+                   display: inline-flex; align-items: center; }
+
+.benefit ul li div { width: 40px; height: 40px;
+                    text-align: center; 
+                    padding: 3px; 
+                    margin-right: 5px;}
+                    
+.benefit ul li div img {width: auto;}
+
+.btn2 {display: block;
+    margin: 30px auto;
+    text-align: center;
+    width: 130px; height: 25px;
+    border: 1px solid #030066;
+    color: #030066;
+    font-size: 0.9rem;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            

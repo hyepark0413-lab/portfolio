@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css" type="text/css" />
+   <link rel="stylesheet" href="css/reset.css">
+   <link rel="stylesheet" href="css/device.css"> 
+   <link rel="stylesheet" href="css/common.css"> 
+   
+</head>
+ 
+<body>
+
+<!-- ============================= 상단 ================================= -->
+<header class="header">
+  <div class="left">
+    <span>09 : 26</span>
+    <span>
+      <img src="img/icon_sun.png" alt="맑음">
+      <span>24ºC</span>
+    </span>
+  </div>
+
+  <div class="right">
+    <img src="img/icon_wifi.png" alt="와이파이">
+    <img src="img/icon_setting.png" alt="설정">
+  </div>
+</header>
+
+<!-- =============================== 컨트롤 박스 전체 =================================== -->
+<section class="control_box">
+  <!-- 왼쪽 패널 탭 -->
+  <ul class="left_panel">
+    <li>
+      <a href="home.html">
+        <img src="img/icon_tab_home.png" alt="홈">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="panel_active">
+      <a href="mode.html">
+        <img src="img/icon_tab_active_mode.png" alt="모드">
+        <span>Mode</span>
+      </a>
+    </li>
+    <li>
+      <a href="device.html">
+        <img src="img/icon_tab_device.png" alt="디바이스">
+        <span>Devices</span>
+      </a>
+    </li>
+    <li>
+      <a href="security.html">
+        <img src="img/icon_tab_security.png" alt="보안">
+        <span>Security</span>
+      </a>
+    </li>
+    <li>
+      <a href="energy.html">
+        <img src="img/icon_tab_energy.png" alt="전력사용량">
+        <span>Energy</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- 오른쪽 컨트롤 박스 -->
+  <section class="right_panel">
+    <div class="text"> 
+      <h2>Devices</h2>
+    </div>
+
+    <section class="device"> <!-- 전체 박스 정렬-->
+
+      <!-- ========================== Lighting 전체 ============================-->
+      <div class="lighting"> 
+        <h4>
+          <div><img src="img/icon_device_lighting.png" alt="조명"></div>
+          Lighting
+        </h4>
+
+        <!-- =========== lighting 박스 정렬용 ===============-->
+        <div class="lighting_flex">
+
+        <div class="light_box"> <!-- 천장 조명 박스 -->
+          <div class="light_title"> <!-- 조명 타이틀-->
+            <div><img src="img/icon_device_ceiling.png" alt="천장 조명"></div>
+            <h5>Ceiling Light</h5>
+            <div class="device_btn"><img src="img/device_btn_active.png" alt="조명 켜기"></div>
+          </div>
+
+          <div class="light_control"> <!-- 컨트롤 영역-->
+            <p>Brightness</p>
+
+            <div class="ceiling_bar bar">
+              <input 
+              type="range"
+              class="ceiling_range range"
+              min="0"
+              max="100"
+              value="70"
+              aria-label="조명 밝기"
+              >
+
+              <span class="ceiling_value value">70%</span>
+            </div>
+
+            <div class="color_temp"> <!-- 온도별 컬러-->
+              <p>Color Temp</p>
+              <div>
+                <button class="warm">Warm</button>
+                <button class="color_temp_active neutral">Neutral</button>
+                <button class="cool">Cool</button>
+              </div>
+            </div>
+
+          </div> <!-- 컨트롤 영역 종료-->
+        </div> <!-- 천장 조명 박스 종료-->
+
+
+        <div class="light_box"> <!-- 책상 조명 박스 -->
+          <div class="light_title"> <!-- 조명 타이틀-->
+            <div><img src="img/icon_device_lamp.png" alt="책상 조명"></div>
+            <h5>Desk Lamp</h5>
+            <div class="device_btn"><img src="img/device_btn_active.png" alt="조명 켜기"></div>
+          </div>
+
+          <div class="light_control"> <!-- 컨트롤 영역-->
+            <p>Brightness</p>
+
+            <div class="lamp_bar bar">
+              <input 
+              type="range"
+              class="lamp_range range"
+              min="0"
+              max="100"
+              value="40"
+              aria-label="조명 밝기"
+              >
+
+              <span class="lamp_value value">40%</span>
+            </div>
+
+            <div class="color_temp"> <!-- 온도별 컬러-->
+              <p>Color Temp</p>
+              <div>
+                <button class="color_temp_active warm">Warm</button>
+                <button class="neutral">Neutral</button>
+                <button class="cool">Cool</button>
+              </div>
+            </div>
+
+          </div> <!-- 컨트롤 영역 종료-->
+        </div> <!-- 책상 조명 박스 종료-->
+        
+        </div> 
+        <!-- =============== lighting 박스 정렬용 종료 ================-->
+
+      </div>
+     <!-- ========================== Lighting 전체 종료 ============================-->
+
+    <!-- ========================== Climate 전체 ============================-->
+     <div class="lighting"> 
+        <h4>
+          <div><img src="img/icon_device_climate.png" alt="에어컨,공기청정기"></div>
+          Climate
+        </h4>
+
+        <!-- =========== climate 박스 정렬용 ===============-->
+        <div class="lighting_flex">
+
+        <div class="light_box"> <!-- 에어컨 박스 -->
+          <div class="light_title"> <!-- 에어컨 타이틀-->
+            <div><img src="img/icon_device_air.png" alt="에어컨"></div>
+            <h5>Air conditioner</h5>
+            <div class="device_btn"><img src="img/device_btn_active.png" alt="조명 켜기"></div>
+          </div>
+
+          <!-- 컨트롤 영역-->
+           <div class="air_control">
+             <div><img src="img/icon_minus_square.png" alt="온도 감소"></div>
+             <span>24ºC</span>
+             <div><img src="img/icon_plus_square.png" alt="온도 증가"></div>
+           </div>
+
+           <div class="color_temp"> <!-- 풍량 조절-->
+              <p>Fan</p>
+              <div>
+                <button class="fan_active">Auto</button>
+                <button>Low</button>
+                <button>Med</button>
+                <button>High</button>
+              </div>
+            </div>
+          <!-- 컨트롤 영역 종료-->
+
+        </div> <!-- 에어컨 박스 종료-->
+
+
+        <div class="light_box"> <!-- 공기청정기 박스 -->
+          <div class="light_title"> <!-- 공기청정기 타이틀-->
+            <div><img src="img/icon_device_purifier.png" alt="공기청정기"></div>
+            <h5>Air Purifier</h5>
+            <div class="device_btn"><img src="img/device_btn_active.png" alt="조명 켜기"></div>
+          </div>
+
+          <!-- 컨트롤 영역-->
+           <div class="purifier_control">
+            <div>
+              <p>Air Quality</p>
+              <span>Good</span>
+            </div>
+
+            <div>
+              <p>PM2.5</p>
+              <span>12 µg/m³</span>
+            </div>
+           </div>
+
+           <div class="divider"></div>
+
+           <div class="color_temp"> <!-- 모드-->
+              <p>Mode</p>
+              <div>
+                <button>Auto</button>
+                <button class="mode_active">Sleep</button>
+                <button>Turbo</button>
+              </div>
+            </div>
+          <!-- 컨트롤 영역 종료-->
+        </div> <!-- 공기청정기 박스 종료-->
+        
+        </div> 
+        <!-- =============== climate 박스 정렬용 종료 ================-->
+
+      </div>
+     <!-- ========================== Climate 전체 종료 ============================-->
+
+
+     <!-- ========================== Curtain 전체 ============================-->
+     <div class="lighting"> 
+        <h4>
+          <div><img src="img/icon_device_curtain.png" alt="커튼"></div>
+          Curtain
+        </h4>
+
+        <!-- =========== curtain 박스 정렬용 ===============-->
+        <div class="lighting_flex">
+
+        <div class="light_box curtain_box"> <!-- 커튼 박스 -->
+          <div class="light_title"> <!-- 커튼 타이틀-->
+            <div><img src="img/icon_device_sheer.png" alt="커튼"></div>
+            <h5>Sheer Curtain</h5>
+            <div class="device_btn"><img src="img/device_btn_active.png" alt="커튼 열기"></div>
+          </div>
+
+          <!-- 컨트롤 영역-->
+          <div class="light_control"> 
+            <div class="curtain_open">
+              <p>Open</p>
+              <p>Close</p>
+            </div>
+
+            <div class="sheer_bar bar">
+              <input 
+              type="range"
+              class="sheer_range range"
+              min="0"
+              max="100"
+              value="70"
+              aria-label="커튼 조절"
+              >
+
+              <span class="sheer_value value">70%</span>
+            </div>
+
+          </div>
+          <!-- 컨트롤 영역 종료-->
+
+        </div> <!-- 커튼 박스 종료-->
+
+
+        <div class="light_box curtain_box"> <!-- 암막 커튼 박스 -->
+          <div class="light_title"> <!-- 암막 커튼 타이틀-->
+            <div><img src="img/icon_device_black.png" alt="암막커튼"></div>
+            <h5>Blackout Curtain</h5>
+            <div class="device_btn"><img src="img/device_btn_active.png" alt="암막 커튼 열기"></div>
+          </div>
+
+          <!-- 컨트롤 영역-->
+          <div class="light_control"> 
+            <div class="curtain_open">
+              <p>Open</p>
+              <p>Close</p>
+            </div>
+
+            <div class="black_bar bar">
+              <input 
+              type="range"
+              class="black_range range"
+              min="0"
+              max="100"
+              value="10"
+              aria-label="암막 커튼 조절"
+              >
+
+              <span class="sheer_value value">70%</span>
+            </div>
+
+          </div>
+          <!-- 컨트롤 영역 종료-->
+        </div> <!-- 암막 커튼 박스 종료-->
+        
+        </div> 
+        <!-- =============== Curtain 박스 정렬용 종료 ================-->
+
+      </div>
+     <!-- ========================== Curtain 전체 종료 ============================-->
+
+    </section>
+
+
+
+   
+
+</section> <!-- 오른쪽 박스 종료-->
+
+</section> <!-- =============================== 컨트롤 박스 전체 종료 =================================== -->
+
+
+
+
+<script src="js/jquery-1.11.2.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/device.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

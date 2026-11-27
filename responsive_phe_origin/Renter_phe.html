@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css" type="text/css" />
+   <link rel="stylesheet" href="css/reset.css">
+   <link rel="stylesheet" href="css/Renter_phe.css">
+   
+  
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <div class="left-area">
+    <h1><img src="img/logo_header_tb.png" alt="로고"></h1>
+    <p class="txt">Experience the art <br> of <span>chocolate</span></p>
+    <div class="BTN"><a href="Rmain_phe.html">EXPLORE GODIVA</a></div>
+  </div>
+
+  <section class="contents">
+
+    <article>
+      <a href="Rmain_phe.html#about" class="link"></a>
+      <h2>About Godiva</h2>
+      <video muted playsinline preload="none" poster="img/category-about.jpg">
+        <source src="video/chocolate_drop.mp4" type="video/mp4">
+      </video>
+      <div></div>
+      <h3>About Godiva</h3>
+      <p>A legacy of Belgian craftsmanship, where every piece tells a story of passion and refinement.</p>
+    </article>
+
+    <article>
+      <a href="Rlist_all_phe.html" class="link"></a>
+      <h2>Shopping</h2>
+      <video muted playsinline preload="none" poster="img/category-shop.jpg">
+        <source src="video/icecream.mp4" type="video/mp4">
+      </video>
+      <div></div>
+      <h3>Shopping</h3>
+      <p>Discover a curated selection of signature chocolates crafted for every moment.</p>
+    </article>
+
+    <article>
+      <a href="Rmain_phe.html#gift" class="link"></a>
+      <h2>Gift</h2>
+      <video muted playsinline preload="none" poster="img/category-gift.jpg">
+        <source src="video/gift.mp4" type="video/mp4">
+      </video>
+      <div></div>
+      <h3>Gift</h3>
+      <p>Thoughtfully crafted gifts to turn every <br> occasion into something unforgettable.</p>
+    </article>
+
+    <article>
+      <a href="https://godivabakery.kr/" class="link"></a>
+      <h2>Bakery</h2>
+      <video muted playsinline preload="none" poster="img/category-bakery.jpg">
+        <source src="video/cake.mp4" type="video/mp4">
+      </video>
+      <div></div>
+      <h3>Bakery</h3>
+      <p>Indulge in delicate pastries and desserts <br> made to elevate your everyday.</p>
+    </article>
+
+  </section>
+</div>
+
+<script>
+const articles = document.querySelectorAll("article");
+
+articles.forEach(article => {
+  const video = article.querySelector("video");
+
+  article.addEventListener("mouseenter", () => video.play());
+  article.addEventListener("mouseleave", () => {
+    video.pause();
+    video.currentTime = 0;
+  });
+});
+</script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+

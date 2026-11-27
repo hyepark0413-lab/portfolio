@@ -1,0 +1,436 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color: #000 }
+
+:root {
+  --color-back: #121418;
+  --color-tab: #BBBCC2;
+  --color-point: #8AB181;
+}
+
+
+/* ====================================== 오른쪽 패널 ========================================= */
+
+/* 집안 상태 */
+.status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+}
+
+/* 개별 박스 */
+.status li {
+  width: stretch;
+  height: 135px;
+  padding: 20px;
+  background:#2B2E32;
+  border: 2px solid #3F3F3F;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+
+}
+
+/* 아이콘 */
+.status li div:first-child {
+  align-self: self-start;
+}
+
+/* 텍스트 */
+.status_text {
+  width: fit-content;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 수치 */
+.status_text p:nth-child(2) {
+  font-size: 24px;
+  font-weight: 500;
+}
+
+/* 상태 */
+.status_text p:nth-child(3) {
+  font-size: 13px;
+  font-weight: 300;
+}
+
+/* 상태 글씨 앞 점 */
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50px;
+  background: var(--color-point);
+  margin-right: 5px;
+}
+
+/* quick & alert 정렬 */
+.quick_alert_wrapper {
+  display: flex;
+  gap: 15px;
+}
+
+/* =========================== 퀵모드 ================================== */
+/* 퀵모드 전체 */
+.quick {
+  width: 65%;
+  height: 337px;
+  background: #14181A;
+  border: 1px solid #2D2D2D;
+  border-radius: 10px;
+  margin-top: 15px;
+  padding: 10px 15px 15px;
+}
+
+.quick h3 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* 퀵모드 탭 & 평면도 정렬 */
+.quick_floor_wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  padding: 0 15px;
+}
+
+/* 퀵모드 왼쪽 탭 */
+.quick_tab {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 퀵모드 개별 버튼 */
+/* 활성화 버튼 */
+.quick_active {
+  background: var(--color-point)!important;
+}
+
+.quick_tab li {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 190px;
+  height: 60px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #2B2E32;
+}
+
+.quick_tab li span {
+  font-weight: 500;
+}
+
+.quick_tab li:last-child img{
+  width: 30px;
+}
+
+/* 평면도 */
+.floor_plan {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #1c2023;
+}
+
+.floor_plan > img {
+  display: block;
+  width: 98%;
+  transition:
+    filter 0.3s,
+    opacity 0.3s;
+}
+
+/* 공간 상태 */
+.floor_plan .room_tag {
+  position: absolute;
+  width: 105px;
+  height: 48px;
+  margin: 0;
+  padding: 7px 8px 7px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 2px;
+  background: rgba(36, 36, 35, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 7px;
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* 상태 문구 */
+.floor_plan .room_tag::after {
+  content: attr(data-status);
+  color: #aaa;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* 상태 점 */
+.floor_plan .dot2 {
+  position: absolute;
+  top: 50%;
+  left: 10px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #666;
+  transform: translateY(-50%);
+  transition:
+    background-color 0.25s,
+    box-shadow 0.25s;
+}
+
+/* 공간 위치 */
+.floor_plan .entrance {
+  top: 75px;
+  left: 90px;
+}
+
+.floor_plan .bedroom {
+  top: 40px;
+  right: 70px;
+}
+
+.floor_plan .bathroom {
+  bottom: 60px;
+  left: 25px;
+}
+
+.floor_plan .kitchen {
+  right: 65px;
+  bottom: 70px;
+}
+
+/* 일반 상태 */
+.floor_plan .status_normal .dot2 {
+  background: #8ab181;
+  box-shadow: 0 0 6px rgba(138, 177, 129, 0.65);
+}
+
+/* 모드 작동 상태 */
+.floor_plan .status_active .dot2 {
+  background: #f4b54d;
+  box-shadow: 0 0 6px rgba(244, 181, 77, 0.65);
+}
+
+/* 무드 상태 */
+.floor_plan .status_mood .dot2 {
+  background: #78b9aa;
+  box-shadow: 0 0 6px rgba(120, 185, 170, 0.65);
+}
+
+/* 꺼짐 */
+.floor_plan .status_off .dot2 {
+  background: #666;
+  box-shadow: none;
+}
+
+/* Home */
+.quick.mode_home .floor_plan > img {
+  filter: none;
+  opacity: 1;
+}
+
+/* Sleep */
+.quick.mode_sleep .floor_plan > img {
+  filter:
+    brightness(0.65)
+    saturate(0.7)
+    sepia(0.1);
+  opacity: 0.9;
+}
+
+/* Away */
+.quick.mode_away .floor_plan > img {
+  filter:
+    grayscale(0.8)
+    brightness(0.55);
+  opacity: 0.85;
+}
+
+/* Movie */
+.quick.mode_movie .floor_plan > img {
+  filter:
+    brightness(0.5)
+    saturate(0.75)
+    hue-rotate(20deg);
+  opacity: 0.85;
+}
+
+/* 모드별 active 버튼 */
+.quick.mode_home .quick_active {
+  background: #8ab181 !important;
+}
+
+.quick.mode_sleep .quick_active {
+  background: #666b73 !important;
+}
+
+.quick.mode_away .quick_active {
+  background: #8a6b35 !important;
+}
+
+.quick.mode_movie .quick_active {
+  background: #4f786f !important;
+}
+
+/* ======================== 알림 ======================== */
+.alert {
+  background: #2B2E32;
+  border: 1px solid #3F3F3F;
+  margin-top: 15px;
+  border-radius: 10px;
+  padding: 10px 15px 15px;
+  width: 35%;
+  height: 337px;
+}
+
+.alert h3 {
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* alert 리스트 전체 */
+.alert ul {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+  gap: 35px;
+}
+
+/* alert 개별 li */
+.alert ul li {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+/* 아이콘 */
+.alert_icon img {
+  width: 100%;
+  display: block;
+}
+
+/* 영어 텍스트 */
+.alert ul li p:first-child {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* 한글 텍스트 */
+.alert ul li p:last-child {
+  color: #9C9C9C;
+}
+
+/* 택배 감지 영어 텍스트 */
+.alert ul li:first-child p:first-child {
+  color: #F4B54D;
+}
+
+.alert ul li p:first-child {
+  color: var(--color-point);
+}
+
+/* ============================= 자주 사용하는 기기 =============================== */
+.device {
+  background: #14181A;
+  border: 1px solid #2D2D2D;
+  border-radius: 10px;
+  margin-top: 15px;
+  display: flex;
+  gap: 100px;
+  align-items: center;
+  padding: 8px;
+  padding-left: 80px;
+}
+
+.device h4 {
+  font-size: 14px;
+  color: #9C9C9C;
+  font-weight: 500;
+}
+
+/* 기기 리스트 전체 */
+.device ul {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex: 1;
+  align-items: center;
+}
+
+/* 개별 기기 */
+.device ul li {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 210px;
+  height: 54px;
+  background: #2B2E32;
+  border: 1px solid #2D2D2D;
+  border-radius: 10px;
+}
+
+/* 개별 기기 텍스트 */
+.device_status p:first-child {
+  font-size: 13px;
+  color: #9C9C9C;
+}
+
+.device_status p:last-child {
+  font-size: 12px;
+  color: var(--color-point);
+}
+
+.device_icon img {
+  width: 100%;
+  display: block;
+}
+
+/* 기기 컨트롤 버튼 */
+.device_btn {
+  display: flex;
+  gap: 15px;
+}
+
+/* 버튼 클릭 구분용 css */
+.quick_tab li,
+.device_btn img {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.quick_tab li:active,
+.device_btn img:active {
+  transform: scale(0.96);
+}
+
+.device_btn img.control_disabled {
+  opacity: 0.35;
+}
+
+.device_off .device_status p:last-child {
+  color: #777;
+}

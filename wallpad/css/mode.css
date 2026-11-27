@@ -1,0 +1,355 @@
+@charset "utf-8";
+
+*, *:after, *:before {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+:root {
+  --color-point: #95C991;
+}
+
+
+
+/* ====================================== 오른쪽 패널 ========================================= */
+.mode_routine_flex {
+  display: flex;
+  justify-content: space-between;
+  gap: 35px;
+}
+
+/* 모드 박스 전체 정렬 */
+.mode {
+  flex: 1;
+  min-width: 0;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 20px;
+  row-gap: 20px;
+}
+
+/* 개별 모드 박스 */
+.mode_box {
+  width: auto;
+  height: fit-content;
+  border-radius: 15px;
+  padding: 15px;
+}
+
+/* ============================= 모드 공통 스타일 =================================*/
+/* mode input radio */
+.mode_select {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* ============================= input radio 스타일 변경 ============================= */
+
+/* 모드별 라디오 색상 */
+.home_mode_box {
+  --mode-color: var(--color-point);
+}
+
+.sleep_mode_box {
+  --mode-color: #C3C4C8;
+}
+
+.away_mode_box {
+  --mode-color: #F6C76B;
+}
+
+.movie_mode_box {
+  --mode-color: #86C5AE;
+}
+
+/* input radio 공통 스타일 */
+.mode_box input[type="radio"] {
+  appearance: none;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+
+  border: 1px solid var(--mode-color);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 라디오 버튼 내부 원 */
+.mode_box input[type="radio"]::before {
+  content: "";
+
+  width: 12px;
+  height: 12px;
+
+  border-radius: 50%;
+  background: var(--mode-color);
+
+  transform: scale(0);
+}
+
+/* 선택됐을 때 내부 원 표시 */
+.mode_box input[type="radio"]:checked::before {
+  transform: scale(1);
+}
+
+
+
+/* 모드 제목 */
+.mode_title {
+  margin-right: auto;
+}
+
+.mode_title h3 {
+  font-size: 20px;
+  font-weight: 450;
+}
+
+.mode_title p {
+  font-weight: 300;
+  color: #9A9A9A;
+}
+
+/* ================================== 세부 기능 공통 스타일 ===========================*/
+/* 세부 기능 */
+.function {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* 일반 기능 박스 */
+.function > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 37px;
+  padding: 5px 13px;
+  background: #1b2022;
+  border-radius: 7px;
+}
+
+.function > li > p {
+  margin-right: auto;
+}
+
+/* 아이콘 */
+.function img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Curtain, Air 박스 */
+.function > .seperate {
+  height: auto;
+  padding: 0;
+  background: transparent;
+}
+
+/* Curtain, Air 정렬 */
+.seperate > ul {
+  display: flex;
+  width: 100%;
+  gap: 5px;
+}
+
+/* Curtain, Air 개별 박스 */
+.seperate > ul > li {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  height: 37px;
+  padding: 5px 13px;
+  background: #1b2022;
+  border-radius: 7px;
+}
+
+.seperate > ul > li > p {
+  margin-right: auto;
+}
+
+/* 텍스트 스타일 */
+.function li p,
+.function li span {
+  color: #9C9C9C;
+  font-size: 14px;
+}
+
+/* 포인트 컬러 텍스트 */
+.function > li:nth-child(3) span,
+.seperate li span {
+  color: var(--color-point);
+}
+
+/* ====================================== 개별 모드 스타일 ================================= */
+/* home 모드 */
+.home_mode_box {
+  background: #272D2D;
+  border: 1px solid #5B695C;
+}
+
+.home_mode_title h3 {
+  color: var(--color-point);
+}
+
+/* sleep 모드 */
+.sleep_mode_box {
+  background: #25292D;
+  border: 1px solid #3C3C3C;
+}
+
+.sleep_mode_title h3 {
+  color: #C3C4C8;
+}
+
+/* away 모드 */
+.away_mode_box {
+  background: #2A2A2A;
+  border: 1px solid #544B36;
+}
+
+.away_mode_title h3 {
+  color: #F6C76B;
+}
+
+/* movie 모드 */
+.movie_mode_box {
+  background: #262C2F;
+  border: 1px solid #3A4D4A;
+}
+
+.movie_mode_title h3 {
+  color: #86C5AE;
+}
+
+/* ============================= Active Routine===================================== */
+
+/* 구분선 */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: #404040;
+  margin: 20px 0 15px;
+}
+
+/* 전체 박스 */
+.routine_setting {
+  flex: 0 0 30%;
+  width: auto;
+  background: #25292D;
+  border: 1px solid #3C3C3C;
+  border-radius: 15px;
+  padding: 15px;
+}
+
+.routine_setting h3 {
+  font-size: 20px;
+  color: #C3C4C8;
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+/* 모드 종류 */
+.routine_title_box {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.routine_title_box div p {
+  font-size: 20px;
+  color: var(--color-point);
+}
+
+.routine_title_box div span {
+  color: #9A9A9A;
+}
+
+/* 적용될 변경사항 */
+.applied {
+  padding: 10px;
+}
+.applied h4 {
+  color: #BCBCBC;
+  font-weight: 400;
+  margin-bottom: 20px;
+}
+
+/* 세부 기능 편집 */
+.function_edit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.function_edit:last-child {
+  margin: 0;
+}
+
+/* 아이콘 */
+/* 체크 */
+.check img {
+  display: block;
+}
+
+/* 마이너스 플러스 */
+.function_edit_control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.function_edit_control img {
+  cursor: pointer;
+}
+
+.function_edit_control span {
+  width: 45px;
+  text-align: center;
+}
+
+/* 텍스트 */
+.function_edit p {
+  font-size: 14px;
+  color: #BCBCBC;
+}
+
+.function_edit span {
+  font-size: 14px;
+  color: #9A9A9A;
+}
+
+.function_edit span:not(.function_edit_control span) {
+  cursor: pointer;
+}
+
+/* 적용하기 버튼 */
+.routine_setting button {
+  display: block;
+  width: 330px;
+  height: 45px;
+  border-radius: 8px;
+  color: #262626;
+  font-size: 16px;
+  background: var(--color-point);
+  margin: 40px auto 0;
+  font-weight: 500;
+  cursor: pointer;
+}

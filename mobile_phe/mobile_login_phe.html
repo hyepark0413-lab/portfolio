@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="css/reset.css">
+   <link rel="stylesheet" href="css/mobile_main_phe.css">
+   <link rel="stylesheet" href="css/hamburger.css">
+   <link rel="stylesheet" href="css/mobile_login_phe.css">
+   
+   <script src="js/hamburger _sub.js"></script> 
+   <script src="js/login.js"></script> 
+</head>
+
+<body>
+
+<!-- 헤더 -->
+  <header class="second">
+    <p class="left_icon"><a href="#"><img src="img/icon_hamburger.png" alt="hamburger"></a></p>
+    <h1><a href="mobile_main_phe.html"><img src="img/logo_circle.png" alt="파크하얏트로고"></a></h1>
+
+    <nav class="right_icon">
+     <p><a href="#"><img src="img/icon_language.png" alt="language"></a></p>
+     <p class="arrow"><a href="#"><img src="img/icon_arrowdown.png" alt=""></a></p>
+     <p><a href="mobile_login_phe.html"><img src="img/icon_login.png" alt="login"></a></p>
+     </nav>
+  </header>
+    
+ <!-- 햄버거 메뉴 -->
+ <nav class="hammenu">
+  <button class="cross">&#735;</button>
+    <ul>
+      <li class="main"><a href="#">호텔/리조트<img src="img/icon_plus_line.png" alt="plus"></a>
+          <ul class="sub">
+            <li><a href="#">LUXURY</a></li>
+            <li><a href="#">LIFE STYLE</a></li>
+            <li><a href="#">INCLUSIVE</a></li>
+            <li><a href="#">CLASSIC</a></li>
+            <li><a href="#">ESSENTIAL</a></li>
+            <li><a href="#">국가/지역별 탐색</a></li>
+          </ul>
+      </li>
+
+      <li class="main"><a href="#">웰빙체험<img src="img/icon_plus_line.png" alt="plus"></a>
+          <ul class="sub">
+            <li><a href="#">발견</a></li>
+            <li><a href="#">컬렉티브</a></li>
+            <li><a href="#">스파</a></li>
+            <li><a href="#">치유</a></li>
+          </ul>
+      </li>
+
+      <li class="main"><a href="#">이벤트<img src="img/icon_plus_line.png" alt="plus"></a>
+          <ul class="sub">
+            <li><a href="#">프로모션</a></li>
+            <li><a href="#">미팅/컨벤션</a></li>
+            <li><a href="#">웨딩/축하</a></li>
+          </ul>
+      </li>
+      <li class="main"><a href="#">멤버십<img src="img/icon_plus_line.png" alt="plus"></a>
+          <ul class="sub">
+            <li><a href="#">등급별 혜택</a></li>
+            <li><a href="#">포인트 적립/사용</a></li>
+          </ul>
+      </li>
+      <li class="main"><a href="#">고객센터</a></li>
+    </ul>
+  </nav>
+
+<!-- 로그인 영역 -->
+<form action="a.php" method="post" name="log" onsubmit="return validateForm();">
+  <fieldset class="login">
+    <legend>Log In</legend>
+
+    <section class="inputbox">
+     <div class="input_wrap">
+      <div>
+        <label for="email">이메일</label>
+        <input type="text" id="email" name="id">
+      </div>
+      <div>
+        <label for="pwd">패스워드</label>
+        <input type="password" id="pwd" name="pwd">
+      </div>
+     </div>
+    
+      <input type="submit" class="logbtn" value="Log in">
+  
+    </section>
+
+    <section class="find">
+      <p><a href="#">비밀번호 찾기</a></p>
+      <p><a href="mobile_member.html">회원가입</a></p>
+    </section>
+
+ </fieldset>
+  
+</form> 
+
+
+
+
+<!-- 푸터 -->
+  <footer>
+
+        <section class="foot">
+          <ul class="foot1">
+            <li><a href="#">개인정보 보호정책</a></li>
+            <li><a href="#">이용 약관</a></li>
+            <li><a href="#">쿠키센터</a></li>
+            <li><a href="#">보안 및 안전</a></li>
+          </ul>
+          <ul>
+            <li>본인의 개인정보를 판매 또는 공유하지 마십시오</li>
+            <li>&copy; 2026 Hyatt Corporation</li>
+          </ul>
+        </section>
+
+    </footer>
+
+
+
+</body>
+
+
+
+</html>

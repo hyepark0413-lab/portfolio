@@ -1,0 +1,499 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color: #000 }
+
+
+body {background:#E9E3DA;
+     font-family: "Noto Sans KR";}
+
+
+/* 햄버거 메뉴 */
+.hammenu {padding:60px 60px ; background:#CEC4B2;
+         z-index: 100000; position: fixed; top: 0;/*left: 0;*/ left:-80%;
+         height: 100%;  width: 80%;}
+.hammenu li a {font-family: "Noto Sans KR";
+               color: #5E5E5E;}
+.hammenu ul {position: relative;}
+.hammenu ul .main > a {font-weight: bold;} 
+.hammenu .main {margin-bottom: 30px; position: relative;}
+
+.cross {background: none; border: none;
+        font-size: 4rem; 
+        position: absolute; top: 0; left: 10px;
+        cursor: pointer; outline: none;}
+/* .sub {display: none;} */
+.sub li:last-child {border-bottom: 1px solid #AAAAAA;
+                    padding-bottom: 20px;}
+.sub {text-indent: 5px; margin-top: 5px;}
+
+.main img {position: absolute; top: 7px; right: 40px; width: 15px;}
+.main:first-child ul li:nth-child(5) {border-bottom: 1px solid #AAAAAA;
+                                      margin-bottom: 10px; padding-bottom: 10px;}
+
+
+
+/* 스크롤시 나오는 헤더 */
+.second {width: 100%; height: 50px;
+         display: flex; align-items: center; justify-content: space-between;}
+         
+/* 스크롤시 등장 헤더 상단 고정 */
+.second { 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50px;
+    background: #E9E3DA;
+    z-index: 9999;
+    /* display: none; */
+}
+.second p img { width: 80%;}
+.second h1 img {width: 100%;display: block;}
+.second h1 {position: absolute;
+            left: 50%;
+            transform: translateX(-50%);}
+
+/* 언어+로그인 아이콘 */
+.right_icon {display: flex; margin-right: 10px;}
+.right_icon p {margin-right: 7px;}
+.right_icon .arrow {position: relative; top: -5px; right: 4px;} 
+
+/* 햄버거 아이콘 */
+.left_icon {margin-left: 15px;}
+
+
+/* 메인 배너 */
+.first  {width: 100%; 
+    position: relative;}
+    
+.first .top {display: flex; justify-content: center;
+            width: 100%; 
+            position: absolute; 
+            top: 0; left:0;}
+            
+.first .top .left_icon2 {position: relative; top: 15px; left: 10px;}
+
+.first .top h1 {margin: 5px 40px; 
+               font-family: "EB Garamond";
+                }
+
+.first .top h1 a {color: #fff; 
+                 font-family: "EB Garamond";
+                 font-weight: 400;
+                 font-size: 1.9rem;}      
+.banner {width: 100%;}
+.banner img {width: 100%; height: 80vh;
+object-fit: cover;}
+
+/* 서치탭 */
+.search_tab input {display: inline-block;
+                  width: 330px; height: 35px;
+                  border: 1px solid #999999;
+                  padding: 0 35px;
+}
+
+.search_tab {position: absolute; 
+             top: 40%; left: 50%; 
+             transform: translateX(-50%);}
+.search_tab input {background: rgba(255, 255, 255, 0.95);}
+.search_tab input::placeholder {color: #c1b57a;}
+.search_tab img {position: relative; top: -25px; left: 8px;}
+
+
+/* 슬로건 */
+.slo {text-align: center;}
+.slo h2 {margin: 20px 0;
+         font-family: "EB Garamond";
+         font-size: 1.8rem;
+         color:#030066;
+         font-weight: 540;}
+         
+.slo p {margin-bottom: 40px;
+       color: #5D4313;
+       font-weight: 500;}
+
+
+/* 프로모션 */
+.promotion {width: 95%;
+            margin: 120px auto 60px;
+            text-align: center;}
+
+.pro {position: relative;}
+.promotion img {width: 100%;}     
+
+.promotion .txt1 {color: #fff;
+                 font-weight: 400;
+                 font-size: 1.1rem;
+                 position:absolute ; top:13%; left: 50%;
+                 transform:translateX(-50%);
+                 width: 100%;}
+
+.promotion .txt2 {color: #fff;
+                font-size: 0.75rem;
+                text-align: left;
+                position: absolute; top: 48%; left:20%; }  
+
+.promotion a {width:150px; height: 35px; line-height: 35px;
+              font-size: 0.85rem;
+              border: 1px solid #C5AB16 ;
+              background: rgba(255, 255, 255, 0.8);
+              color: #C5AB16;
+              position: absolute; bottom: 9%; left: 50%;
+              transform:translate(-50%, 0);
+              display: block;}
+
+
+/* 멤버십 */
+.membership {width: 100%; margin: 50px auto 100px;
+             text-align: center;
+             position: relative;}
+
+.membership h2 {margin: 10px auto 20px;
+               color: #030066;
+               font-family: "EB Garamond";
+               font-weight: 500;}
+
+.membership ul {width: 100%;
+               display: flex; flex-wrap: wrap; 
+               justify-content: center;
+               gap: 10px 10px;
+               margin: 0 auto;}
+
+.membership ul li {width: 160px; height: 160px;
+                  background: rgba(255, 255, 255, 0.5);
+                  box-shadow: 3px 3px 3px rgba(60, 60, 60, 0.1);
+                  text-align: center;
+                  font-size: 0.9rem;
+                  font-weight: 500;
+                  position: relative;
+                  border-radius: 10px;}
+
+.membership ul li span {position: absolute; 
+                        bottom: 15%; left: 50%;
+                        transform: translateX(-50%);
+                        width: 80%;
+                        font-size: 0.8rem;
+                        color: #636363;}
+                        
+.membership ul li img {position: absolute;
+                       width: 25%; 
+                       top: 13%; left: 50%;
+                       transform: translateX(-50%);}
+
+.membership ul li:nth-child(3) span {position: absolute;
+                                   bottom: 12px;}
+
+.membership a {width:150px; height: 35px; line-height: 35px;
+              border: none;
+              background: #0073CF;
+              color: #fff;
+              font-size: 0.85rem;
+              display: block;
+              position: absolute; bottom: -65px; left: 50%;
+             transform: translateX(-50%);}
+
+
+/* 다이닝 */
+.dining {border-top: 1px solid lightgray;}
+
+.dining h2 {margin: 30px 0;
+           color: #030066;
+           font-family: "EB Garamond",serif;
+           font-weight: 500;
+           text-align: center;}   
+
+.dining ul {display: grid; gap: 10px;
+            grid-template-columns:repeat(2,1fr);
+            width: 90%; height: 100%;
+            margin: 10px auto;}
+
+.dining li {position: relative;}
+.dining ul li img {width: 100%; display: block;}
+.dining ul .din1 {grid-column:1/3 ; grid-row: 1/2; }
+.dining ul .din2 {grid-column:1/2 ; grid-row: 2/4;}
+.dining ul .din3 {grid-column:2/3 ; grid-row: 2/3; }
+.dining ul .din4 {grid-column:1/2 ; grid-row: 4/5;}
+.dining ul .din5 {grid-column:2/3 ; grid-row: 3/5; }
+
+.dining ul li span {color: #fff; 
+                   font-family: "EB Garamond",serif;
+                   font-weight: 200;
+                   font-size: 0.8rem;}
+
+.dining ul li .txt1 {position: absolute; top:1%; left: 2%;}
+.dining ul li .txt2 {position: absolute; top:1%; left: 3%;}
+.dining ul li .txt3 {position: absolute; top:1%; left: 3%;}
+.dining ul li .txt4 {position: absolute; top:1%; left: 3%;}
+.dining ul li .txt5 {position: absolute; top:1%; left: 3%;}
+
+.dining ul li .text1 {font-size: 1.3rem;
+                     position: absolute; top: 50%; left: 50%;
+                     transform: translate(-50%, -50%);
+                     font-weight: 400;}
+.dining ul li .text2 {font-size: 1.4rem;
+                     position: absolute; top: 40%; left: 50%;
+                     transform: translateX(-50%);
+                     font-weight: 400;
+                     text-align: center;}
+
+.dining ul li .text3 {font-size: 1.15rem;
+                     position: absolute; top: 30%; left: 50%;
+                     transform: translateX(-50%);
+                     font-weight: 400; width: 100%; text-align: center;}
+
+.dining ul li .text4 {font-size: 1.4rem;
+                     position: absolute; top: 50%; left: 50%;
+                     transform: translate(-50%, -50%);
+                     font-weight: 400;}
+.dining ul li .text5 {font-size: 1.4rem;
+                     position: absolute; top: 50%; left: 50%;
+                     transform: translate(-50%,-50%);
+                     font-weight: 400;
+                     text-align: center;}
+.dining ul li:nth-child(5) img {width: 100%; height: 100%;}
+
+
+
+/* 인스타 */
+.insta {
+    width: 100%;
+    margin: 70px auto 0;
+    border-top: 1px solid lightgray;
+    border-bottom: 1px solid lightgray;
+}
+
+.insta h2 {
+    margin: 30px 0;
+    color: #030066;
+    font-family: "EB Garamond",serif;
+    font-weight: 500;
+    text-align: center;
+}
+
+.insta ul {
+    position: relative;
+    width: 100%;
+    height: 550px;
+}
+
+.insta ul li {
+    position: absolute;
+    cursor: pointer;
+    transition: all 0.5s ease;
+}
+
+.insta ul li img {
+    width: 100%;
+    display: block;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.7);
+}
+
+.insta ul li .icon {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    z-index: 10;
+    box-shadow: none;
+}
+
+.insta ul li.active {
+    top: 10px !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) scale(1.05) !important;
+    z-index: 5 !important;
+}
+
+.insta ul li.pos2 {
+    top: 60px;
+    right: 30px;
+    left: auto;
+    transform: none;
+    z-index: 4;
+}
+
+.insta ul li.pos3 {
+    top: 80px;
+    left: 30px;
+    right: auto;
+    transform: none;
+    z-index: 3;
+}
+
+.insta ul li.pos4 {
+    top: 180px;
+    left: 0;
+    right: auto;
+    transform: none;
+    z-index: 2;
+}
+
+.insta ul li.pos5 {
+    top: 200px;
+    right: 0;
+    left: auto;
+    transform: none;
+    z-index: 1;
+}
+
+
+
+
+/* 리뷰 */
+.review {width: 95%; margin: 0 auto 50px;}    
+.review h2 {margin: 30px auto 30px;
+            color: #030066;
+            font-family: "EB Garamond",serif;
+            font-weight: 500;
+            text-align: center;} 
+
+.review ul li {background: rgba(255, 255, 255, 0.5);
+               box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.2);
+               border-radius: 8px;
+               margin-bottom: 15px;
+               padding: 5px 10px;}   
+
+.review ul li span {font-weight: bold;
+                    font-size: 0.9rem;
+                    display: block;} 
+
+.review ul li p {font-size: 0.8rem;}    
+
+
+/* 상단 이동 화살표 */
+.up {border: none; 
+    background: transparent;
+    margin: 0 10px 10px auto; 
+    display: block;}
+
+
+/* 푸터 */
+footer {width: 100%;
+       color: #fff;
+       background: #969696;
+       font-size: 0.6rem;
+       font-weight: 300;}
+
+footer a {color: #fff;}
+
+.footmenu {display: flex;
+          justify-content: space-between;
+          margin: 0 auto;
+          padding: 10px 60px 0 60px;}
+
+.footmenu ul li a {margin-left: 2px;}   
+
+.footmenu ul li:first-child {margin-bottom: 10px;
+                            font-weight: 500;}
+
+
+.download {padding:0 60px;}  
+
+.download >span {margin: 20px 0 10px 0; 
+                display: block;
+                font-weight: 500;}
+
+.download ul {display: flex;}
+
+.download ul li {border: 1px solid #fff;
+                border-radius: 4px;
+                padding: 5px;
+                margin-right: 10px;}
+
+.download ul li a img { vertical-align: middle;}
+
+.sns {padding: 0 60px 10px 60px}
+
+.sns span {display: block; 
+          margin: 20px 0 10px 0;
+          font-weight:500;}
+
+.sns ul {display: flex;}
+
+.sns ul li {margin-right: 10px;}
+
+.sns ul li img {width: 100%}
+
+.foot {background: #686868;
+      width: 100%;
+      padding: 10px 30px;}
+
+.foot1 {display: flex; 
+       margin-bottom: 10px;
+       justify-content: center;}
+
+.foot .foot1 li:after {content: "|"; margin: 0 5px;}
+
+.foot .foot1 li:last-child::after {content: "";}
+
+.foot {text-align: center;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

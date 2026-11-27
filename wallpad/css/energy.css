@@ -1,0 +1,415 @@
+@charset "utf-8";
+
+*, *:after, *:before {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+:root {
+  --color-point: #95C991;
+  --color-title: #C9C9C9;
+  --color-fill:#25292D;
+  --color-border:#3C3C3C;
+}
+
+/* ======================== 전체 박스 정렬 그리드 ========================== */
+/* energy 오른쪽 패널 */
+.energy_panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 제목 영역 크기 줄어들지 않게 */
+.energy_panel .text {
+  flex-shrink: 0;
+}
+
+/* 전체 그리드 */
+.grid_wrapper {
+  flex: 1; /* 제목 빼고 남은 높이 전체 사용 */
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.12fr 0.88fr 1fr 1fr;
+  grid-template-rows: 
+    178px
+    145px
+    145px
+    110px;
+
+  grid-template-areas: 
+  "today today monthly monthly last last"
+  "chart chart chart chart chart chart"
+  "devices devices devices standby standby standby"
+  "devices devices devices save save save"
+  ;
+  gap: 8px;
+}
+
+/* grid 위치 연결 */
+.today_card {
+  grid-area: today;
+}
+
+.monthly_card {
+  grid-area: monthly;
+}
+
+.last_card {
+  grid-area: last;
+}
+
+.hourly_usage {
+  grid-area: chart;
+  padding: 7px 15px 15px!important;
+}
+
+.top_device {
+  grid-area: devices;
+}
+
+.standby_power {
+  grid-area: standby;
+}
+
+.save_mode {
+  grid-area: save;
+}
+
+/* 카드 공통 스타일 */
+.grid_wrapper > * {
+  background: var(--color-fill);
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  padding: 15px 25px;
+}
+
+/* ======================== 오늘 전력 사용량 ========================== */
+/* 제목 */
+.grid_wrapper h5 {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-title);
+}
+
+/* 수치 */
+.usage_number {
+  margin: 10px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 사용량 */
+.number p {
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--color-title);
+} 
+
+/* 사용요금-월별 */
+.monthly_estimate .number p {
+  font-size: 38px;
+  font-weight: 500;
+  color: #FDFDFD;
+}
+
+/* 숫자 강조 */
+.number p span {
+  font-size: 38px;
+  color: var(--color-point);
+  margin-right: 10px;
+}
+
+/* 밑 작은 숫자 */
+.number > span {
+  color: var(--color-title);
+}
+
+/* 아이콘 */
+.usage_number div img {
+  display: block;
+  width: 100%;
+}
+
+/* 비교 */
+.today_usage > p {
+  color: #939393;
+}
+
+.today_usage > p span {
+  color: var(--color-point);
+  font-size: 14px;
+}
+
+/* ============================= 기기별 사용량 순위 ============================ */
+.top_device {
+  display: flex;
+  flex-direction: column;
+}
+
+.top_device ul {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+/* 개별 기기 */
+.top_device ul li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 기기명 */
+.top_device ul li > p {
+  font-size: 14px;
+  color: var(--color-title);
+  font-weight: 450;
+  width: 110px;
+}
+
+/* 기기 아이콘 */
+.top_device img {
+  width: 100%;
+  display: block;
+}
+
+/* 사용량 바 */
+.device_usage {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: auto;
+}
+
+/* 전체 바 */
+.usage_bar {
+  width: 250px;
+  height: 8px;
+  background: #454545;
+  border-radius: 50px;
+}
+
+/* 사용한 부분 바 */
+.used {
+  width: var(--usage-width);
+  height: 8px;
+  background: var(--color-point);
+  border-radius: 50px;
+  display: block;
+}
+
+/* 사용량 수치 */
+.device_usage span,
+.top_device ul li span {
+  color: var(--color-title);
+  font-size: 14px;
+}
+
+.device_usage > span {
+  width: 70px;
+}
+
+.top_device ul li > span {
+  width: 35px;
+}
+
+.top_device ul li span {
+  margin-left: auto;
+}
+
+/* 대기 전력 */
+/* 박스 */
+.standby_power {
+  background: #272624;
+  border: 1px solid #39332D;
+  padding: 10px 15px 0;
+}
+
+/* 제목 */
+.standby_title {
+  display: flex;
+  gap: 5px;
+}
+
+.standby_title h5 {
+  color: #C8AB37;
+  font-size: 16px;
+}
+
+/* 전력 사용량 */
+.standby_usage div p {
+  font-size: 22px;
+  color: #E3E3E3;
+}
+
+.standby_usage div p span {
+  font-size: 16px;
+}
+
+/* 사용 요금 */
+.standby_usage {
+  display: flex;
+  justify-content: space-between;
+}
+
+.standby_usage small {
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.standby_usage small span {
+  display: inline-block;
+  width: fit-content;
+  padding: 1px 7px;
+  border-radius: 5px;
+  background: #463B27;
+  border: 1px solid #39332D;
+  color: #F8CA12;
+  /* margin-left: 10px; */
+  font-size: 10px;
+}
+
+.standby_power > p {
+  color: #737373;
+  font-size: 12px;
+}
+
+/* 세이브 모드 */
+.save_mode {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 15px 0;
+
+}
+
+.save_mode h5 {
+  color: #8AB181;
+}
+
+.save_left {
+  color: #C9C9C9;
+  font-size: 12px;
+}
+
+/* 버튼 */
+.save_left button {
+  background: none;
+  border: 1px solid #8AB181;
+  color: #8AB181;
+  font-size: 12px;
+  border-radius: 5px;
+  width: 100px;
+  height: 20px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* 시간별 사용량 그래프 */
+.hourly_chart_box {
+  position: relative;
+  height: 100px;
+  margin-top: 4px;
+}
+
+#hourlyChart {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+/* 사용량 단위 */
+.chart_unit {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #939393;
+  font-size: 11px;
+}
+
+/* 그래프 눈금선 */
+.chart_grid_line {
+  stroke: #34383C;
+  stroke-width: 1;
+}
+
+/* 시간과 사용량 눈금 */
+.chart_axis_text {
+  fill: #939393;
+  font-size: 11px;
+}
+
+/* 사용량 선 */
+.chart_usage_line {
+  fill: none;
+  stroke: #83D28E;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 시간별 터치 영역 */
+.chart_touch_area {
+  fill: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+/* 선택한 시간 표시선 */
+.chart_selected_line {
+  stroke: #83D28E;
+  stroke-width: 1;
+  opacity: 0;
+}
+
+/* 선택한 사용량 표시점 */
+.chart_selected_point {
+  fill: #83D28E;
+  stroke: #DCFFE0;
+  stroke-width: 3;
+  opacity: 0;
+}
+
+/* 선택한 시간 정보 */
+.chart_tooltip {
+  position: absolute;
+  display: none;
+  min-width: 90px;
+  padding: 6px 9px;
+  border: 1px solid #5A5E61;
+  border-radius: 8px;
+  background: #34383B;
+  color: #F5F5F5;
+  pointer-events: none;
+  margin-top: -12px;
+  transform: translate(-50%, -100%);
+  z-index: 5;
+}
+
+.tooltip_usage {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.tooltip_time {
+  display: block;
+  margin-top: 2px;
+  color: #C9C9C9;
+  font-size: 10px;
+}

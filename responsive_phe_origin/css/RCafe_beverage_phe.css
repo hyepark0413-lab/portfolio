@@ -1,0 +1,145 @@
+@charset "utf-8";
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
+a {text-decoration: none; color: #000 }
+
+.scroll_categ.mb ul {
+  width: 95%;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.scroll_categ.mb ul li {
+  width: fit-content; height: fit-content;
+  border-right: 1px solid #C8A96A;
+  padding:0 15px}
+
+/* 소다 */
+.soda {
+  margin-left: 50px!important;
+  gap: 80px!important;
+}
+
+.menu_list .pic-wrap {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap:40px;
+  margin:0 auto 50px;
+  padding: 0 10px;
+}
+
+.menu_list .pic-wrap img {
+  width: 100%;
+  display: block;}
+
+/* 큰 이미지 */
+.menu_list .big-pic {width: 40%;}
+.menu_list .small-pic li {
+  width: 36%; 
+  margin-bottom: 10px;
+}
+
+.menu_list .list_txt {
+  text-align: center;
+  font-family: "Pretendard",serif;
+  width: 80%;
+  margin: 0 auto;
+}
+ 
+ 
+/* ######텍스트 전환 애니메이션####### */
+.menu_list .list_txt {
+  animation: fadeIn 0.3s ease;
+}
+ 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media screen and (min-width:768px) {
+
+
+
+
+/* 큰 이미지 */
+.menu_list .big-pic img {width: 90%;}
+
+  
+
+}
+
+@media screen and (min-width:1440px) {
+
+
+.menu_list .pic-wrap {width: 45%;}
+
+/* 큰 이미지 */
+.menu_list .big-pic {width: 45%;}
+
+.menu_list .small-pic li {width: 36%;}
+
+
+/* #####################텍스트##################### */
+
+.menu_list .list_txt {width: 50%;}
+
+}
+
+
+
+
+.menu_list .thumb-browser {
+  position: relative;
+  width: 50%;
+}
+
+.menu_list .thumb-browser .small-pic {
+  width: 100%;
+  touch-action: pan-x pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu_list .thumb-browser .small-pic li,
+.menu_list .thumb-browser .small-pic img {
+  cursor: grab;
+}
+
+.menu_list .thumb-browser .small-pic.is-dragging,
+.menu_list .thumb-browser .small-pic.is-dragging li,
+.menu_list .thumb-browser .small-pic.is-dragging img {
+  cursor: grabbing;
+}
+
+.menu_list .thumb-browser .small-pic:focus-visible {
+  outline: 1px solid #C8A96A;
+  outline-offset: 5px;
+}
+
+.drag-gesture {
+  position: absolute;
+  width: 20px;
+  height: 24px;
+  z-index: 2;
+  color: #A98549;
+  pointer-events: none;
+}
+
+.drag-gesture svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.drag-gesture.is-at-end {
+  transform: rotate(180deg);
+}
+
+
+.menu_list .big-pic img {
+  transform: scale(1.41);
+  transform-origin: center;
+}

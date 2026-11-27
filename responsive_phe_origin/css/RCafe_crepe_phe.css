@@ -1,0 +1,189 @@
+@charset "utf-8";
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
+a {text-decoration: none; color: #000 }
+
+.scroll_categ.mb ul {
+  width: 95%;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.scroll_categ.mb ul li {
+  width: fit-content; height: fit-content;
+  border-right: 1px solid #C8A96A;
+  padding-right: 15px;}
+
+
+/* #############################메뉴 리스트############################### */
+
+/* 줌 모달 */
+.zoom-modal {display: none;}
+.zoom-modal.active { display: block;}
+
+/* zoom point */
+.menu_list .pic-wrap {
+  position: relative;
+}
+
+.menu_list .big-pic {
+  position: relative;
+}
+
+
+/* 플러스 아이콘 이미지 */
+.menu_list .zoom-point {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+}
+
+.menu_list .zoom-point img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 플러스 아이콘 위치 */
+.point01, .point03, .point05,.point07,.point10, 
+.point12, .point14, .point16,.point18, .point19
+ {top: 30%; left: 70%;}
+
+.point02, .point04, .point06,.point08,.point11, 
+.point13, .point15, .point17, .point19
+{top: 50%; left: 55%;}
+
+/* zoom 팝업 이미지 */
+.menu_list .zoom-popup {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 50;
+  width: 250px;
+  transform: translate(-50%, -50%);
+}
+
+.menu_list .zoom-img-wrap {
+  position: relative;
+}
+
+.menu_list .zoom-img-wrap > img { 
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* 팝업이미지 등장 시 배경 흐림 */
+.menu_list .big-pic.is-blurred > img,
+.small-pic.is-blurred img {
+  filter: blur(3px);
+  opacity: 0.3;
+}
+
+/* 팝업이미지 등장 시 아이콘 숨김 */
+.menu_list .big-pic.is-blurred .zoom-point > img {display: none;}
+
+#origin .small-pic img,
+#cakecrepe .small-pic img,
+#meal .small-pic img {transform: translateX(70%);}
+
+/* 큰이미지 + 썸네일 wrap */
+.menu_list .pic-wrap {
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin:0 auto 50px
+}
+
+/* 큰 이미지 + 작은 이미지 + 플러스 아이콘 개별 */
+.menu_list .pic-wrap img {width: 100%;}
+
+/* 큰 이미지 wrap */
+.menu_list .big-pic {
+  width: 50%;
+  height: 300px;
+  margin: 0 auto;
+}
+
+/* 큰 이미지 + 플러스 아이콘 */
+.menu_list .big-pic img { 
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.menu_list .small-pic li {
+  width: 45%; 
+  margin-bottom: 10px;
+}
+
+#Waffle .small-pic img {transform: translateX(50%);}
+
+.menu_list .list_txt {
+  text-align: center;
+  font-family: "Pretendard",serif;
+  width: 80%;
+  margin: 0 auto;
+}
+ 
+ 
+/* ######텍스트 전환 애니메이션####### */
+.menu_list .list_txt {
+  animation: fadeIn 0.3s ease;
+}
+ 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media screen and (min-width:768px) {
+
+
+/* #################메뉴리스트 ####################*/
+/* 플러스 아이콘 이미지 */
+.menu_list .zoom-point {
+  width: 25px;
+  height: 25px;
+}
+
+/* zoom 팝업 이미지 */
+.menu_list .zoom-popup {width: 350px;}
+
+  
+
+}
+
+@media screen and (min-width:1440px) {
+
+
+.menu_list .pic-wrap {width: 45%;}
+
+/* 큰 이미지 */
+.menu_list .big-pic {width: 100%; height: 500px;}
+.menu_list .big-pic img {width: 100%;object-fit: contain;}
+
+
+/* 플러스 아이콘 이미지 */
+.menu_list .zoom-point {
+  width: 30px;
+  height: 30px;
+}
+
+/* zoom 팝업 이미지 */
+.menu_list .zoom-popup {width: 500px;}
+
+/* #####################텍스트##################### */
+
+.menu_list .list_txt {width: 45%;}
+
+}
+
+
+

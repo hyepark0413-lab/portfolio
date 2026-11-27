@@ -1,0 +1,128 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color: #000 }
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+/* 햄버거 메뉴 */
+.hammenu {padding:60px 60px ; background:#f3f3f3;
+         z-index: 100000; position: fixed; top: 0; /*left:0%;*/ left: -80%;
+         height: 100%;  width: 80%;}
+.hammenu li a {font-family: "Noto Sans KR";
+               color: #5E5E5E;}
+.hammenu ul {position: relative;}
+.hammenu ul .main > a {font-weight: bold;} 
+.hammenu .main {margin-bottom: 30px; position: relative;}
+
+.cross {background: none; border: none;
+        font-size: 3.5rem; 
+        position: absolute; top: 5px; left: 10px;
+        cursor: pointer; outline: none;}
+/* .sub {display: none;} */
+.sub li:last-child {border-bottom: 1px solid #AAAAAA;
+                    padding-bottom: 20px;}
+.sub {text-indent: 5px; margin-top: 5px;}
+
+.main img {position: absolute; top: 7px; right: 40px;}
+.main:first-child ul li:nth-child(5) {border-bottom: 1px solid #AAAAAA;
+                                      margin-bottom: 10px; padding-bottom: 10px;}
+
+
+
+
+/* 페이지 이동 버튼 */
+section {margin-bottom: 30px;}
+.btn {margin-top: 40px; width: 100%;}
+.btn ul {display: flex; justify-content: space-around; text-align: center;}
+.btn::after {content: ""; width: 90%; height: 2px; background: lightgray;
+            display: block; margin: 20px auto;}
+
+
+/* 개인정보 */
+.personal {width: 100%;}   
+.personal >p {margin-left: 20px; margin-bottom: 5px;
+              font-weight: bold;}        
+.personal div {border: 1px solid #030066; 
+               width: 90%; height: 350px;
+               margin: 0 auto;
+               padding: 10px;
+               position: relative;}
+.personal ul li {margin-bottom: 10px;}
+.personal button {border: none; 
+                  background:#030066;
+                  color: #fff;
+                  width: 120px; height: 30px;
+                  display: block;
+                  position: absolute; bottom: 10px; right: 10px;}           
+.personal .txt_box {background: #E8E8E8; padding: 4px; width: auto;
+                   margin-top: 5px;
+                   font-size: 0.85rem;}
+
+
+/* 결제정보 */
+.credit {width: 100%;}   
+.credit >p {margin-left: 20px; margin-bottom: 5px;
+              font-weight: bold;}        
+.credit div {border: 1px solid #030066; 
+               width: 90%; height: 150px;
+               margin: 0 auto;
+               padding: 10px;
+               position: relative;}
+.credit ul li {margin-bottom: 10px;}
+.credit button {border: none; 
+                  background:#030066;
+                  color: #fff;
+                  width: 120px; height: 30px;
+                  display: block;
+                  position: absolute; bottom: 10px; right: 10px;}           
+.credit .txt_box2 {background: #E8E8E8; padding: 4px; width: auto;
+                   margin-top: 5px;
+                  font-size: 0.85rem;}
+
+
+
+/* 선호 유형 */
+.prefer {width: 100%;}   
+.prefer >p {margin-left: 20px; margin-bottom: 5px;
+              font-weight: bold;}        
+.prefer div {border: 1px solid #030066; 
+               width: 90%; height:400px;
+               margin: 0 auto;
+               padding: 10px;
+               position: relative;}
+.prefer ul li {margin-bottom: 10px;}
+.prefer button {border: none; 
+                  background:#030066;
+                  color: #fff;
+                  width: 120px; height: 30px;
+                  display: block;
+                  position: absolute; bottom: 10px; right: 10px;}           
+.prefer .txt_box3 {background: #E8E8E8; padding: 4px; width: auto;
+                   margin-top: 5px;
+                  font-size: 0.85rem;}
+
+
+/* 수신 동의 */
+.agree {width: 100%; height: auto;}   
+.agree > p {margin-left: 20px; margin-bottom: 5px;
+              font-weight: bold;}  
+
+.agree ul {width: 90%; margin: 0 auto;
+           border: 1px solid #030066; 
+               width: 90%; height:auto;
+               margin: 0 auto;
+               padding: 10px;
+               position: relative;}
+
+.agree ul li {margin-bottom: 20px;}
+.agree ul li:last-child {margin-bottom: 5px;}
+
+.agree p {font-weight: 500;}
+.agree .txt {font-size: 0.8rem; font-weight: 400;}
+.agree div label {font-size: 0.75rem;}
+
+
+
+
+            

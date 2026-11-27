@@ -1,0 +1,327 @@
+@charset "utf-8";
+
+*, *:after, *:before {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+:root {
+  --color-point: #95C991;
+}
+
+/* ====================================== 오른쪽 패널 ========================================= */
+/* 전체 박스 정렬 */
+/* .device {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: red;
+} */
+
+.device {
+  padding: 0 15px 0;
+}
+
+.device_btn {
+  cursor: pointer;
+}
+
+/* ========================= 조명 파트 ==============================*/
+.lighting_flex {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+/* 제목 */
+.lighting h4 {
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+/* 제목 아이콘 */
+.lighting h4 div {
+  width: 25px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.lighting h4 img {
+  width: 100%;
+  display: block;
+}
+
+/* 개별 박스 */
+.light_box {
+  background: #25292D;
+  border: 1px solid #3C3C3C;
+  border-radius: 15px;
+  flex: 1;
+  padding: 10px 20px;
+  margin-bottom: 15px;
+  height: 180px;
+}
+
+/* ================ 공통 스타일 ======================*/
+.light_title {
+  display: flex;
+  align-items: center;
+}
+
+.light_title img {
+  display: block;
+  margin-right: 7px;
+}
+
+.light_title h5 {
+  font-size: 16px;
+  font-weight: 500;
+  color: #C9C9C9;
+}
+
+.device_btn {
+  margin-left: auto;
+}
+
+/* 컨트롤 영역 */
+.light_control {
+  padding: 10px;
+}
+
+.lighting p {
+  font-size: 12px;
+  color: #C9C9C9;
+}
+
+/* 컨트롤 바 */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 10px 0;
+}
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.range:disabled {
+  cursor: not-allowed;
+}
+
+.range:disabled::-webkit-slider-thumb {
+  background: #9A9A9A;
+  cursor: not-allowed;
+}
+
+.control-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+  user-select: none;
+}
+
+.ceiling_range {
+  background: linear-gradient(
+    to right,
+    #F8BF61 0%,
+    #F8BF61 70%,
+    #5A5B62 70%,
+    #5A5B62 100%
+  );
+}
+
+.lamp_range {
+  background: linear-gradient(
+    to right,
+    #F8BF61 0%,
+    #F8BF61 40%,
+    #5A5B62 40%,
+    #5A5B62 100%
+  );
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #F8F8F8;
+  cursor: pointer;
+}
+
+/* 퍼센트 숫자 */
+.value {
+  font-size: 14px;
+  color: #C9C9C9;
+}
+
+/* 온도별 컬러 버튼 */
+.color_temp div {
+  display: flex;
+  margin: 10px 0;
+}
+
+/* 활성화 버튼 */
+/* neutral */
+.color_temp_active.neutral {
+  border: 0;
+  background: #F8E3B1!important;
+  color: #000!important;
+}
+
+/* warm */
+.color_temp_active.warm {
+  border: 0;
+  background: #F8C165!important;
+  color: #000!important;
+}
+
+/* cool */
+.color_temp_active.cool {
+  border: 0;
+  background: #AFC9E3!important;
+  color: #000!important;
+}
+
+/* 버튼 비활성 상태 */
+.color_temp button {
+  background: none;
+  border: 1px solid #5A5B62;
+  flex: 1;
+  height: 30px;
+  border-radius: 7px;
+  color: #C9C9C9;
+  cursor: pointer;
+}
+
+/* ================================= Climate ========================================= */
+/* 에어컨 */
+.air_control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.air_control div {
+  width: 25px;
+}
+.air_control div img {
+  display: block;
+  cursor: pointer;
+  width: 100%;
+}
+
+.air_control span {
+  font-size: 40px;
+  color: #E8E8E8;
+}
+
+/* 풍량 조절 버튼 */
+.fan_active {
+  background: var(--color-point)!important;
+  color: #000!important;
+}
+
+/* 공기청정기 */
+.purifier_control {
+  padding: 10px;
+}
+.purifier_control div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.purifier_control span {
+  font-size: 12px;
+  color: var(--color-point);
+}
+
+/* mode 위 구분선 */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: #404040;
+  margin: 0 0 10px;
+}
+
+/* 모드 버튼 */
+.mode_active {
+  background: var(--color-point)!important;
+  color: #000!important;
+}
+
+/* =============================== 커튼 ============================== */
+.curtain_box {
+  height: 100px;
+}
+
+.curtain_open {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 컨트롤 바 */
+.sheer_bar {
+  margin: 5px 0;
+}
+
+.range {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 10px;
+  outline: none;
+  cursor: pointer;
+}
+
+.sheer_range {
+  background: linear-gradient(
+    to right,
+    #95C991 0%,
+    #95C991 70%,
+    #5A5B62 70%,
+    #5A5B62 100%
+  );
+}
+
+.black_range {
+  background: linear-gradient(
+    to right,
+    #95C991 0%,
+    #95C991 10%,
+    #5A5B62 10%,
+    #5A5B62 100%
+  );
+}
+
+.range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #F8F8F8;
+  cursor: pointer;
+}
+
+/* 퍼센트 숫자 */
+.value {
+  font-size: 14px;
+  color: #C9C9C9;
+}

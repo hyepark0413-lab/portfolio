@@ -1,0 +1,727 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; }
+
+/* ====================== 모바일 및 공통 ======================== */
+/* ### 탑 버튼 ### */
+#topBtn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+
+    width: 30px;
+    height: 30px;
+
+    border: 2px solid rgba(197, 164, 109, 0.5);
+    border-radius: 50%;
+
+    background: none;
+    backdrop-filter: blur(10px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #topBtn span {
+    writing-mode: horizontal-tb;
+    font-size: 0;
+  }
+
+  #topBtn span::before {
+    content: "↑";
+    font-size: 20px;
+    color: #c5a46d;
+    font-family: "Cormorant Garamond", serif;
+  }
+
+  /* 검색 오버레이 창 */
+  /* ############검색 오버레이창############ */
+/* 모바일/태블릿 검색 오버레이 */
+.search-overlay-mbtb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 999999;
+  background: rgba(0, 0, 0, 0.55);
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding-top: 250px;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.search-overlay-mbtb.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.search-box-mbtb {
+  width: 250px;
+  max-width: 620px;
+}
+
+.search-box-mbtb input {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  border-bottom: 1px solid #fff;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  text-align: center;
+}
+
+.search-box-mbtb input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+  font-family: "Pretendard";
+  font-weight: 300;
+}
+
+
+  /* ###############################푸터################################# */
+.footsns {display: none;}
+#pcsite {display: none;}
+.footlogo {display: none;}
+
+footer .Fsub {display: none;}
+
+
+footer {
+  width: 100%;
+  background: #422820;
+  font-size: 0.75rem;
+  padding: 20px 0; 
+  font-family: "abel";
+  font-weight: 300;
+}
+
+.foot1 {
+  width: 90%;
+  margin: 0 auto;
+}
+
+.foot1 ul {
+  margin-bottom: 20px;
+}
+
+.foot1 .Ftitle > a  {
+  color: #C8A96A;
+}
+
+.Ftitle {position: relative;}
+
+.Ftitle img {
+  display: block;
+  width: 12px;
+  position: absolute; 
+  top: 0%; right: 10px;
+}
+
+.Ftitle ul li a,
+.Ftitle ul li {
+  color: #fff;
+  font-size: 0.7rem;
+}
+
+.foot2 {
+  width: 90%;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto 10px;
+}
+
+.foot2 p::after {
+  content: "|";
+  color: #C8A96A;
+  margin-left: 25px;
+}
+
+.foot2 p a,
+.foot2 #site {
+  color: #C8A96A;
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+select {
+  display: block;
+  width: fit-content;
+  border: none;
+  background: none;
+}
+
+
+address {
+  font-style: normal;
+  width: 90%;
+  margin: 0 auto;
+  color: #fff;
+  display: flex;
+  flex-wrap: wrap;}
+
+
+
+address span:nth-child(1):after,
+address span:nth-child(3):after,
+address span:nth-child(4) {
+    content: " | ";
+    margin: 0 8px;
+  }
+
+/* ====================== 태블릿 ======================== */
+@media screen and (min-width:768px) {
+/* ### 탑 버튼 ### */
+ #topBtn {
+    width: 45px;
+    height: 45px;
+  }
+
+/* ###############################푸터################################# */
+footer {
+  font-size: 0.9rem;
+}
+
+.Ftitle ul li a,
+.Ftitle ul li {
+  font-size: 0.9rem;
+}
+
+.foot2 p::after {
+  margin-left: 105px;
+}
+
+}
+
+
+
+/* ====================== PC ======================== */
+@media screen and (min-width:1440px) {
+/* ### 탑버튼 ### */
+#topBtn {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+
+  width: 40px;
+  height: 100px;
+
+  border: none;
+  border-left: 1px solid #c5a46d;
+  border-radius: 0;
+
+  background: none;
+  color: #c5a46d;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+#topBtn span {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: 1.1rem;
+  font-weight: bold;
+  font-family: "Cormorant Garamond", serif;
+  letter-spacing: 0.08em;
+
+  transform: translateY(0);
+  transition: all 0.4s ease;
+}
+
+/* hover */
+#topBtn:hover {
+  width: 48px;
+  background: rgba(197, 164, 109, 0.06);
+}
+
+#topBtn:hover span {
+  transform: translateY(-4px);
+  letter-spacing: 0.12em;
+}
+
+
+/* ###############################푸터################################# */
+.footlogo {display: block;} 
+.footsns {display: block;} 
+.Ftitle .Fsub {display: block;}
+.Ftitle img {display: none;}
+.foot2 {display: none;} 
+
+footer {
+  font-size: 1.1rem;
+  padding: 0;
+}
+
+/* 푸터 로고 */
+.footlogo {
+  width: 14%;
+  height: 140px;
+  }
+
+.footlogo img {
+  width: 100%;height: 100%;
+   object-fit: cover;}
+
+
+/* OPENING TIME ~ 패밀리사이트 섹션 */
+.foot1 {
+  display: flex; 
+  align-items: flex-start;
+  justify-content: space-around;
+  padding-top: 38px;
+}
+
+
+
+/* 푸터 타이틀 */
+.Ftitle > a,
+.footsns p {
+  color: #C8A96A;;
+  display:block;
+  font-weight: bold;
+  margin-bottom: 12px;}
+
+.footsns p {text-align: center;}
+
+/* 푸터 서브 내용 */
+.Ftitle ul li,
+.Ftitle ul li a {font-size: 0.85rem; }
+
+/* 푸터 SNS아이콘 */
+.footsns ul {
+  display: flex;
+ gap: 12px;
+} 
+
+
+.footsns ul li a {
+  display: block;
+  width: 26px;
+}
+.footsns img {width: 100%;}
+
+
+/* 패밀리 사이트 */
+#pcsite { 
+  font-size: 1rem;
+  display: block;
+  width: fit-content;
+  border: none;
+  background: none;
+  color: #C8A96A;;
+  display:block;
+  font-weight: bold;}
+ 
+
+address {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    font-size: 0.75rem;
+    border-top: #533800 solid 1px;
+    padding: 16px 0 16px 144px;
+  }
+
+address span:nth-child(5) {width:50%;}
+
+address span::after {
+    content: " | ";
+    margin: 0 6px;
+  }
+address span:last-child:after {display: none;}
+address span:nth-child(5):after {display: none;}
+}
+
+
+
+
+
+
+@media screen and (min-width:1440px) {
+.gnb-list {
+  width: 100%;
+  height:60px;
+  display: flex; 
+  justify-content: space-around;
+  align-items: center;
+  margin: 0 auto;
+}
+}
+
+@media screen and (min-width:1440px) {
+.gnb-list {
+  width: 100%;
+  display: flex; 
+  justify-content: center;
+  align-items: center;
+  gap:150px;
+}
+}
+
+@media screen and (min-width:1440px) {
+.gnb-list-wrap {
+  background:rgba(245, 242, 238,0.9); /* 헤더 메뉴 배경 */
+}
+}
+
+@media screen and (min-width:1440px) {
+.gnb-list-wrap {
+  background:rgba(56, 42, 34); /* 헤더 메뉴 배경 */
+  backdrop-filter: blur(3px);
+}
+}
+
+@media screen and (min-width:1440px) {
+.gnb .gnb-list-wrap .Plogo { 
+  width: 4%;
+  position: relative;
+  top: 5px; right: 10px;
+}
+}
+
+@media screen and (min-width:1440px) {
+.gnb .gnb-list-wrap .Plogo img {
+  width: 100%;
+}
+}
+
+@media screen and (min-width:1440px) {
+.fullmenu-wrap {
+  display: none;
+}
+}
+
+@media screen and (min-width:1440px) {
+.fullmenu-wrap.on {
+  display: block;
+  background: #DED8CC;
+  padding: 0px;
+  width: 100%;
+  border-top:#c8a96a solid 1px
+}
+}
+
+@media screen and (min-width:1440px) {
+.fullmenu-wrap.on:nth-child(4) {
+ height: 350px;
+}
+}
+
+@media screen and (min-width:1440px) {
+.fullmenu {
+  display: flex;
+  width: 90%;
+  height: 300px;
+  align-items: flex-start;
+  font-family: "Pretendard";
+ 
+}
+}
+
+@media screen and (min-width:1440px) {
+.full-leftlist li {
+    margin: 50px 0;
+}
+}
+
+@media screen and (min-width:1440px) {
+.full-leftlist li a:hover {
+  text-decoration: underline 2px #D1B886;
+  color: #D1B886;
+}
+}
+
+@media screen and (min-width:1440px) {
+.product-rightlist:first-child {
+  display: flex;
+}
+}
+
+@media screen and (min-width:1440px) {
+.product-rightlist li {
+  border: transparent solid 2px;
+}
+}
+
+@media screen and (min-width:1440px) {
+.product-rightlist li:hover {
+  border: #D1B886 solid 2px;
+}
+}
+
+@media screen and (min-width:1440px) {
+.product-rightlist:last-child li:hover {
+  border: transparent solid 2px;
+}
+}
+
+@media screen and (min-width:1440px) {
+.product-rightlist:last-child li:hover a {
+    color: #D1B886;
+  text-decoration: underline;
+}
+}
+
+@media screen and (min-width:1440px) {
+.product-rightlist li a img {
+  width: 100%;
+  height: 100%; 
+  object-fit: cover;
+  border: 1px lightgray solid;
+}
+}
+
+@media screen and (min-width:1440px) {
+.product-rightlist li span {
+  display: block;
+  font-family: "abel","Pretendard",serif;
+  font-weight: 300;
+  font-size: 1.1rem;
+}
+}
+
+.scroll_categ.pc {display: none;}
+
+@media screen and (min-width:768px) {
+.scroll_categ.pc {display: block;}
+}
+
+@media screen and (min-width:768px) {
+.scroll_categ.pc {width: 100%;}
+}
+
+@media screen and (min-width:1440px) {
+.scroll_categ.pc {display: block;}
+}
+
+.scroll_categ.mb {
+  width: 100%;
+  margin: 50px 0;
+}
+
+@media screen and (min-width:768px) {
+.scroll_categ.mb {display: none;}
+}
+
+@media screen and (min-width:1440px) {
+.scroll_categ.mb {display: none;}
+}
+
+.scroll_categ.mb ul li:last-child {border: none;}
+
+.scroll_categ.mb ul li a {
+    font-family: "abel";
+    font-size: 1.2rem;
+}
+
+.scroll_categ.mb ul li:last-child::after {content: none;}
+
+.menu_list {width: 100%;}
+
+.menu_list > div {margin-bottom: 150px;}
+
+.menu_list .small-pic {width:50%}
+
+.menu_list .hidden {display: none;}
+
+.menu_list h2 {
+  font-family: "EB Garamond",serif;
+  font-weight: 600;
+  font-size: 2rem;
+  color: #4A4036;
+  margin: 30px 15px 60px;
+}
+
+@media screen and (min-width:768px) {
+.menu_list h2 {font-size: 3rem;}
+}
+
+@media screen and (min-width:1440px) {
+.menu_list h2 {
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: 200px;}
+}
+
+.menu_list .list_txt h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+@media screen and (min-width:768px) {
+.menu_list .list_txt h3 {font-size: 2rem;}
+}
+
+@media screen and (min-width:1440px) {
+.menu_list .list_txt h3 {font-size: 2.5rem;}
+}
+
+.menu_list .list_txt small {
+  font-size: 0.85rem;
+  color: #868686;
+}
+
+@media screen and (min-width:768px) {
+.menu_list .list_txt small {font-size: 1.1rem;}
+}
+
+@media screen and (min-width:1440px) {
+.menu_list .list_txt small {font-size: 1.5rem;}
+}
+
+.menu_list .list_txt .price {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 30px 0;
+}
+
+@media screen and (min-width:768px) {
+.menu_list .list_txt .price {font-size: 1.6rem;}
+}
+
+@media screen and (min-width:1440px) {
+.menu_list .list_txt .price {font-size: 2.2rem;}
+}
+
+.menu_list .list_txt p {
+  font-size: 1rem;
+  line-height:1.6;}
+
+@media screen and (min-width:768px) {
+.menu_list .list_txt p {font-size: 1.1rem;}
+}
+
+@media screen and (min-width:1440px) {
+.menu_list .list_txt p {font-size: 1.5rem;}
+}
+
+.menu_list .list_txt p span {
+  font-size: 0.8rem;
+  color: #7C5D5D;
+  margin-top: 20px;
+}
+
+@media screen and (min-width:768px) {
+.menu_list .list_txt p span {font-size: 1rem;}
+}
+
+@media screen and (min-width:1440px) {
+.menu_list .list_txt p span {font-size: 1.25rem;}
+}
+
+.menu_list .list_txt span {display: block;}
+
+.menu_list .small-pic li img {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.menu_list .small-pic li:hover img,
+.menu_list .small-pic li.active-thumb img {
+  opacity: 1;
+}
+
+@media screen and (min-width:768px) {
+.scroll_categ.pc ul {
+  display: flex;
+  width: 90%; margin: 0 auto;
+ justify-content: space-between;
+ padding: 100px 0;
+}
+}
+
+@media screen and (min-width:1440px) {
+.scroll_categ.pc ul {justify-content:center; gap: 100px;  }
+}
+
+@media screen and (min-width:768px) {
+.scroll_categ.pc ul li {
+  width: 22%;
+  height: fit-content;
+}
+}
+
+@media screen and (min-width:1440px) {
+.scroll_categ.pc ul li {width: 10%;}
+}
+
+@media screen and (min-width:768px) {
+.scroll_categ.pc ul li a img {width: 100%;}
+}
+
+@media screen and (min-width:1440px) {
+.cho_category.second ul {
+ justify-content: space-around;
+   }
+}
+
+@media screen and (min-width:1440px) {
+.menu_list .content-wrap {
+  width: 90%;
+  margin: 0 auto;
+  display: flex; 
+  gap: 100px;
+  justify-content: space-around;
+  margin-bottom: 300px;
+  align-items: center;}
+}
+
+
+
+:is(.gold-product, .collection-product) .product_title {
+  top: 42px;
+}
+:is(.gold-product, .collection-product) .icecream_image {
+  width: 146px;
+  bottom: -78px;
+}
+:is(.gold-product, .collection-product) .hoverbox {
+  left: calc(100% + 8px);
+}
+@media (min-width: 768px) {
+  :is(.gold-product, .collection-product) .product_title {
+    top: 65px;
+  }
+  :is(.gold-product, .collection-product) .icecream_image {
+    width: 285px;
+    bottom: -88px;
+  }
+}
+@media (min-width: 1440px) {
+  :is(.gold-product, .collection-product) .product_title {
+    top: 35%;
+  }
+  :is(.gold-product, .collection-product) .icecream_image {
+    width: min(300px, 40vh);
+    left: 100%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+  :is(.gold-product, .collection-product) .hoverbox {
+    left: 50%;
+  }
+}
+
+.product-cutout .icecream_image > div:nth-child(2) img {
+  display: block;
+  width: 100%;
+}
+

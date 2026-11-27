@@ -1,0 +1,168 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color: #000}
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+
+/* 검색창 */
+.page_search {
+  position: relative;
+  margin-top: 50px;
+}
+
+.page_search img {
+  position: absolute;
+  top: 7px;
+  left: 10px;
+  width: 20px;
+}
+
+.page_search input {
+  width: 100%;
+  height: 35px;
+  border: 1px solid lightgray;
+  display: block;
+  padding-left: 35px;
+}
+
+.page_search input::placeholder {
+  color: #B8B8B8;
+}
+
+
+/* 인기 지점 */
+
+.popular {width: 100%; margin: 0 auto 100px;}
+
+.popular h3 {margin: 20px 0 10px 10px;
+        font-weight: bold;}
+
+.popular ul {display: flex;}
+
+.popular ul li {width: 32%; 
+               margin-right: 5px;
+               box-shadow: 2px 2px 2px rgba(0,0,0,0.3);}
+
+.popular ul li img {width: 100%; display: block;}
+
+.popular ul li div {background: #fff; text-align: center;
+                    height: 40px; 
+                    padding: 1px;
+                   display: flex; align-items: center;}
+
+.popular ul li div p {color: #030066 ;
+                      font-size: 0.75rem;
+                     font-weight: 600;}
+                     
+
+
+/* 셀렉트 박스 */
+.search_select {
+  width: 100%;
+  text-align: center;
+  position: relative;
+  /* margin: 50px 0; */
+}
+
+.search_select ul {
+  width: 230px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.search_select ul li {
+  position: relative;
+  width: 230px;
+}
+
+.search_select ul li select {
+  width: 230px;
+  height: 30px;
+  border: 1px solid rgb(132, 132, 132);
+  padding-left: 34px;
+  margin-bottom: 20px;
+}
+
+.search_select ul li img {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  width: 16px;
+  pointer-events: none;
+}
+
+/* reset 버튼 */
+.reset {
+  position: absolute;
+  top: 0;
+  right: -38px;
+  z-index: 10;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.reset img {
+  width: 20px;
+  display: block;
+  margin: 5px auto;
+  pointer-events: none;
+}
+
+
+/* 호텔 이미지 카드 */
+.spa_list {width: 90%; margin: 0 auto;}
+.spa_list ul {width: 100%; }
+.spa_list img {width: 100%;}
+.spa_list  ul {margin: 200px 0 0x; 
+               padding-top: 30px;}
+ 
+
+.list_card {font-size: 0.8rem;}
+.list_card a:nth-child(2) img {width: 13px; margin-left: 3px;}
+.list_card a:nth-child(2) {display: block; padding-left: 10px;}
+.list_card .hotel {font-size: 1.2rem; font-weight: 600; color:#030066 ;
+                   margin-bottom: 10px;}
+
+
+.spa_list ul li {background: #fff;
+                  box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
+                   margin-bottom: 20px;
+                   padding-bottom: 10px;}
+.list_card button {background: #0073CF;
+                   border: none;
+                   color: #fff;
+                   width: 300px; height: 30px;
+                   margin: 20px auto 0;
+                   display: block;}
+   
+ /* 푸터를 화면 바닥에 배치 */
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+footer {
+  margin-top: auto;
+  width: 100%;
+}
+
+/* 리셋 버튼: 셀렉트 박스 오른쪽 */
+.reset {
+  top: 0;
+  right: auto;
+  left: calc(50% + 123px);
+}
+
+

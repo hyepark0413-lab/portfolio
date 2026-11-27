@@ -1,0 +1,137 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color:#000 }
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+.reservation {width: 100%;}
+
+/* 예약 호텔 정보 */
+.infor {width: 90%; 
+       margin: 20px auto 0; padding-bottom: 5px;
+       background: #fff;}
+.infor img {width: 100%;}
+.infor p {margin-left: 10px;}
+.infor .txt1 {font-size: 1.3rem;
+              font-weight: bold;}
+.infor .txt2 {font-size: 0.9rem; 
+              font-weight: 550; 
+              color: #030066;}
+.infor .txt3 {font-size: 0.9rem;}
+.infor .txt4 {width: 25%;
+              margin-left: auto; margin-right: 5px;
+              font-weight: bold;}
+
+/* 총가격 */
+.total {width: 90%; 
+       margin: 20px auto; padding-bottom: 5px;
+       background: #fff;}
+.total .text1 {width: 100%; height: 40px; line-height: 40px;
+              background: #030066;
+              color: #fff;
+              text-align: center;}
+.total div {margin: 10px;}
+.total p {font-weight: bold;}
+.total .ptxt {width: 25%; text-align: right;
+              margin-left: auto; margin-right: 5px;}
+.total small {font-size: 0.7rem;}
+.total .text4  {font-size: 1rem;}
+
+
+/* 예약 고객 정보 */
+.userbox ul {margin-bottom: 20px;}
+
+.userbox {width: 90%; height: fit-content; margin: 0 auto;}
+.userbox p {font-size: 1.2rem;
+           font-weight: bold;}
+.userbox small {color: rgb(255, 86, 86);
+               font-size: 1rem;}
+.userbox label {font-size: 1rem;
+               display: block;}
+.userbox ul li {margin-top: 10px;}
+.userbox input {background: #D9D9D9; border: none;
+                width: 155px; height: 30px;
+                margin-top: 10px; margin-right: 4px;
+                padding-left: 10px;}
+.userbox .phone {width: 157px; height: 30px;
+                margin-top: 10px; position: relative; top: 5px;}
+
+.user {width: 90%; margin: 0 auto;} 
+.user span {font-size: 0.7rem; display: block; width:30%; margin-left: auto;} 
+#email {width: 320px;}
+
+
+/* 주소 */
+.address {width: 90%; margin: 0 auto; }
+.userbox .country {width: 320px; height: 30px;
+                  margin-top: 10px;}
+.userbox .address input {width: 320px;}
+
+/* 신용카드 정보 */
+.credit {width: 90%; margin: 0 auto;}
+.credit input {width: 70px;
+               margin-right: 5px;}
+.credit select {width: 130px; height: 30px; margin-top: 5px;}
+
+
+/* 특별 요청 */
+.require {width: 90%; margin: 0 auto;}
+.require ul li p {font-size: 1rem;
+                  font-weight: 400;}
+.require input[type="checkbox"] {width: 18px;}
+
+.require ul li div {display: flex; align-items: center;}
+.require label {font-size: 0.7rem;}
+.require input[type="checkbox"] {width: 17px;
+                                 position: relative; top: -2px;}
+.require li:last-child input {width: 320px; height: 100px;}
+
+/* 여행사와 여행 플래너 */
+.etc {width: 90%; margin: 0 auto;}
+.etc input {width: 320px;}
+.etc label {font-size: 1rem;}
+
+
+/* 이용약관 */
+.term {width: 90%; margin: 0 auto;}
+.term .termlist ul li {font-size: 0.7rem;
+            margin-bottom: 8px;}
+.term .termlist ul li span {display: block;
+                  font-size: 0.8rem;
+                  font-weight: bold;}
+.term .termlist ul li:first-child span {font-size: 1.1rem;
+                             font-weight: bold;}
+
+.checkbox {margin: 25px 0;}                             
+.checkbox ul li {margin-top: 10px;}                             
+.checkbox ul li .check {font-size: 1rem;
+                        font-weight: bold;}  
+.checkbox ul li p {font-size: 0.8rem;
+                   font-weight: bold;}                                              
+.checkbox ul li label {font-size: 0.7rem;}
+.checkbox img {width: 0.6rem;
+               margin: 0 2px;}  
+           
+.btn {margin: 100px auto 70px;
+     width: 150px;
+     height: 30px;
+     background:#0073CF;
+     text-align: center; line-height: 30px;}
+.btn a {color: #fff;
+       font-weight: 300;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

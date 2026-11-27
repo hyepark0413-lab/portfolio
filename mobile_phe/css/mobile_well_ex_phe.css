@@ -1,0 +1,109 @@
+@charset "utf-8";
+
+*, *:after, *:before {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+.wellbeing {
+    margin-top: 80px;
+  width: 100%;
+}
+
+.wellbeing > div {
+  width: 95%;
+  margin: 40px auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.wellbeing ul {
+  display: flex;
+  gap: 5px;
+  justify-content: flex-start;
+}
+
+.wellbeing div ul li {
+  flex: 0 0 33.3333%;
+  min-width: 0;
+}
+
+.wellbeing div ul li div {
+  width: 100%;
+  height: 70px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wellbeing img {
+  width: 100%;
+  height: auto;
+  border-radius: 3px 3px 0 0;
+  display: block;
+}
+
+.wellbeing > div > p {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 450;
+  color: #030066;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.wellbeing div > p::before {
+  content: "";
+  border-top: 1px solid #030066;
+  flex: 1;
+  margin-right: 10px;
+}
+
+.wellbeing div > p::after {
+  content: "";
+  border-top: 1px solid #030066;
+  flex: 1;
+  margin-left: 10px;
+}
+
+.wellbeing div ul li div p {
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.wellbeing ul li a {
+  display: block;
+}
+
+/* 슬라이드 버튼 */
+.wellbeing .prev,
+.wellbeing .next {
+  position: absolute;
+  top: 55%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: rgba(3, 0, 102, 0.8);
+  color: #fff;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.wellbeing .prev {
+  left: 0;
+}
+
+.wellbeing .next {
+  right: 0;
+}

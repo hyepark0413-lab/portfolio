@@ -1,0 +1,13 @@
+{
+  "name": "wallpad-react-styles",
+  "private": true,
+  "scripts": {
+    "build:css": "sass --style=expanded --no-source-map scss:compiled-css",
+    "watch:css": "sass --watch --style=expanded --no-source-map scss:compiled-css"
+  },
+  "devDependencies": {
+    "postcss": "8.5.28",
+    "postcss-selector-parser": "7.1.6",
+    "sass": "1.104.0"
+  }
+}

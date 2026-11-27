@@ -1,0 +1,102 @@
+@charset "utf-8";
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
+a {text-decoration: none; color: #000 }
+
+.cafe-dessert-link {
+  margin: 24px auto 36px;
+  text-align: center;
+}
+
+.cafe-dessert-link a {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid #9d7442;
+  border-radius: 999px;
+  color: #563d27;
+}
+
+.scroll_categ.mb ul {
+  width: 95%;
+  display: flex;
+  justify-content: center;
+
+  margin: 0 auto;
+}
+
+.scroll_categ.mb ul li {
+  width: fit-content; height: fit-content;
+  border-right: 1px solid #C8A96A;
+  padding: 0 15px;
+}
+
+.menu_list .pic-wrap { 
+  width: 90%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin:0 auto 50px
+}
+
+.menu_list .pic-wrap img {width: 100%;}
+
+/* 큰 이미지 */
+.menu_list .big-pic {
+  width: 50%;
+  height: 300px;
+  margin: 0 auto;
+}
+
+.menu_list .big-pic img { 
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.menu_list .small-pic li {
+  width: 45%; 
+  margin-bottom: 10px;
+}
+
+
+#Waffle .small-pic img {transform: translateX(50%);}
+
+.menu_list .list_txt {
+  text-align: center;
+  font-family: "Pretendard",serif;
+  width: 80%;
+  margin: 0 auto;
+}
+ 
+ 
+/* ######텍스트 전환 애니메이션####### */
+.menu_list .list_txt {
+  animation: fadeIn 0.3s ease;
+}
+ 
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media screen and (min-width:1440px) {
+
+
+.menu_list .pic-wrap {width: 45%;}
+
+/* 큰 이미지 */
+.menu_list .big-pic {width: 100%; height: 380px;}
+.menu_list .big-pic img {width: 100%;object-fit: contain;}
+
+/* #####################텍스트##################### */
+
+.menu_list .list_txt {width: 45%;}
+
+}
+
+
+
+
+.menu_list .big-pic img {
+  transform: scale(1.12);
+  transform-origin: center;
+}

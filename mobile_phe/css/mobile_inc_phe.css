@@ -1,0 +1,55 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color: }
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+
+/* 메인 배너 이미지 슬라이드 */
+.inc_main {width:100%; overflow: hidden; position: relative;}
+.inc_item { width: 500%; display: flex;}
+.inc_item li {width: 20%;}
+.inc_item img {width: 100%;}
+
+
+/* 배너 이미지 인디케이터 & 화살표 */
+.idc {display: flex;
+      position: absolute; bottom: 6%; left: 50%;
+      transform: translateX(-50%);}
+.idc li {width: 10px; height: 10px; border-radius: 50%;
+          background: #e8e8e8;
+          margin-right: 5px;}
+.idc .idc_on {background: darkgray;}
+
+.side_arrow {display:flex;
+             position: absolute; bottom: 3%; right: 2%;}
+.side_arrow .arrow_left {margin-right: 20px;}
+
+/* 배너 문구 */
+.inc_banner1 {width: 80%;
+              margin: 0 auto;
+              text-align: center;}
+
+.inc_banner1 h2 {margin: 20px 0;
+                font-family: "EB Garamond";
+                font-weight: 600;
+               color: #030066;}
+
+.inc_banner1 p {margin-bottom: 40px;
+               color: #5D4313;
+               font-size: 0.8rem;}
+
+
+
+/* 로고 버튼 */
+.inc {width:95%;
+         display: flex; flex-wrap: wrap; 
+         justify-content: space-around;
+         align-items: center;
+         margin: 100px auto 20px;
+         padding-top: 20px; padding-bottom: 40px;
+         border-top: solid 1px rgb(224, 224, 224);}
+.inc li {width: 30%;}
+
+.inc img {width: 100%;}

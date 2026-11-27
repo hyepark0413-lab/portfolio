@@ -1,0 +1,43 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color:#5E5E5E }
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+
+.hammenu {padding:60px 60px ; background:#CEC4B2;
+         z-index: 100000; position: fixed; top: 0;/*left: 0;*/left:-80%;
+         height: 100%;  width: 80%;
+         font-family: "Noto Sans KR";}
+.hammenu ul {position: relative;}
+.hammenu ul .main > a {font-weight: bold;} 
+.hammenu .main {margin-bottom: 30px; position: relative;}
+
+.cross {background: none; border: none;
+        font-size: 4rem; 
+        position: absolute; top: 0; left: 10px;
+        cursor: pointer; outline: none;}
+
+.main .sub {display: none;}
+.sub li:last-child {border-bottom: 1px solid #AAAAAA;
+                    padding-bottom: 20px;}
+.sub {text-indent: 5px; margin-top: 10px;}
+
+.main img {position: absolute; top: 3px; right: 40px; width: 20px;}
+.main:first-child ul li:nth-child(5) {border-bottom: 1px solid #AAAAAA;
+                                      margin-bottom: 10px; padding-bottom: 10px;}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

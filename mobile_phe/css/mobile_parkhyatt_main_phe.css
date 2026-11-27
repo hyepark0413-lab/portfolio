@@ -1,0 +1,114 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color: #000 }
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+
+/* 메인 배너 이미지 슬라이드 */
+.park_main {width:100%; /* 배너 사진 여러장 아직 안넣음 overflow: hidden;*/ 
+            position: relative;}
+.park_main div img {width: 100%;}
+
+
+/* 배너 이미지 인디케이터 
+
+.idc {display: flex;
+      position: absolute; bottom: 6%; left: 50%;
+      transform: translateX(-50%);}
+.idc li {width: 10px; height: 10px; border-radius: 50%;
+          background: #e8e8e8;
+          margin-right: 5px;}
+.idc .idc_on {background: darkgray;}
+*/
+
+
+/* 화살표 */
+.side_arrow {display:flex;
+             position: absolute; bottom: 3%; right: 2%;}
+.side_arrow .arrow_left {margin-right: 20px;}
+
+
+/* 배너 문구 */
+.park_banner1 {width: 90%;
+              margin: 0 auto;
+              text-align: center;
+              line-height: 1.4rem;}
+
+.park_banner1 h2 {margin: 20px 0;
+                font-family: "EB Garamond";
+                font-weight: 600;
+               color: #030066;}
+
+.park_banner1 p {margin-bottom: 40px;
+               color: #5D4313;
+               font-size: 0.8rem;}
+
+
+/* 여행지 탐색 버튼 */
+.btn1 {display: block; text-align: center;
+      width: 130px; height: 30px; line-height: 30px;
+      background: #0073CF;
+     color: #fff;
+     font-size: 0.9rem;
+      margin: 0 auto;}
+
+
+/* 여행지 */
+.place {width: 100%; margin: 100px 0 80px;}
+.place > p {color: #030066;
+         font-weight: 500; font-size: 1.2rem;
+         margin: 0 0 5px 5px}
+.place ul {display: flex;}
+.place ul li {width: 32%; margin-right: 5px;}
+.place ul li img {width: 100%;}
+.place ul li p {font-size: 0.8rem; 
+                text-align: center;
+                color: #5D4313;
+                font-weight: 500;}
+
+/* 여행지 이미지카드 위 검정 상자 */
+.place .tbox .card:before {position: absolute; left: 0; top: 0;
+               width: 100%; height: 100%; z-index: 10; 
+               background: #000;
+               content: ""; opacity: 0; transition: all 0.2s;}
+.place ul li a:focus .card:before {opacity: 0.6;}
+.place .tbox  {position: relative;}
+
+.place ul li span {position: absolute; left: 50%; top: 40%; z-index: 20; opacity: 0;}
+.place ul li a:focus .tbox span {transform: translate(-50%,-50%); opacity: 1;}
+
+/* 글씨 */
+.tbox span {position: absolute; top: 45%; left: 50%; transform: translate(-50%,-50%);
+            color: #fff;
+            z-index: 20;
+            opacity: 0;
+            transition: 0.2s;
+            text-align: center;
+            width: 90%;
+            font-size: 0.65rem;
+            font-weight: 300;}
+
+/* 자세히보기 버튼 */
+.tbox button {position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%);
+              z-index: 20;
+              opacity: 0;
+              transition: 0.2s;
+              width: 100px; height: 25px;
+              border: 1px #D3B065 solid;
+              background: none;
+              color: #D3B065;
+             font-size: 0.75rem;}
+ 
+
+/* 클릭/포커스 시 보이게 */
+.place ul li a:focus span, .place ul li a:focus button {opacity: 1;}
+
+
+
+
+
+
+
+            

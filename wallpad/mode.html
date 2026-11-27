@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css" type="text/css" />
+   <link rel="stylesheet" href="css/reset.css">
+   <link rel="stylesheet" href="css/mode.css"> 
+   <link rel="stylesheet" href="css/common.css"> 
+   
+</head>
+ 
+<body>
+
+<!-- ============================= 상단 ================================= -->
+<header class="header">
+  <div class="left">
+    <span>09 : 26</span>
+    <span>
+      <img src="img/icon_sun.png" alt="맑음">
+      <span>24ºC</span>
+    </span>
+  </div>
+
+  <div class="right">
+    <img src="img/icon_wifi.png" alt="와이파이">
+    <img src="img/icon_setting.png" alt="설정">
+  </div>
+</header>
+
+<!-- =============================== 컨트롤 박스 전체 =================================== -->
+<section class="control_box">
+  <!-- 왼쪽 패널 탭 -->
+  <ul class="left_panel">
+    <li>
+      <a href="home.html">
+        <img src="img/icon_tab_home.png" alt="홈">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="panel_active">
+      <a href="mode.html">
+        <img src="img/icon_tab_active_mode.png" alt="모드">
+        <span>Mode</span>
+      </a>
+    </li>
+    <li>
+      <a href="device.html">
+        <img src="img/icon_tab_device.png" alt="디바이스">
+        <span>Devices</span>
+      </a>
+    </li>
+    <li>
+      <a href="security.html">
+        <img src="img/icon_tab_security.png" alt="보안">
+        <span>Security</span>
+      </a>
+    </li>
+    <li>
+      <a href="energy.html">
+        <img src="img/icon_tab_energy.png" alt="전력사용량">
+        <span>Energy</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- 오른쪽 컨트롤 박스 -->
+  <section class="right_panel">
+    <div class="text"> 
+      <h2>Mode</h2>
+      <p>라이프스타일에 맞는 모드를 선택하세요.</p>
+    </div>
+
+
+    <div class="mode_routine_flex">  <!-- #######mode & routine 정렬용 div########-->
+    <!-- 4가지 모드 전체 wrapper -->
+    <section class="mode">
+      <!-- home 모드 -->
+      <div class="home_mode_box mode_box">
+        <div class="mode_select">  <!-- 모드 선택 input -->
+            <img src="img/mode_home.png" alt="홈 모드">
+            <div class="home_mode_title mode_title">
+              <h3>Home</h3>
+              <p>일상 모드</p>
+            </div>
+            <input type="radio" name="mode" checked>
+        </div>   <!-- 모드 선택 input 종료 -->
+
+        <!-- 세부 기능 조절 -->
+         <div class="function_control">
+          <ul class="function">
+            <li>
+              <div><img src="img/mode_light.png" alt="조명"></div>
+              <p>Lights</p>
+              <span>70%</span>
+            </li>
+            <li>
+              <div><img src="img/mode_temp.png" alt="온도"></div>
+              <p>Temp</p>
+              <span>24ºC</span>
+            </li>
+            <li>
+              <div><img src="img/mode_door.png" alt="현관문"></div>
+              <p>Door</p>
+              <span>Locked</span>
+            </li>
+            <li class="seperate">
+              <ul>
+                <li>
+                  <div><img src="img/mode_curtain.png" alt="커튼"></div>
+                  <p>Curtain</p>
+                  <span>Open</span>
+                </li>
+                <li>
+                  <div><img src="img/mode_air.png" alt="공기 청정기"></div>
+                  <p>Air</p>
+                  <span>Auto</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+         </div>
+        
+      </div>
+
+
+      <!-- Sleep 모드 -->
+      <div class="sleep_mode_box mode_box">
+        <div class="mode_select">  <!-- 모드 선택 input -->
+            <img src="img/mode_sleep.png" alt="취침 모드">
+            <div class="sleep_mode_title mode_title">
+              <h3>Sleep</h3>
+              <p>취침 모드</p>
+            </div>
+            <input type="radio" name="mode">
+        </div>   <!-- 모드 선택 input 종료 -->
+
+        <!-- 세부 기능 조절 -->
+         <div class="function_control">
+          <ul class="function">
+            <li>
+              <div><img src="img/mode_light.png" alt="조명"></div>
+              <p>Lights</p>
+              <span>10%</span>
+            </li>
+            <li>
+              <div><img src="img/mode_temp.png" alt="온도"></div>
+              <p>Temp</p>
+              <span>22ºC</span>
+            </li>
+            <li>
+              <div><img src="img/mode_door.png" alt="현관문"></div>
+              <p>Door</p>
+              <span>Locked</span>
+            </li>
+            <li class="seperate">
+              <ul>
+                <li>
+                  <div><img src="img/mode_curtain.png" alt="커튼"></div>
+                  <p>Curtain</p>
+                  <span>Closed</span>
+                </li>
+                <li>
+                  <div><img src="img/mode_air.png" alt="공기청정기"></div>
+                  <p>Air</p>
+                  <span>Auto</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+         </div>
+        
+      </div>
+
+      <!-- away 모드 -->
+      <div class="away_mode_box mode_box">
+        <div class="mode_select">  <!-- 모드 선택 input -->
+            <img src="img/mode_away.png" alt="홈 모드">
+            <div class="away_mode_title mode_title">
+              <h3>Away</h3>
+              <p>외출 모드</p>
+            </div>
+            <input type="radio" name="mode">
+        </div>   <!-- 모드 선택 input 종료 -->
+
+        <!-- 세부 기능 조절 -->
+         <div class="function_control">
+          <ul class="function">
+            <li>
+              <div><img src="img/mode_light.png" alt="조명"></div>
+              <p>Lights</p>
+              <span>Off</span>
+            </li>
+            <li>
+              <div><img src="img/mode_temp.png" alt="온도"></div>
+              <p>Temp</p>
+              <span>26ºC</span>
+            </li>
+            <li>
+              <div><img src="img/mode_door.png" alt="현관문"></div>
+              <p>Door</p>
+              <span>Locked</span>
+            </li>
+            <li class="seperate">
+              <ul>
+                <li>
+                  <div><img src="img/mode_curtain.png" alt="커튼"></div>
+                  <p>Curtain</p>
+                  <span>Closed</span>
+                </li>
+                <li>
+                  <div><img src="img/mode_air.png" alt="공기청정기"></div>
+                  <p>Air</p>
+                  <span>Auto</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+         </div>
+        
+      </div>
+
+      <!-- movie 모드 -->
+      <div class="movie_mode_box mode_box">
+        <div class="mode_select">  <!-- 모드 선택 input -->
+            <img src="img/mode_movie.png" alt="영화 시청 모드">
+            <div class="movie_mode_title mode_title">
+              <h3>Movie</h3>
+              <p>영화 시청 모드</p>
+            </div>
+            <input type="radio" name="mode">
+        </div>   <!-- 모드 선택 input 종료 -->
+
+        <!-- 세부 기능 조절 -->
+         <div class="function_control">
+          <ul class="function">
+            <li>
+              <div><img src="img/mode_light.png" alt="조명"></div>
+              <p>Lights</p>
+              <span>Off%</span>
+            </li>
+            <li>
+              <div><img src="img/mode_temp.png" alt="온도"></div>
+              <p>Temp</p>
+              <span>23ºC</span>
+            </li>
+            <li>
+              <div><img src="img/mode_door.png" alt="현관문"></div>
+              <p>Door</p>
+              <span>Locked</span>
+            </li>
+            <li class="seperate">
+              <ul>
+                <li>
+                  <div><img src="img/mode_curtain.png" alt="커튼"></div>
+                  <p>Curtain</p>
+                  <span>Closed</span>
+                </li>
+                <li>
+                  <div><img src="img/mode_air.png" alt="공기청정기"></div>
+                  <p>Air</p>
+                  <span>Auto</span>
+                </li>
+              </ul>
+            </li>
+          </ul>
+         </div>
+        
+      </div>
+
+    </section>
+
+    <section class="routine_setting">
+      <h3>Active Routine</h3>
+
+      <div class="routine_title_box">
+        <img src="img/mode_home.png" alt="홈 모드">
+        <div>
+          <p>Home</p>
+          <span>사용자 지정</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- 적용될 변동사항 -->
+      <div class="applied">
+        <h4>적용될 변경사항</h4>
+        <div class="function_edit">
+          <div class="check"><img src="img/icon_check_circle.png" alt="체크 아이콘"></div>
+          <p>Lights</p>
+          <div class="function_edit_control">
+            <img src="img/icon_minus_square.png" alt="감소">
+            <span>70%</span>
+            <img src="img/icon_plus_square.png" alt="증가">
+          </div>
+        </div>
+
+        <div class="function_edit">
+          <div class="check"><img src="img/icon_check_circle.png" alt="체크 아이콘"></div>
+          <p>Temp</p>
+          <div class="function_edit_control">
+            <img src="img/icon_minus_square.png" alt="감소">
+            <span>24ºC</span>
+            <img src="img/icon_plus_square.png" alt="증가">
+          </div>
+        </div>
+
+        <div class="function_edit">
+          <div class="check"><img src="img/icon_check_circle.png" alt="체크 아이콘"></div>
+          <p>Door</p>
+          <span>Locked</span>
+        </div>
+
+        <div class="function_edit">
+          <div class="check"><img src="img/icon_check_circle.png" alt="체크 아이콘"></div>
+          <p>Curtain</p>
+          <span>Open</span>
+        </div>
+
+        <div class="function_edit">
+          <div class="check"><img src="img/icon_check_circle.png" alt="체크 아이콘"></div>
+          <p>Air</p>
+          <span>Auto</span>
+        </div>
+
+      </div> <!-- 적용될 변동사항 종료 -->
+
+      <button>적용하기</button>
+    </section>
+
+    </div> <!-- #######mode & routine 정렬용 div 종료 ########-->
+
+</section> <!-- 오른쪽 박스 종료-->
+
+</section> <!-- =============================== 컨트롤 박스 전체 종료 =================================== -->
+
+
+
+
+<script src="js/jquery-1.11.2.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/mode.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

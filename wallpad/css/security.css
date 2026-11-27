@@ -1,0 +1,668 @@
+@charset "utf-8";
+
+*, *:after, *:before {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+:root {
+  --color-point: #95C991;
+  --color-point2: #8AB181;
+  --color-title: #BBBCC2;
+  --color-sub: #9C9C9C;
+  --color-background:#25292D;
+  --color-back-border:#3C3C3C;
+}
+
+
+
+/* ====================================== 오른쪽 패널 ========================================= */
+/* 박스 전체 그리드 정렬 */
+.box_grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1.05fr;
+  grid-template-rows: 365px 225px;
+  /* grid-template-rows: 60% 40%; */
+  gap: 12px;
+}
+
+/* 현관문 */
+.front_door {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+}
+
+/* 현관문 기능 */
+.action {
+  grid-column: 1 / 2;
+  grid-row: 2 / 3;
+}
+
+/* 현재 보안 상태 */
+.security_status {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* 보안 접근 */
+.access {
+  grid-column: 3 / 4;
+  grid-row: 1 / 3;
+}
+
+/* ============== 현관문 카메라 =================== */
+.front_door {
+  background: var(--color-background);
+  border: 1px solid var(--color-back-border);
+  border-radius: 15px;
+  padding-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.front_title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px;
+}
+
+.front_title h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-title);
+}
+
+.front_title img {
+  width: 100%;
+  display: block;
+}
+
+/* 이미지 */
+.front_live {
+  width: 95%;
+  margin: 0 auto;
+  flex: 1;
+  overflow: hidden;
+  
+}
+
+.front_live img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 7px;
+  
+}
+
+/* ========================= 현관문 카메라 기능 ============================= */
+.action {
+  background: var(--color-background);
+  border: 1px solid var(--color-back-border);
+  border-radius: 15px;
+  padding: 15px;
+}
+
+.action h4 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--color-title);
+}
+
+.action > p {
+  color: var(--color-sub);
+  font-size: 14px;
+}
+
+/* 기능 나열 */
+.action_function {
+  display: flex;
+  justify-content: space-around;
+  gap: 15px;
+  align-items: center;
+  text-align: center;
+  margin-top: 20px;
+}
+
+/* 개별 기능 */
+.action_function li {
+  border: 1px solid var(--color-back-border);
+  width: 25%;
+  padding: 20px 0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s, transform .2s;
+}
+
+.action_function li:focus-visible {
+  border-color: #6f8f70;
+}
+
+.action_function li.is-active {
+  background: #204223;
+  border-color: #8AB181;
+  transform: translateY(-2px);
+}
+
+.action_function li.is-active p {
+  color: #D3D3D3;
+}
+
+/* 현재 보안 상태 */
+.security_status {
+  
+}
+
+/* 이미지 */
+.security_status li div {
+  width: fit-content;
+}
+
+.security_status li img {
+  width: 100%;
+  display: block;
+}
+
+/* 텍스트 */
+.security_status li {
+  background: var(--color-background);
+  border: 1px solid var(--color-back-border);
+  border-radius: 15px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.security_status div p {
+  color: var(--color-sub);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.security_status div span {
+  color: var(--color-point2);
+  font-size: 26px;
+}
+
+.security_status small {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 12px;
+  color:var(--color-sub)
+}
+
+.security_status small span {
+  font-size: 12px;
+  color: var(--color-sub);
+}
+
+.security_status li:nth-child(3) div > span {
+  color: #F4B54D;
+}
+
+/* ======================= 접근 컨트롤 ========================= */
+.access {
+  background: #161616;
+  border: 1px solid var(--color-back-border);
+  border-radius: 15px;
+  padding: 20px;
+}
+
+.access_title {
+  display: flex;
+  gap: 15px;
+}
+
+.access_title div img {
+  width: 100%;
+  display: block;
+}
+
+.access_title div p {
+  font-size: 20px;
+  color: #D3D3D3;
+}
+
+.access_title div span {
+  color: var(--color-sub);
+  font-size: 14px;
+}
+
+/* 구분선 */
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: #3C3C3C;
+  margin: 15px 0 10px;
+}
+
+/* 출입 설정 */
+.setting h5 {
+  font-size: 18px;
+  font-weight: 400;
+  color: #D3D3D3;
+  margin-bottom: 10px;
+}
+
+/* 개별 박스 */
+.setting > div {
+  background: var(--color-background);
+  border: 1px solid var(--color-back-border);
+  margin-bottom: 15px;
+  border-radius: 15px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.setting div img {
+  display: block;
+}
+
+.setting p {
+  color: #D3D3D3;
+}
+.setting span {
+  margin-left: auto;
+  color: var(--color-point);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.entry_setting .js-entry-alert.is-off {
+  color: var(--color-sub);
+}
+
+.guest div img {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 10px;
+}
+
+.guest div span {
+  color: var(--color-sub);
+  cursor: pointer;
+}
+
+.guest .pin_setting > p,
+.guest .pin_status {
+  cursor: pointer;
+}
+
+.guest .pin_status.is-active {
+  color: var(--color-point);
+}
+
+.guest .pin_status.is-inactive {
+  color: var(--color-sub);
+}
+
+/* 버튼 */
+button {
+  width: 100%;
+  height: 60px;
+  background: #95C991;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+button span {
+  font-size: 16px;
+  color: #fff;
+}
+
+button div {
+  display: inline-block;
+  width: 20px;
+}
+
+button div img {
+  display: block;
+  width: 100%;
+}
+
+.door_toggle {
+  transition: background-color .2s, box-shadow .2s;
+}
+
+/* 문이 열려 있을 때 경고색 */
+.door_toggle.needs-lock {
+  background: #D76A4A;
+  box-shadow: 0 0 0 1px #F09A7C inset;
+}
+
+/* ========================= Visitor PIN=================================== */
+.visitor_pin {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.64);
+  /* display: flex; */
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.visitor_pin.is-open {
+  display: flex;
+}
+
+/* 박스 */
+.pin_box {
+  width: 530px;
+  height: 670px;
+  padding: 20px 25px;
+  background: #0b1217;
+  border: 1.5px solid #5c5c5c;
+  border-radius: 15px;
+}
+
+/* 제목 */
+.pin_title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.pin_title h4 {
+  font-size: 30px;
+  color: #D3D3D3;
+  font-weight: 500;
+}
+
+.pin_title p {
+  font-size: 18px;
+  color: #9C9C9C;
+}
+
+/* ==== 개별 박스 ====*/
+.pin_content {
+  margin-bottom: 15px;
+}
+
+/* 개별 타이틀 */
+.pin_content p {
+  font-size: 20px;
+  color: #D3D3D3;
+  margin-bottom: 5px;
+}
+
+/* 개별 input */
+.pin_content input {
+  border: 1px solid #3C3C3C;
+  background: #151C21;
+  width: stretch;
+  height: 50px;
+  border-radius: 10px;
+  padding: 0 20px;
+  outline: none;
+  color: #D3D3D3;
+}
+
+.pin_content input.input-error {
+  border-color: #D76A4A;
+}
+
+/* placeholder */
+input::placeholder {
+  font-size: 15px;
+  color: #797979;
+}
+
+/* 날짜, 시간 */
+.pin_time {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.pin_time div {
+  flex: 1;
+}
+
+/* 날짜, 시간 input */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.7;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+}
+
+input[type="date"],
+input[type="time"] {
+  color: #D3D3D3;
+  font-family: "Pretendard";
+}
+
+/* 사용 횟수 제한 버튼 */
+.usage_btn {
+  display: flex;
+}
+
+.usage_btn button {
+  background: #151C21;
+  border: 1px solid #3C3C3C;
+  margin: 0;
+  height: 50px;
+  color: #D3D3D3;
+  font-size: 16px;
+}
+
+.usage_btn button:nth-child(1) {
+  border-radius: 10px 0 0 10px;
+}
+
+.usage_btn button:nth-child(2) {
+  border-radius: 0 10px 10px 0;
+}
+
+/* 활성화 버튼 */
+.usage_active {
+  background: #204223!important;
+  border: 1px solid #46773F!important;
+}
+
+/* 체크박스 */
+label  {
+  color: #D3D3D3;
+  font-weight: 300;
+}
+
+#notify {
+  width: 15px;
+  margin-right: 5px;
+}
+
+/* 삭제, 생성 버튼 */
+.pin_btn {
+  display: flex;
+  gap: 15px;
+}
+
+.pin_btn button {
+  margin: 0;
+  color:#D3D3D3;
+  font-size: 20px;
+}
+
+.cancel_btn {
+  background: #151C21;
+  border: 1px solid #3C3C3C;
+}
+
+.create_btn {
+  background: #569A43;
+  border: 1px solid #3C3C3C;
+}
+
+/* ========================= Delivery PIN=================================== */
+.delivery_pin {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.64);
+  /* display: flex; */
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 핀 번호 */
+.num_box {
+  display: flex;
+  gap: 10px;
+}
+
+.num_box li {
+  flex: 1;
+  background: #151C21;
+  border: 1px solid #3C3C3C;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 73px;
+  height: 89px;
+  font-size: 50px;
+  font-weight: bold;
+  color: #569A43;
+}
+
+.num_box {
+  cursor: pointer;
+}
+
+.pin_keypad {
+  display: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.delivery_pin.is-editing .pin_keypad {
+  display: grid;
+}
+
+.delivery_pin.is-editing .pin_num > div,
+.delivery_pin.is-editing .pin_access {
+  display: none;
+}
+
+.pin_keypad button {
+  height: 50px;
+  margin: 0;
+  border: 1px solid #3C3C3C;
+  border-radius: 10px;
+  background: #25292D;
+  color: #D3D3D3;
+  font-size: 22px;
+  touch-action: manipulation;
+}
+
+.pin_keypad .pin_clear,
+.pin_keypad .pin_delete {
+  color: #9C9C9C;
+  font-size: 16px;
+}
+
+.pin_keypad .pin_done {
+  grid-column: 1 / -1;
+  background: #569A43;
+  border-color: #46773F;
+}
+
+.pin_keypad .pin_done:disabled {
+  background: #25292D;
+  border-color: #3C3C3C;
+  color: #666;
+  cursor: default;
+}
+
+.delivery_pin.is-editing .pin_btn {
+  margin-top: 18px;
+}
+
+.pin_num > div {
+  width: fit-content;
+  margin: 20px auto 0;
+  display: flex;
+  align-items: center;
+}
+
+.pin_num div p {
+  font-weight: 300;
+}
+
+.pin_num div p span {
+  color: #569A43;
+  margin-left: 10px;
+}
+
+
+/* 아이콘 */
+.pin_num div div {
+  margin-right: 5px;
+}
+
+.pin_num img {
+  display: block;
+}
+
+/* 접근 권한 */
+.pin_access {
+  margin: 50px 0 80px;
+}
+
+.pin_access div {
+  background: #151C21;
+  border: 1px solid #3C3C3C;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 15px 20px;
+  color: #D3D3D3;
+  font-size: 18px;
+}
+
+.pin_access div:nth-child(1) {
+  border-radius: 10px 10px 0 0;
+}
+
+.pin_access div:nth-child(3) {
+  border-radius: 0 0 10px 10px;
+}
+
+.pin_access div span {
+  margin-left: auto;
+  color: #569A43;
+}
+
+/* 아이콘 */
+.pin_access img {
+  display: block;
+  margin-right: 5px;
+}

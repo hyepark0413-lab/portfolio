@@ -1,0 +1,270 @@
+@charset "utf-8";
+
+*, *:after, *:before {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  color: #000;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+
+/* 검색창 */
+.page_search {
+  position: relative;
+}
+
+.page_search img {
+  position: absolute;
+  top: 57px;
+  left: 10px;
+  width: 20px;
+}
+
+.page_search input {
+  width: 100%;
+  height: 35px;
+  border: 1px solid lightgray;
+  display: block;
+  margin-top: 50px;
+  padding-left: 35px;
+}
+
+.page_search input::placeholder {
+  color: #B8B8B8;
+}
+
+
+/* 인기여행지 */
+.recommend h3 {
+  margin: 20px 0 10px 10px;
+}
+
+.recommend ul {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.recommend ul li {
+  background: #fff;
+  box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
+}
+
+.recommend ul li a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.recommend img {
+  width: 100%;
+  border-radius: 3px 3px 0 0;
+  display: block;
+}
+
+.recommend p {
+  min-height: 48px;
+  margin: 0;
+  padding: 8px 6px;
+  font-size: 0.8rem;
+  color: #030066;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+/* bxSlider 기본 디자인 제거 */
+.recommend .bx-wrapper {
+  width: 100%;
+  margin: 0 auto;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  max-width: none;
+}
+
+.recommend .bx-viewport {
+  overflow: hidden;
+}
+
+.recommend .bx-wrapper .bx-controls {
+  display: none;
+}
+
+
+/* 셀렉트 박스 */
+.search_select {
+  width: 100%;
+  text-align: center;
+  position: relative;
+  margin: 50px 0;
+}
+
+.search_select ul {
+  width: 230px;
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+}
+
+.search_select ul li {
+  position: relative;
+  width: 230px;
+}
+
+.search_select ul li select {
+  width: 230px;
+  height: 30px;
+  border: 1px solid rgb(132, 132, 132);
+  padding-left: 34px;
+  margin-bottom: 20px;
+}
+
+.search_select ul li img {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  width: 16px;
+  pointer-events: none;
+}
+
+/* reset 버튼 */
+.reset {
+  position: absolute;
+  top: 0;
+  right: -38px;
+  z-index: 10;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.reset img {
+  width: 20px;
+  display: block;
+  margin: 5px auto;
+  pointer-events: none;
+}
+
+
+/* 호텔 이미지 카드 */
+.hotel_list {
+  width: 90%;
+  margin: 0 auto;
+}
+
+.hotel_list ul {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.hotel_list img {
+  width: 100%;
+}
+
+.hotel_list > ul {
+  margin: 40px 0 100px;
+  border-top: 1px solid lightgrey;
+  padding-top: 30px;
+}
+
+.list_title {
+  margin-bottom: 20px;
+}
+
+.list_title > a {
+  display: block;
+  margin-bottom: 10px;
+  padding-left: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #030066;
+  line-height: 1.4;
+}
+
+.list_title > a img {
+  width: 13px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.list_title ul {
+  margin-top: 8px;
+}
+
+.list_title ul li {
+  background: #fff;
+  box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+}
+
+.list_card {
+  font-size: 0.8rem;
+}
+
+.list_card a:nth-child(2) {
+  display: block;
+  padding-left: 10px;
+}
+
+.list_card a:nth-child(2) img {
+  width: 13px;
+  margin-left: 3px;
+}
+
+.list_card .hotel {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #030066;
+  margin-bottom: 10px;
+}
+
+.list_card .Hbtn {
+  background: #0073CF;
+  border: none;
+  color: #fff;
+  width: 95%;
+  height: 35px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+}
+
+
+/* footer 바닥 붙이기 */
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page_wrap {
+  flex: 1;
+}
+
+footer {
+  position: static;
+  width: 100%;
+  margin-top: auto;
+}

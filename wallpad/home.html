@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css" type="text/css" />
+   <link rel="stylesheet" href="css/reset.css">
+   <link rel="stylesheet" href="css/home.css"> 
+   <link rel="stylesheet" href="css/common.css"> 
+   
+</head>
+ 
+<body>
+
+<!-- ============================= 상단 ================================= -->
+<header class="header">
+  <div class="left">
+    <span>09 : 26</span>
+    <span>
+      <img src="img/icon_sun.png" alt="맑음">
+      <span>24ºC</span>
+    </span>
+  </div>
+
+  <div class="right">
+    <img src="img/icon_wifi.png" alt="와이파이">
+    <img src="img/icon_setting.png" alt="설정">
+  </div>
+</header>
+
+<!-- =============================== 컨트롤 박스 전체 =================================== -->
+<section class="control_box">
+  <!-- 왼쪽 패널 탭 -->
+  <ul class="left_panel">
+    <li class="panel_active">
+      <a href="home.html">
+        <img src="img/icon_tab_active_home.png" alt="홈">
+        <span>Home</span>
+      </a>
+    </li>
+    <li>
+      <a href="mode.html">
+        <img src="img/icon_tab_mode.png" alt="모드">
+        <span>Mode</span>
+      </a>
+    </li>
+    <li>
+      <a href="device.html">
+        <img src="img/icon_tab_device.png" alt="디바이스">
+        <span>Devices</span>
+      </a>
+    </li>
+    <li>
+      <a href="security.html">
+        <img src="img/icon_tab_security.png" alt="보안">
+        <span>Security</span>
+      </a>
+    </li>
+    <li>
+      <a href="energy.html">
+        <img src="img/icon_tab_energy.png" alt="전력사용량">
+        <span>Energy</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- 오른쪽 컨트롤 박스 -->
+  <section class="right_panel">
+    <div class="text">
+      <h2>Good Morning</h2>
+      <p>집 안 상태를 한 눈에 확인하세요.</p>
+    </div>
+
+    <!-- 상태 요약 박스 -->
+    <ul class="status">
+      <li>
+        <div><img src="img/icon_temperature.png" alt="실내 온도"></div>
+        <div class="status_text">
+          <p>실내 온도</p>
+          <p>24ºC</p>
+          <p><span class="dot"></span>쾌적해요</p>
+        </div>
+      </li>
+      <li>
+        <div><img src="img/icon_humidity.png" alt="습도"></div>
+        <div class="status_text">
+          <p>습도</p>
+          <p>55%</p>
+          <p><span class="dot"></span>보통</p>
+        </div>
+      </li>
+      <li>
+        <div><img src="img/icon_air.png" alt="공기질"></div>
+        <div class="status_text"> 
+          <p>공기질</p>
+          <p>Air Good</p>
+          <p><span class="dot"></span>미세먼지 15</p>
+        </div>
+      </li>
+      <li>
+        <div><img src="img/icon_lock.png" alt="현관 도어락"></div>
+        <div class="status_text">
+          <p>현관 도어락</p>
+          <p>Locked</p>
+          <p><span class="dot"></span>잠김</p>
+        </div>
+      </li>
+      <li>
+        <div><img src="img/icon_energy.png" alt="오늘 전력 사용량"></div>
+        <div class="status_text">
+          <p>오늘 전력 사용량</p>
+          <p>4.8kWh</p>
+          <p><span class="dot"></span>어제보다 0.6kWh <img src="img/icon_arrow_down_green.png" alt="감소 화살표"></p>
+        </div>
+      </li>
+    </ul>
+
+    <!-- ========================= quick & alert 정렬용 wrapper================================ -->
+  <div class="quick_alert_wrapper">
+
+    <!-- =========== 퀵모드 ============== -->
+    <section class="quick">
+      <h3>Quick Mode</h3>
+      <div class="quick_floor_wrapper">
+      <!-- 퀵모드 왼쪽 탭 -->
+      <ul class="quick_tab">
+        <li class="quick_active" data-mode="home">
+          <div><img src="img/icon_home.png" alt="홈 모드"></div>
+          <span>Home</span>
+        </li>
+        <li data-mode="sleep">
+          <div><img src="img/icon_sleep.png" alt="취침 모드"></div>
+          <span>Sleep</span>
+        </li>
+        <li data-mode="away">
+          <div><img src="img/icon_away.png" alt="외출 모드"></div>
+          <span>Away</span>
+        </li>
+        <li data-mode="movie">
+          <div><img src="img/icon_movie.png" alt="영상 시청 모드"></div>
+          <span>Movie</span>
+        </li>
+      </ul>
+
+      <!-- 집 평면도 -->
+      <div class="floor_plan">
+        <img src="img/floor_plan.png" alt="집 안 공간별 기기 상태">
+        <p class="room_tag entrance" data-zone="entrance">현관<span class="dot2"></span></p>
+        <p class="room_tag bedroom" data-zone="bedroom">침실<span class="dot2"></span></p>
+        <p class="room_tag bathroom" data-zone="bathroom">화장실<span class="dot2"></span></p>
+        <p class="room_tag kitchen" data-zone="kitchen">주방<span class="dot2"></span></p>
+      </div>
+      </div> <!-- 탭 & 평면도 정렬용 wrapper-->
+    </section><!-- =========== 퀵모드 종료 ============== -->
+
+    <!-- ========================= 알림 ============================ -->
+    <section class="alert">
+      <h3>Alerts</h3>
+      <ul>
+        <li>
+          <div class="alert_icon"><img src="img/icon_package.png" alt="택배 아이콘"></div>
+          <div class="alert_text">
+            <p>Package Detected</p>
+            <p>현관 앞 택배가 감지되었어요.</p>
+          </div>
+        </li>
+        <li>
+          <div class="alert_icon"><img src="img/icon_window.png" alt="창문 아이콘"></div>
+          <div class="alert_text">
+            <p>Window Closed</p>
+            <p>모든 창문이 닫혀 있어요.</p>
+          </div>
+        </li>
+        <li>
+          <div class="alert_icon"><img src="img/icon_waterleak.png" alt="수도 아이콘"></div>
+          <div class="alert_text">
+            <p>No Water Leak</p>
+            <p>누수 감지 이상 없음.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </div>  <!-- ========================= quick & alert 정렬용 wrapper 종료================================ -->
+ 
+  <section class="device">
+      <h4>자주 사용하는 기기</h4>
+      <ul>
+        <li>
+          <div class="device_icon"><img src="img/icon_lamp.png" alt="거실 조명"></div>
+          <div class="device_status">
+            <p>거실 조명</p>
+            <p>켜짐</p>
+          </div>
+          <div class="device_btn">
+            <img src="img/device_btn_active.png" alt="활성버튼">
+          </div>
+        </li>
+        <li>
+          <div class="device_icon"><img src="img/icon_airconditioner.png" alt="에어컨"></div>
+          <div class="device_status">
+            <p>에어컨</p>
+            <p>24ºC</p>
+          </div>
+          <div class="device_btn">
+            <img src="img/icon_minus_square.png" alt="온도 낮춤">
+            <img src="img/icon_plus_square.png" alt="온도 올림">
+          </div>
+        </li>
+        <li>
+          <div class="device_icon"><img src="img/icon_air_purifier.png" alt="공기청정기"></div>
+          <div class="device_status">
+            <p>공기청정기</p>
+            <p>자동</p>
+          </div>
+          <div class="device_btn">
+            <img src="img/device_btn_active.png" alt="활성버튼">
+          </div>
+        </li>
+        <li>
+          <div class="device_icon"><img src="img/icon_curtain.png" alt="커튼"></div>
+          <div class="device_status">
+            <p>커튼</p>
+            <p>닫힘</p>
+          </div>
+          <div class="device_btn">
+            <img src="img/icon_pause.png" alt="멈춤">
+            <img src="img/icon_play.png" alt="열림">
+          </div>
+        </li>
+      </ul>
+    </section>
+
+</section> <!-- 오른쪽 박스 종료-->
+
+</section> <!-- =============================== 컨트롤 박스 전체 종료 =================================== -->
+
+
+
+
+<script src="js/jquery-1.11.2.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

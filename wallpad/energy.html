@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css" type="text/css" />
+   <link rel="stylesheet" href="css/reset.css">
+   <link rel="stylesheet" href="css/common.css">
+   <link rel="stylesheet" href="css/energy.css"> 
+ 
+   
+</head>
+ 
+<body>
+
+<!-- ============================= 상단 ================================= -->
+<header class="header">
+  <div class="left">
+    <span>09 : 26</span>
+    <span>
+      <img src="img/icon_sun.png" alt="맑음">
+      <span>24ºC</span>
+    </span>
+  </div>
+
+  <div class="right">
+    <img src="img/icon_wifi.png" alt="와이파이">
+    <img src="img/icon_setting.png" alt="설정">
+  </div>
+</header>
+
+<!-- =============================== 컨트롤 박스 전체 =================================== -->
+<section class="control_box">
+  <!-- 왼쪽 패널 탭 -->
+  <ul class="left_panel">
+    <li>
+      <a href="home.html">
+        <img src="img/icon_tab_home.png" alt="홈">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="panel_active">
+      <a href="mode.html">
+        <img src="img/icon_tab_active_mode.png" alt="모드">
+        <span>Mode</span>
+      </a>
+    </li>
+    <li>
+      <a href="device.html">
+        <img src="img/icon_tab_device.png" alt="디바이스">
+        <span>Devices</span>
+      </a>
+    </li>
+    <li>
+      <a href="security.html">
+        <img src="img/icon_tab_security.png" alt="보안">
+        <span>Security</span>
+      </a>
+    </li>
+    <li>
+      <a href="energy.html">
+        <img src="img/icon_tab_energy.png" alt="전력사용량">
+        <span>Energy</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- 오른쪽 컨트롤 박스 -->
+  <section class="right_panel energy_panel">
+    <div class="text"> 
+      <h2>Energy</h2>
+    </div>
+
+    <!-- =============================== grid용 전체 wrapper ==========================-->
+     <div class="grid_wrapper">
+
+      <!-- =========================== 일일/월별 사용량, 요금 ================================= -->
+      <!-- 오늘 전력 사용량 -->
+       <div class="today_usage today_card">
+        <h5>Today</h5>
+        <!-- 수치 -->
+        <div class="usage_number">
+          <div class="number">
+            <p><span id="todayTotal">4.8</span>kWh</p>
+            <span>￦1,280</span>
+          </div>
+          <div><img src="img/icon_energy_electricity.png" alt="전력 아이콘"></div>
+        </div>
+        <!-- 비교 -->
+         <p><img src="img/icon_energy_triangle.png" alt="감소"><span>18%</span> vs yesterday</p>
+       </div>
+      <!-- 오늘 전력 사용량 종료 -->
+
+      <!-- 월별 사용 요금 -->
+       <div class="today_usage monthly_estimate monthly_card">
+        <h5>Monthly Estimate</h5>
+        <!-- 수치 -->
+        <div class="usage_number">
+          <div class="number">
+            <p>￦42,300</p>
+            <span>160 kWh</span>
+          </div>
+          <div><img src="img/icon_energy_graph.png" alt="그래프 아이콘"></div>
+        </div>
+        <!-- 비교 -->
+         <p><img src="img/icon_energy_triangle.png" alt="감소"><span>12%</span> vs last month</p>
+       </div>
+      <!-- 월별 사용 요금 종료 -->
+
+      <!-- 지난달 전력 사용량 -->
+       <div class="today_usage last_card">
+        <h5>Today</h5>
+        <!-- 수치 -->
+        <div class="usage_number">
+          <div class="number">
+            <p><span>149</span>kWh</p>
+            <span>￦38,200</span>
+          </div>
+          <div><img src="img/icon_energy_graph.png" alt="그래프 아이콘"></div>
+        </div>
+        <!-- 비교 -->
+         <p><img src="img/icon_energy_triangle.png" alt="감소"><span>9%</span> vs last month</p>
+       </div>
+      <!-- 지난달 전력 사용량 종료 -->
+     <!-- =========================== 일일/월별 사용량, 요금 종료 ================================= -->
+
+
+      <!-- =========================== 시간별 전력 사용량 그래프=============================== -->
+       <article class="hourly_usage">
+        <h5>Hourly Usage</h5>
+        <div class="hourly_chart_box">
+          <span class="chart_unit">kWh</span>
+          <svg id="hourlyChart" role="img" aria-label="시간별 전력 사용량 그래프"></svg>
+          <div class="chart_tooltip">
+            <strong class="tooltip_usage"></strong>
+            <span class="tooltip_time"></span>
+          </div>
+        </div>
+       </article>
+      <!-- =========================== 시간별 전력 사용량 그래프 종료=============================== -->
+
+      <!-- ============================기기별 전력 사용량 순위 ================================= -->
+      <div class="top_device">
+        <h5>Top Devices</h5>
+        <ul>
+          <li>
+            <div><img src="img/icon_energy_air.png" alt="에어컨"></div>
+            <p>Air Conditioner</p>
+            <div class="device_usage">
+              <p class="usage_bar"><span class="used" style="--usage-width: 60%;"></span></p>
+              <span>2.88 kWh</span>
+            </div>
+            <span>60%</span>
+          </li>
+          <li>
+            <div><img src="img/icon_energy_lamp.png" alt="책상 조명"></div>
+            <p>Desk Lamp</p>
+            <div class="device_usage">
+              <p class="usage_bar"><span class="used" style="--usage-width: 18%;"></span></p>
+              <span>0.86 kWh</span>
+            </div>
+            <span>18%</span>
+          </li>
+          <li>
+            <div><img src="img/icon_energy_refrigerator.png" alt="냉장고"></div>
+            <p>Refrigerator</p>
+            <div class="device_usage">
+              <p class="usage_bar"><span class="used" style="--usage-width: 10%;"></span></p>
+              <span>0.48 kWh</span>
+            </div>
+            <span>10%</span>
+          </li>
+          <li>
+            <div><img src="img/icon_energy_tv.png" alt="티비"></div>
+            <p>TV</p>
+            <div class="device_usage">
+              <p class="usage_bar"><span class="used" style="--usage-width: 7%;"></span></p>
+              <span>0.34 kWh</span>
+            </div>
+            <span>7%</span>
+          </li>
+          <li>
+            <div><img src="img/icon_energy_cooktop.png" alt="쿡탑"></div>
+            <p>Cooktop</p>
+            <div class="device_usage">
+              <p class="usage_bar"><span class="used" style="--usage-width: 5%;"></span></p>
+              <span>0.24 kWh</span>
+            </div>
+            <span>5%</span>
+          </li>
+        </ul>
+      </div>
+      <!-- ============================기기별 전력 사용량 순위 종료 ================================= -->
+    
+      <!-- ============================= 대기전력/세이브 모드 ================================ -->
+     <!-- 대기 전력 -->
+      <div class="standby_power">
+        <!-- 제목 -->
+        <div class="standby_title">
+          <div><img src="img/icon_energy_warn.png" alt="경고 아이콘"></div>
+          <h5>Standby Power</h5>
+        </div>
+
+        <!-- 사용량 -->
+         <div class="standby_usage">
+          <div>
+            <p>0.6 <span>kWh</span></p>
+            <small>￦160 <span>High</span></small>
+          </div>
+          <div><img src="img/icon_energy_power.png" alt="전력 이미지"></div>
+         </div>
+
+         <p>Power used by devices in standby</p>
+      </div>
+      <!-- 대기 전력 종료 -->
+
+      <!-- 세이브 모드 -->
+       <div class="save_mode">
+        <!-- 왼쪽 텍스트 -->
+        <div class="save_left">
+          <!-- 제목 -->
+          <div class="standby_title">
+            <div><img src="img/icon_energy_leaf.png" alt="절약 아이콘"></div>
+            <h5>Save Mode</h5>
+          </div>
+
+          <p>Reduce unnecessary usage and save energy.</p>
+
+          <button class="save_btn">Enable</button>
+
+        </div>
+        <!-- 왼쪽 텍스트 종료 -->
+
+        <div><img src="img/icon_energy_save.png" alt="절약 아이콘"></div>
+
+       </div>
+      <!-- 세이브 모드 종료 -->
+      <!-- ============================= 대기전력/세이브 모드 종료 ================================ -->
+    
+    </div>
+    <!-- =============================== grid용 전체 wrapper 종료 ==========================-->
+
+  </section>
+  <!-- 오른쪽 컨트롤 박스 종료 -->
+
+</section> <!-- =============================== 컨트롤 박스 전체 종료 =================================== -->
+
+
+
+
+<script src="js/jquery-1.11.2.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/energy.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

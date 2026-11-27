@@ -1,0 +1,2998 @@
+@charset "utf-8";
+
+@import url('https://fonts.googleapis.com/css2?family=Abel&family=Ballet:opsz@16..72&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abel&family=Ballet:opsz@16..72&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abel&family=Ballet:opsz@16..72&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Noto+Serif+KR:wght@200..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+a {text-decoration: none; color: #000 }
+body {background: #E7E5DD;}
+
+/* #####################################헤더#################################### */
+
+/* ********************************************************* */
+/* 히어로 이미지 */
+.hero_img-mbtb {display: block;}
+.hero_img-pc {display: none;}
+
+.header-pc {display: none;} /*pc헤더 미리숨김*/
+.headertop {display: none;} /*pc 헤더 상단 미리숨김*/
+.gnb {display: none;} /*pc풀메뉴판 미리 숨김*/
+
+.top_header-mbtb {display: block;}
+a {text-decoration: none; color: #000}
+body {background: #E7E5DD;}
+
+
+
+/* #####################################헤더#################################### */
+
+/* ********************************************************* */
+.header-pc {display: none;} /*pc헤더 미리숨김*/
+.headertop {display: none;} /*pc 헤더 상단 미리숨김*/
+.gnb {display: none;} /*pc풀메뉴판 미리 숨김*/
+/* ********************************************************* */
+/* #####################################메인 히어로#################################### */
+
+/* 배경 이미지 위에 헤더랑 슬로건 올리기 */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+/* 배경 이미지 */
+.hero .hero_img-mbtb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.hero .hero_img-mbtb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+/* #####################################히어로 상단 헤더#################################### */
+
+/* 헤더 상단 고정 */
+.top_header-mbtb {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 90%;
+  z-index: 20;
+}
+
+/* 상단 헤더 로고 */
+.top_header-mbtb h1 {
+  font-size: 2rem;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 200;
+  text-align: center;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* 상단 헤더 로고 폰트 */
+.top_header-mbtb h1 a {
+  color: #fff;
+}
+
+/* 아이콘 */
+.top_header-mbtb .icon {
+  width: 90%;
+}
+
+
+/* #####################################슬로건#################################### */
+
+/* 슬로건 파트 */
+.slo {
+  width: 90%;
+  text-align: center;
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+
+.slo small {
+  font-family: "Raleway", serif;
+  font-weight: 350;
+  font-size: 1rem;
+  color: #C8A96A;
+}
+
+.slo h2 {
+  color: #fff;
+  font-size: 2.5rem;
+  font-weight: 300;
+  font-family: "Cormorant Garamond", serif;
+  margin-top: 20px;
+}
+
+/* 버튼 */
+.slo .button {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 40px;
+}
+
+.slo a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 35px;
+  font-family: "Pretendard", sans-serif;
+  font-weight: 300;
+  font-size: 1rem;
+}
+
+.slo .Cbtn {
+  background: #CAB07B;
+}
+
+.slo .Gbtn {
+  border: #fff solid 1px;
+  color: #fff;
+}
+
+
+/* #########################스크롤 시 등장 헤더############################ */
+
+.scroll_header-mbtb {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  display: block;
+  width: 100%;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(3px);
+  border-bottom: #C8A96A solid 1px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+.scroll_header-mbtb h1 {
+  margin: 0 auto;
+  width: 85px;
+  height: 60px;
+}
+
+.scroll_header-mbtb h1 img {
+  width: 100%;
+  height: 60px;
+  object-fit: cover;
+}
+
+.scroll_header-mbtb .top {
+  width: 100%;
+  height: 60px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  z-index: 20;
+}
+
+.scroll_header-mbtb .top .icon {
+  width: 20px;
+}
+
+
+/* #####################################효과 / 인터랙션#################################### */
+
+/* 첫 진입 시 이미지 살짝 줌아웃 */
+.hero .hero_img-mbtb img,
+.hero .hero_img-pc img {
+  transform: scale(1.12);
+  animation: heroZoomOut 2.2s ease forwards;
+  transition: transform 0.9s ease, filter 0.9s ease;
+  will-change: transform, filter;
+}
+
+@keyframes heroZoomOut {
+  to {
+    transform: scale(1.04);
+  }
+}
+
+/* 스크롤로 다음 섹션 넘어갈 때 이미지 어둡게 + 축소 */
+.hero.is-leaving .hero_img-mbtb img,
+.hero.is-leaving .hero_img-pc img {
+  transform: scale(1);
+  filter: brightness(0.65);
+}
+
+/* 상단 흰색 헤더 자연스럽게 숨김 */
+.top_header-mbtb,
+.headertop {
+  transition: opacity 0.3s ease;
+}
+
+.top_header-mbtb.is-hide,
+.headertop.is-hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 슬로건은 위로 살짝 사라짐 */
+.slo {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+.hero.is-leaving .slo {
+  opacity: 0;
+  transform: translate(-50%, -24px);
+}
+
+/* 모바일/태블릿 스크롤 헤더는 위에서 내려오듯 등장 */
+.scroll_header-mbtb {
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+}
+
+.scroll_header-mbtb.is-show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* PC 스크롤 헤더 등장 */
+.gnb {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.gnb.on {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+
+
+/* @@@@@@@@@@@@@ data JS구현용 css@@@@@@@@@@@@@ */
+
+.animated {
+  animation-duration: 2s;
+  animation-fill-mode: both;
+}
+
+.fadeIn {
+  animation-name: fadeIn;
+  visibility: visible;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+/* GIFT 호버 줌 */
+.gift ul li .img_wrap {
+  overflow: hidden;
+}
+
+.gift ul li img {
+  transition: transform 0.45s ease;
+}
+
+.gift ul li:hover img {
+  transform: scale(1.06);
+}
+
+/* #####################ABOUT GODIVA########################## */
+.about {
+  width: 100%;
+  background: #DED8CC;
+  padding: 30px 10px 70px;
+}
+
+.about .about_wrap {
+  width: 90%;
+  margin: 0 auto;
+}
+
+/* ### 메인 텍스트 ### */
+.about_txt {
+  width: 90%;
+  margin: 0 auto;
+  font-family: "Noto Serif KR";
+
+}
+
+/* 작은 텍스트 */
+.about_txt small {
+  font-size: 1.1rem;
+  color: #C8A96A;
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+}
+
+/* 메인 텍스트 */
+.about_txt h2 {
+  color: #514431;
+  font-family: "Noto Serif KR";
+  font-weight: 450;
+  font-size: 1.85rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* 본문 */
+.about_txt > p {
+  font-size: 1.1rem;
+  color: #7E6A4E;
+  line-height: 2;
+  margin-bottom: 60px;
+  font-family: "Pretendard";
+}
+
+/* ### data ### */
+/* data 전체 */
+.data {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+/* 숫자 */
+.data span {
+  font-size: 2rem;
+  font-family: "Cormorant Garamond",serif;
+  display: block;
+  color: #000000;
+}
+
+/* 숫자 밑 텍스트 */
+.data p {
+  font-family: "Noto Serif KR";
+  color: #514431;
+  margin-top: 20px;
+  font-size: 1rem;
+  width: 90%;
+}
+
+/* ### 지도 이미지 숨김 ### */
+.about .map {
+  display: none;
+}
+
+
+/* ### 타임라인 ### */
+.about .timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding-left: 64px;
+  margin-top: 70px;
+}
+
+/* 타임라인 막대기 */
+.about .timeline:before {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  bottom: 0;
+
+  content: "";
+  width: 1.5px;
+  background: #b19e82;
+}
+
+/* 타임라인 원형 */
+.about .dot {
+  position: relative;
+}
+
+.about .dot:before {
+  position: absolute;
+  content: "";
+  left: -53px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #7E6A4E;
+}
+
+/* ### 텍스트 ### */
+/* 년도 */
+.about .timeline span {
+  font-family: "Cormorant Garamond";
+  font-size: 1.7rem;
+  color: #7E6A4E;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* 설명 */
+.about .timeline p {
+    font-family: "Noto Serif KR";
+    color: #514431;
+}
+
+
+/* #########################자동슬라이드 배너############################ */
+/* **************숨김/표시***************** */
+.slide_banner .autobanner .banner-mbtb {display: block;}
+.slide_banner .autobanner .banner-pc {display: none;}
+/* ******************************* */
+
+.slide_banner {
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  position: relative;
+}
+
+.slide_banner .autobanner {
+  display: grid;
+  width: 100%;
+  height: 100%;
+}
+
+.slide_banner .autobanner > div {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.3s ease-in-out, visibility 1.3s ease-in-out;
+  position: relative;
+  pointer-events: none;
+}
+
+.slide_banner .autobanner > div.banner_on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+/* 배너 이미지 */
+.slide_banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* 버튼 */
+.Abtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 40px;
+  border: #C8A96A solid 1px;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 300;
+  color: #C8A96A;
+  position: absolute;
+  top: 40%;
+  left: 8%;
+  z-index: 5;
+}
+
+/* 인디케이터 */
+.slide_banner .idc {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 50;
+}
+
+.slide_banner .idc a {
+  display: block;
+  width: 15px;
+  height: 5px;
+  background: rgb(255, 255, 255, 0.7);
+  border-radius: 3px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.slide_banner .idc a.idc_on {
+  width: 40px;
+  background: gray;
+}
+
+/* 화살표 */
+.slide_banner .arrow {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.slide_banner .arrow a {
+  width: 8px;
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.slide_banner .arrow .prev {
+  left: 10px;
+}
+
+.slide_banner .arrow .next {
+  right: 10px;
+}
+
+.slide_banner .arrow a img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* #########################시그니처 상품 파트################################ */
+.signature {
+  width: 100%;
+  padding: 30px 10px 50px;
+}
+
+/* 메인 텍스트 */
+.signature .sig_txt_flex small {
+  font-size: 1.1rem;
+  font-family: "Cormorant Garamond",serif;
+  color: #C8A96A;
+}
+
+.signature h2 {
+  font-family: "Cormorant Garamond",serif;
+  font-size: 1.8rem;
+  color: #1F1F1F;
+}
+
+.signature .sig_txt_flex a {
+  display: flex;
+  align-items: center;
+  color: #C8A96A;
+  font-family: "abel";
+  margin-left: auto;
+  width: fit-content;
+  margin-top: 10px;
+  text-decoration: underline;
+}
+
+.signature .sig_txt_flex a img {
+  width: 25px;
+}
+
+/* ###### 셀렉션 파트 ###### */
+.selection {
+  margin-top: 20px;
+}
+
+/* 서브 설명 텍스트 숨김 */
+.selection .tab_sub {
+  display: none;
+}
+
+/* ###왼쪽 탭### */
+.selection .tab {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  font-family: "Cormorant Garamond", "Pretendard";
+}
+
+/* ### 탭 active 효과 ### */
+.selection .tab div {
+  cursor: pointer;
+  position: relative;
+}
+
+.selection .tab div.active .tab_title {
+  color: #4F3527;
+}
+
+.selection .tab div.active .tab_sub {
+  color: #5F5045;
+}
+
+/* 개별 탭 */
+.selection .tab div {
+  width: 100%;
+  border-top: #D4C4AD solid 1px;
+  border-bottom: #D4C4AD solid 1px;
+  padding: 10px;
+  text-align: center;
+}
+
+/* ### 모바일/태블릿 탭 active border ### */
+.selection .tab div.active {
+  border-top: #6B402B solid 2px;
+  border-bottom: #6B402B solid 2px;
+}
+
+.selection .tab div.active .tab_title.mb {
+  color: #4F3527;
+}
+
+/* 개별 탭 타이틀 번호 */
+.selection .tab_title span {
+  color: #BC955A;
+  margin-right: 10px;
+  display: block;
+}
+
+/* 개별 탭 타이틀 */
+/* pc 타이틀 숨김 */
+.selection .tab_title {
+  display: none;
+}
+
+/* 모바일 타이틀 */
+.selection .tab_title.mb {
+  color: #76654F;
+  font-size: 1.3rem;
+  font-weight: 600;
+  display: block;
+}
+
+
+/* ### 이미지 ### */
+.image_tab {
+  width: 100%;
+}
+
+.image_tab div {
+  display: none;
+  width: 95%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  margin: 15px auto;
+}
+
+/* active 상태 이미지 */
+.image_tab .active {
+  display: block;
+}
+
+.image_tab div img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+
+/* ### 하단 텍스트 전체 ### */
+.recom_tab {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 상품명+설명 */
+.recom_txt small {
+  font-size: 0.8rem;
+  font-family: "Pretendard";
+  color: #BC955A;
+  /* font-weight: bold; */
+}
+
+.recom_txt h2 {
+  font-size: 2rem;
+  color: #514431;
+}
+
+.recom_txt p {
+  color: #716154;
+  font-family: "Pretendard";
+  font-weight: 400;
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+
+/* ##### taste range #### */
+.taste {
+  border-top: 1px solid #E2D4C3;
+  border-bottom: 1px solid #E2D4C3;
+  padding: 10px 0;
+}
+
+/* 개별 range */
+.taste div {
+  margin-bottom: 5px;
+}
+
+/* 텍스트 */
+.taste .taste_title {
+  color: #76654F;
+  font-family: "Cormorant Garamond";
+  font-weight: 700;
+  display: inline-block;
+  width: 100px;
+  font-size: 0.9rem;
+}
+
+/* 비활성 바, 전체 바 공통 style */
+.taste span {
+  display: inline-block;
+  width: 40px;
+  height: 6px;
+  border-radius: 20px;
+  background: #E1D2BF;
+  margin-right: 5px;
+}
+
+/* 활성 바 */
+.taste .active {
+  background: #6B402B;
+}
+
+/* ### recom_box 영역 ### */
+.recom_box {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  font-family:"Pretendard";
+}
+
+/* 개별 박스 */
+.recom_box div {
+  width: 100%;
+  height: 100px;
+  background: #E3DDD4;
+  border: #E1D2BD 1px solid;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding:10px;
+}
+
+.recom_box div small {
+  color: #BC955A;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.recom_box div p {
+  color: #716154;
+  font-weight: 500;
+  font-size: 0.88rem;
+}
+
+.recom_box .gift_for {
+  font-size: 0.8rem;
+  color: #C8A96A;
+}
+
+
+/* ### 가격, 버튼 라인 ### */
+
+/* 정렬 */
+.button_line {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+/* 가격 */
+.button_line p {
+  font-size: 1.5rem;
+  font-family: "Pretendard";
+  font-weight: 600;
+  margin-right: 15px;
+}
+
+
+/* 버튼 공통 style */
+.button_line a {  
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
+  height: 37px;
+  font-family: "Cormorant Garamond";
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* view 버튼*/
+.button_line .view {
+  border: #6B402B solid 1px;
+  color: #6B402B;
+}
+
+
+
+/* add cart 버튼 */
+.button_line .cart {
+  background: #6B402B;
+  color: #FFF8ED;
+}
+
+
+
+
+/* ######################아틀리에 노트############################ */
+.atelier {
+  width: 100%;
+  
+}
+
+/* 카카오 이미지 */
+.atelier img {
+  width: 100%;
+  display: block;
+}
+
+/* 메인 문구 파트 */
+.atelier .ate_txt {
+  width: 100%;
+  padding: 20px 20px 50px;
+   background: #55443B;
+
+}
+
+.atelier .ate_txt small {
+  font-family: "Cormorant Garamond",serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #C8A96A;
+  letter-spacing: 2px;
+}
+
+.atelier .ate_txt h2 {
+  font-family: "Cormorant Garamond",serif;
+  font-size: 2.5rem;
+  font-weight: 450;
+  color:rgb(217, 217, 217, 0.9);
+  margin: 10px 0 20px 0;
+}
+
+.atelier .ate_txt > p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #A2A2A2;
+  font-weight: 200;
+  font-family: "Pretendard";
+}
+
+
+/* 1,2,3 텍스트 */
+.atelier .ate_txt_box {
+  margin-top: 30px;
+  font-family: "Pretendard";
+  font-weight: 200;
+  font-size: 1.1rem;
+}
+.atelier .ate_txt_box p {
+  border-bottom: rgb(183, 183, 183, 0.5) solid 1px;
+  padding: 15px;
+  color: #E2E2E2;
+}
+
+.atelier .ate_txt_box p:first-child {
+  border-top: rgb(183, 183, 183, 0.5) solid 1px;
+}
+
+.atelier .ate_txt_box span {
+  color: #C8A96A;
+  font-weight: 450;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+/* ###################### GIFT ########################## */
+.gift {
+  width: 100%;
+  background: #DED8CC;
+  padding: 20px 10px;
+  font-family: "Cormorant Garamond",serif;
+}
+
+/* 메인 텍스트 */
+.gift .gift_txt {
+  width: 95%;
+  margin: 0 auto 20px;
+}
+
+.gift .gift_txt small {
+  font-size: 1.1rem;
+  color: #C8A96A;
+  font-weight: 500;
+}
+
+.gift .gift_txt h2 {
+  font-size: 2.5rem;
+  color: #1F1F1F;
+}
+
+.gift .gift_txt a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  margin-left: auto;
+  font-family: "abel";
+  color: #C8A96A;
+  text-decoration: underline;
+}
+
+.gift .gift_txt a img {
+  width: 25px;
+}
+
+/* 이미지 카드 */
+/* 이미지 */
+.gift ul li .img_wrap {
+  width: 100%;
+  aspect-ratio: 1 / 0.6;
+}
+
+.gift ul li img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  }
+
+/* 이미지카드 리스트 */
+.gift ul {
+  width: 100%;
+  padding: 10px;
+}
+
+.gift ul li {
+  width: 100%;
+  margin-bottom: 20px;
+  border: #D1B886 solid 1px;
+}
+
+
+/* 이미지카드 텍스트 */
+.gift ul li a {
+  display: block;
+}
+
+/* 텍스트 wrap */
+.gift .giftlist_txt {
+  padding: 20px 10px;
+}
+.gift ul li h3 {
+  font-size: 2.3rem;
+}
+
+.gift ul li p {
+  font-family: "Pretendard";
+  color: #747474;
+}
+
+
+/* ##################### STORE ######################## */
+.store_back-pc {display: none;}
+
+.store {
+  width: 100%;
+  position: relative;
+}
+
+/* 배경이미지 */
+.store .store_back-mbtb {
+  width: 100%;
+  display: block;
+}
+
+/* 메인 텍스트 */
+.store .store_txt {
+  width: 100%;
+  padding: 20px;
+  position: absolute;
+  top: 10px;
+}
+
+.store .store_txt small {
+  font-size: 1rem;
+  font-family: "Cormorant Garamond";
+  color: #C8A96A;
+  letter-spacing: 1px;
+}
+
+.store .store_txt h2 {
+  font-size: 2.3rem;
+  font-family: "Noto Serif KR";
+  font-weight: 200;
+  color: rgb(255, 255, 255, 0.8);
+  margin: 20px 0;
+}
+
+.store .store_txt p {
+  color: #E4E4E4;
+  font-family: "Noto Serif KR";
+  font-weight: 200;
+  font-size: 1rem;
+}
+
+/* 매장 찾기 박스 */
+.store .store_finder {
+  width: 90%;
+  height: 170px;
+  border: solid 1px rgb(166, 141, 92, 0.6);
+  background: rgb(0,0,0,0.3);
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translateX(-50%);
+  padding: 20px;
+  font-family: "Pretendard";
+}
+
+.store .store_finder p {
+  color: #BFBFBF;
+}
+
+.store .store_finder input {
+  background: rgb(215, 215, 215, 0.3);
+  border: #726447 solid 1px;
+  width: 100%;
+  height: 40px;
+  margin-top: 15px;
+  padding-left: 10px;
+}
+
+.store .store_finder input::placeholder {
+  color: #B9B9B9;
+}
+
+/* 검색 버튼 */
+.store_finder a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 30px;
+  background: #D1B886;
+  margin-top: 10px;
+  font-family: "Pretendard";
+  font-weight: 500;
+}
+
+/* ##########################와인 페어링 섹션############################## */
+.wine-pc {display: none;}
+
+.wine {
+  width: 100%;
+  padding: 20px 20px 60px 20px;
+  background: #241812;
+}
+/* 메인 텍스트 */
+.wine .wine_txt {
+  width: 100%;
+  font-family: "Cormorant Garamond",serif;
+  margin-bottom: 40px;
+}
+
+.wine .wine_txt small {
+  color: #C8A96A;
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.wine .wine_txt h2 {
+  color: #D9D9D9;
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin: 10px 0 20px;
+}
+
+.wine .wine_txt p {
+  color: rgb(255, 255, 255, 0.7);
+  font-family: "Pretendard";
+  font-weight: 200;
+}
+
+/* 1,2,3 텍스트 박스 */
+.wine .wine_txt_box {
+  width: 100%;
+}
+
+.wine .wine_txt_box li {
+  border-bottom: rgb(183, 183, 183, 0.5) solid 1px;
+  padding: 20px;
+  color: #E2E2E2;
+}
+
+.wine .wine_txt_box li:first-child {
+  border-top: rgb(183, 183, 183, 0.5) solid 1px;
+}
+
+.wine .wine_txt_box li .Wtitle {
+  color: rgb(235, 235, 235);
+  font-size: 1.7rem;
+  font-family: "Cormorant Garamond";
+  font-weight: 200;
+  margin-bottom: 10px;
+}
+
+.wine .wine_txt_box li p {
+  font-family: "Noto Serif KR";
+  color: rgb(235, 235, 235,0.6);;
+}
+
+.wine .wine_txt_box li .Wtitle span {
+  color: #D1B886;
+  margin-right: 10px;
+  font-size: 2rem;
+  font-family: "Cormorant Garamond",serif;
+}
+
+
+/* ####################이미지 카테고리 ####################*/
+.categ .wrap {display: none;}
+
+.categ {
+      width: 100%;
+      background: #E7E5DD;
+      padding: 15px 0;
+}
+
+.categ ul li {margin-bottom: 10px;}
+
+.categ ul li a {
+      position: relative;
+}
+
+.categ ul li a img {
+      margin: 0 auto;
+      display: block;
+      width: 95%;
+      height: 150px;
+      object-fit: cover;
+}
+.categ ul li a span {
+      font-size: 2rem;
+      color: rgba(255,255,255,0.85);
+      font-family: "EB Garamond", serif;
+}
+.categ ul li:nth-child(1) span {
+      position: absolute;
+      top: 20px; left: 40px;
+}
+
+.categ ul li:nth-child(2) span {
+      position: absolute;
+      top: 50%; right: 40px;
+      transform: translateY(-50%);
+}
+.categ ul li:nth-child(3) span {
+      position: absolute;
+      bottom: 20px; left: 40px;
+}
+.categ ul li:nth-child(4) span {
+      position: absolute;
+      bottom: 20px; right: 40px;
+}
+
+.categ ul li:last-child {
+      margin-bottom: 0;
+}
+
+
+
+
+/* ##########################브랜드 스토리############################ */
+.brandstory div .pc{display: none;}
+.brandstory div .mb {display: block;}
+.brandstory {
+      width: 100%;
+}
+.brandstory img {
+      width: 100%; height: 460px;
+      object-fit: cover;
+      display: block;
+}
+
+.brandstory div {
+      position: relative;}
+
+.brandstory div .BStext1 {
+      position: absolute;
+      top: 40px; left: 40px;
+      font-size: 2rem;
+      font-family: "EB Garamond",serif;
+      color: #fff;
+     
+}
+.brandstory div .BStext2 {
+      position: absolute;
+      top: 95px; left: 40px;
+      font-size: 2rem;
+      font-family: "EB Garamond",serif;
+      color: #fff;
+     
+}
+
+.BSbtn {
+  text-align: center;
+  display: block;
+  width: 280px;
+  height: 45px;
+  line-height: 45px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 400;
+  font-family: "EB Garamond", serif;
+  letter-spacing: 0.05rem;
+  box-shadow:
+    inset 1px 1px 1px rgba(200, 200, 200, 0.4),
+    0 8px 24px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  position: absolute;
+  bottom: 90px; left: 50%;
+  transform: translateX(-50%);
+}
+@media screen and (min-width:768px) and (max-width:1919px) {
+
+/* #####################################메인 히어로#################################### */
+
+/* 배경 이미지 위에 헤더랑 슬로건 올리기 */
+
+/* #####################################히어로 상단 헤더#################################### */
+
+/* 상단 헤더 로고 */
+.top_header-mbtb h1 {
+  font-size: 2.5rem;
+}
+
+
+/* 아이콘 */
+.top_header-mbtb .icon {
+  width: 100%;
+}
+
+
+/* #####################################슬로건#################################### */
+
+/* 슬로건 파트 */
+.slo small {
+  font-size: 1.3rem;
+}
+
+.slo h2 {
+  font-size: 3rem;
+}
+
+/* 버튼 */
+.slo .button {
+  justify-content: center;
+  gap: 30px;
+}
+
+.slo a {
+  width: 200px;
+}
+
+/* #########################스크롤 시 등장 헤더############################ */
+
+.scroll_header-mbtb .top {
+  gap: 20px;
+  padding: 0 20px;
+}
+
+.scroll_header-mbtb .top .icon {
+  width: 23px;
+}
+
+
+/* #####################ABOUT GODIVA########################## */
+
+.about .about_wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* ### 메인 텍스트 ### */
+.about_txt {
+  width: 100%;
+}
+
+/* 작은 텍스트 */
+.about_txt small {
+  font-size: 1.3rem;
+}
+
+/* 메인 텍스트 */
+.about_txt h2 {
+  font-size: 2.5rem;
+}
+
+/* 본문 */
+.about_txt > p {
+  font-size: 1.2rem;
+}
+
+/* ### data ### */
+/* data 전체 */
+.data {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 100px;
+  margin-bottom: 50px;
+}
+
+/* 숫자 */
+.data span {
+  font-size: 2.5rem;
+}
+
+/* 숫자 밑 텍스트 */
+.data p {
+  font-size: 1.1rem;
+  width: 100%;
+}
+
+/* ### 지도 이미지 표시 ### */
+.about .map {
+  display: block;
+  width: 40%;
+}
+
+.about .map img {
+  width: 100%;
+}
+
+/* ### 타임라인 ### */
+.about .timeline {
+  width: 45%;
+}
+
+
+/* ### 텍스트 ### */
+/* 년도 */
+.about .timeline span {
+  font-size: 2rem;
+}
+
+/* #########################자동슬라이드 배너############################ */
+/* 태블릿은 모바일/태블릿용 이미지 사용 */
+.slide_banner .autobanner .banner-mbtb {
+  display: block;
+}
+
+.slide_banner .autobanner .banner-pc {
+  display: none;
+}
+
+/* 태블릿 배너 높이 */
+.slide_banner {
+  height: auto;
+  margin-bottom: 0;
+}
+
+/* 이미지 비율 그대로 보여주기 */
+.slide_banner .autobanner {
+  display: grid;
+  width: 100%;
+}
+
+.slide_banner .autobanner > div {
+  grid-area: 1 / 1;
+  width: 100%;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.3s ease-in-out, visibility 1.3s ease-in-out;
+  position: relative;
+  pointer-events: none;
+}
+
+.slide_banner .autobanner > div.banner_on {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  z-index: 1;
+}
+
+.slide_banner img {
+  width: 100%;
+  height: auto;
+  object-fit: initial;
+  display: block;
+}
+
+/* 버튼 */
+.Abtn {
+  width: 200px;
+  height: 45px;
+  font-size: 1.2rem;
+}
+
+/* 인디케이터 */
+.slide_banner .idc {
+  bottom: 18px;
+  left: 28px;
+  z-index: 50;
+}
+
+.slide_banner .idc .idc_on {
+  width: 60px;
+  background: gray;
+}
+
+/* 화살표 */
+.slide_banner .arrow a {
+  width: 13px;
+}
+
+.slide_banner .arrow .prev {
+  left: 18px;
+}
+
+.slide_banner .arrow .next {
+  right: 18px;
+}
+
+
+
+/* #########################시그니처 상품 파트################################ */
+.signature {
+  width: 90%;
+  margin: 0 auto;
+  padding: 40px 0 70px;
+}
+
+/* 메인 텍스트 */
+
+.signature .sig_txt_flex small {
+  font-size: 1.5rem;
+}
+
+.signature .sig_txt_flex h2 {
+  font-size: 3rem;
+}
+
+.signature .sig_txt_flex a {
+  margin-left: auto;
+  width: fit-content;
+  font-size: 1.2rem;
+
+}
+
+
+/* ###### 셀렉션 파트 ###### */
+.selection {
+  margin-top: 30px;
+}
+
+/* ###왼쪽 탭### */
+.selection .tab {
+  gap: 10px;
+}
+
+
+/* ### 모바일/태블릿 탭 active border ### */
+.selection .tab div.active {
+  border-top: #6B402B solid 2px;
+  border-bottom: #6B402B solid 2px;
+}
+
+.selection .tab div.active .tab_title.mb {
+  color: #4F3527;
+}
+
+/* 개별 탭 타이틀 번호 */
+.selection .tab_title span {
+  color: #BC955A;
+  margin-right: 10px;
+  display: block;
+}
+
+/* 개별 탭 타이틀 */
+
+/* 타이틀 */
+.selection .tab_title.mb {
+  font-size: 1.7rem;
+}
+
+
+/* ### 이미지 ### */
+.image_tab {
+  width: 100%;
+}
+
+.image_tab div {
+  width: 100%;
+  margin: 30px 0;
+}
+
+
+/* ### 하단 텍스트 전체 ### */
+.recom_tab {
+  width: 100%;
+}
+
+/* 상품명+설명 */
+.recom_txt small {
+  font-size: 0.95rem;
+}
+
+.recom_txt h2 {
+  font-size: 2.5rem;
+}
+
+.recom_txt p {
+  font-size: 1.05rem;
+}
+
+/* ##### taste range #### */
+
+/* 개별 range */
+.taste div {
+  margin-bottom: 5px;
+}
+
+/* 텍스트 */
+.taste .taste_title {
+  width: 140px;
+  font-size: 1.2rem;
+}
+
+/* 비활성 바, 전체 바 공통 style */
+.taste span {
+  width: 70px;
+  height: 7px;
+}
+
+/* ### recom_box 영역 ### */
+
+/* 개별 박스 */
+.recom_box div {
+  height: 120px;
+}
+
+.recom_box div small {
+  font-size: 0.9rem;
+}
+
+.recom_box div p {
+  font-size: 1.1rem;
+}
+
+.recom_box .gift_for {
+  font-size: 0.9rem;
+}
+
+
+/* ### 가격, 버튼 라인 ### */
+
+/* 정렬 */
+.button_line {
+  justify-content: space-between;
+}
+
+/* 가격 */
+.button_line p {
+  font-size: 2rem;
+  margin-right: 25px;
+}
+
+
+/* 버튼 공통 style */
+.button_line a {  
+  width: 230px;
+  height: 45px;
+  font-size: 1rem;
+}
+
+
+
+
+/* ######################아틀리에 노트############################ */
+.atelier .ate_txt {
+  padding: 35px 35px 60px 35px;
+}
+
+/* 메인 문구 파트 */
+.atelier .ate_txt small {
+  font-size: 1.3rem;
+}
+
+.atelier .ate_txt h2 {
+  font-size: 3.3rem;
+}
+
+.atelier .ate_txt > p {
+  font-size: 1.5rem;
+}
+
+
+/* 1,2,3 텍스트 */
+.atelier .ate_txt_box {
+  font-size: 1.3rem;
+}
+.atelier .ate_txt_box p {
+  padding: 25px;
+}
+
+
+/* ###################### GIFT ########################## */
+/* 메인 텍스트 */
+.gift .gift_txt small {
+  font-size: 1.5rem;
+}
+
+.gift .gift_txt h2 {
+  font-size: 3.5rem;
+}
+
+.gift .gift_txt a {
+ font-size: 1.3rem;
+}
+
+/* 이미지 카드 */
+
+/* 이미지카드 리스트 */
+.gift ul {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gift ul li {
+  width: 45%;
+  margin:0px;
+}
+
+/* 텍스트 wrap */
+.gift ul li h3 {
+  font-size: 2.8rem;
+}
+
+.gift ul li p {
+ font-size: 1.1rem;
+}
+
+
+/* ##################### STORE ######################## */
+.store_back-pc {display: none;}
+.store img {
+  aspect-ratio: 1/1;
+}
+/* 메인 텍스트 */
+.store .store_txt {
+  top: 30px;
+}
+
+.store .store_txt small {
+  font-size: 1.5rem;
+}
+
+.store .store_txt h2 {
+  font-size: 2.8rem;
+}
+
+.store .store_txt p {
+  margin-top: 40px;
+  font-size: 1.2rem;
+}
+
+/* 매장 찾기 박스 */
+.store .store_finder {
+  height: 250px;
+  position: absolute;
+  top: 40%; left: 50%;
+  transform: translateX(-50%);
+}
+
+.store .store_finder p {
+  font-size: 1.5rem;
+}
+
+.store .store_finder input {
+  width: 100%;
+  height: 55px;
+}
+
+.store .store_finder input::placeholder {
+  font-size: 1rem;
+}
+
+/* 검색 버튼 */
+.store_finder a {
+  height: 45px;
+  font-size: 1.2rem;
+  margin-top: 20px;
+}
+
+/* ##########################와인 페어링 섹션############################## */
+.wine-pc {display: none;}
+
+.wine {
+  padding: 60px 30px;
+}
+
+/* 메인 텍스트 */
+.wine .wine_txt small {
+  font-size: 1.5rem;
+}
+
+.wine .wine_txt h2 {
+  font-size: 3.5rem;
+}
+
+.wine .wine_txt p {
+  font-size: 1.3rem;
+}
+
+/* 1,2,3 텍스트 박스 */
+.wine .wine_txt_box li {
+  padding: 30px;
+}
+
+
+.wine .wine_txt_box li .Wtitle {
+  font-size: 2rem;
+}
+
+.wine .wine_txt_box li p {
+ font-size: 1.3rem;
+}
+
+.wine .wine_txt_box li .Wtitle span {
+  font-size: 2.5rem;
+}
+
+
+
+/* ########################이미지카테고리########################### */
+.categ div .wrap {display: none;}
+.categ ul li a img {
+      width: 95%;
+      height: 250px;
+}
+.categ ul li a span {
+      font-size: 3rem;
+}
+
+/* ##########################브랜드 스토리############################ */
+.brandstory img {
+      width: 100%; height: 700px;
+}
+
+.brandstory div .BStext1 {
+      position: absolute;
+      top: 60px; left: 40px;
+      font-size: 3.2rem;
+}
+.brandstory div .BStext2 {
+      position: absolute;
+      top: 135px; left: 40px;
+      font-size: 3.2rem;     
+}
+
+.BSbtn {
+  width: 480px;
+  height: 60px;
+  line-height: 60px;
+  font-size: 1.6rem;
+}
+
+
+}
+
+@media screen and (min-width:1440px) {
+
+
+/* section {
+  min-height: 100vh;
+} */
+
+.header-pc {display: block;} /*pc헤더*/
+.headertop {display: block;} /*pc 헤더 상단*/
+.gnb {display: block;} /*pc풀메뉴판 숨김*/
+
+.hero_img-mbtb {display: none;}
+.hero_img-pc {display: block;}
+.top_header-mbtb {display: none;} /*모바일+태블릿 공통 탑 헤더 숨김*/
+
+
+
+/* ###########################히어로############################### */
+/* 배경 이미지 */
+.hero_img-pc img {
+  display: block;
+  width: 100%; 
+  object-fit: cover;
+}
+
+/* #################고정 히어로 헤더################## */
+.headertop { 
+    position: fixed; 
+    top: 0; 
+    left: 50%; 
+    transform: translateX(-50%);
+    width: 100%;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+}    
+/* 로고 */
+.headertop h1 { 
+  width: fit-content;
+  font-family: "Cormorant Garamond",serif;
+  position: absolute;
+  left: 50%; top: 0;
+  transform: translateX(-50%);
+}
+
+.headertop h1 a {
+    color: #fff;
+    font-size: 4rem;
+    font-weight: 300;
+}
+
+/* 헤더 목록 */
+.headertop .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 25px; 
+}
+   
+/* 검색 */
+.headertop .search {
+   display: flex;
+   align-items: center;
+}
+
+.headertop .search img {
+  width: 23px;
+}
+
+.headertop .search input,
+.gnb .search input {
+  width: 0;
+  height: 30px;
+  padding: 0;
+  margin-left: 0;
+  opacity: 0;
+  border: none;
+  background: rgba(255,255,255,0.8);
+  overflow: hidden;
+  transition: width 0.35s ease, opacity 0.25s ease, padding 0.35s ease, margin 0.35s ease;
+}
+
+.headertop .search.is-open input,
+.gnb .search.is-open input {
+  width: 200px;
+  padding-left: 7px;
+  margin-left: 5px;
+  opacity: 1;
+}
+
+
+/* 검색창 */
+.headertop .search input {
+    border: none;
+    background: rgba(255,255,255,0.8);
+    width: 200px;
+    height: 30px;
+    padding-left: 7px;
+    margin-left: 5px;
+}
+
+.headertop .top li a {
+  color: #fff;
+  font-family: "Cormorant Garamond",serif;
+  font-size: 1.3rem;
+}
+
+.headertop .top li a img {
+    width: 24px;
+    vertical-align: middle;
+}
+
+
+/* ===== 스크롤 헤더 ===== */
+.headertop.is-hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gnb { 
+  width: 100%;
+  background: transparent;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: 0.2s;
+  height: fit-content;
+  pointer-events: auto;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-100%);
+}
+
+.gnb.on {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+
+.gnb .gnb-list a {
+  color: #fff; 
+  font-weight: 400;
+  font-family: "Cormorant Garamond";
+  font-size: 1.1rem;
+}
+
+/* 풀메뉴- 왼쪽 탭메뉴 */
+.full-leftlist {
+  min-width: 150px; /* 고정 너비 */
+  flex-shrink: 0;   /* 줄어들지 않게 */
+  margin-left: 64px;
+  font-size: 1.1rem;
+  font-family: "Pretendard";
+  font-weight: 300;
+}
+
+/* 풀메뉴 오른쪽 이미지 메뉴 */
+.product-rightlist {
+  display: flex;
+  justify-content: start; /* space-between → flex-start */
+  align-items: center;
+  margin-left: 32px;
+  gap: 24px;
+  text-align: center;
+  font-family: "abel",serif;
+  flex: 1; /* 나머지 공간 차지 */
+  margin-top: 55px;
+}
+
+
+.product-rightlist li a {
+  width: 150px;
+  height: 128px;
+  display: block;
+}
+
+
+
+/* #####################################메인 히어로#################################### */
+
+/* #####################################슬로건#################################### */
+
+/* 슬로건 파트 */
+.slo {
+  width: 90%;
+  text-align: center;
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+
+.slo small {
+  font-size: 1.7rem;
+}
+
+.slo h2 {
+  font-size: 5rem;
+}
+
+/* 버튼 */
+.slo .button {
+  justify-content: center;
+  margin-top: 60px;
+  gap: 50px;
+}
+
+.slo a {
+  width: 300px;
+  height: 50px;
+  font-size: 1.2rem;
+}
+
+/* 버튼 호버 */
+.slo .Cbtn:hover {
+  background: #b2955a;
+}
+
+.slo .Gbtn:hover {
+  background: rgb(255, 255, 255,0.5);
+  border: transparent solid 1px;
+  color:#000;
+}
+
+/* #####################ABOUT GODIVA########################## */
+.about {
+  width: 100%;
+  height: 660px;
+  padding: 50px;
+}
+
+.about_wrap {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0px;
+}
+
+
+/* ### 텍스트 영역 ### */
+.about_txt {
+  width: 40%;
+  font-family: "Noto Serif KR";
+}
+
+/* 작은 텍스트 */
+.about_txt small {
+  font-size: 1.4rem;
+  color: #C8A96A;
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+}
+
+/* 메인 텍스트 */
+.about_txt h2 {
+  color: #514431;
+  font-family: "Noto Serif KR";
+  font-weight: 450;
+  font-size: 2.7rem;
+  margin-bottom: 30px;
+  line-height: 1.6;
+}
+
+/* 본문 */
+.about_txt > p {
+  font-size: 1.1rem;
+  color: #7E6A4E;
+  line-height: 1.8;
+  margin-bottom: 36px;
+  font-family: "Pretendard";
+  width: 90%;
+}
+
+
+/* ### 지도 이미지 ### */
+.about .about_wrap .map {
+  width: 15%;
+  display: block;
+}
+
+.about .map img {
+  width: 135%;
+  display: block;
+}
+
+/* ### data ### */
+/* data 전체 */
+.data {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+/* 숫자 */
+.data span {
+  font-size: 3rem;
+  font-family: "Cormorant Garamond",serif;
+  display: block;
+  color: #000000;
+}
+
+/* 숫자 밑 텍스트 */
+.data p {
+  font-family: "Noto Serif KR";
+  color: #514431;
+  margin-top: 12px;
+  font-size: 0.95rem;
+  width: 90%;
+}
+
+/* ### 타임라인 ### */
+.about .timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+  padding-left: 192px;
+  margin-top: 0px;
+}
+
+/* 타임라인 막대기 */
+.about .timeline:before {
+  position: absolute;
+  left: 160px;
+  top: 0;
+  bottom: 0;
+
+  content: "";
+  width: 2px;
+  height: 100%;
+  background: #b19e82;
+}
+
+/* 타임라인 원형 */
+.about .dot {
+  position: relative;
+}
+
+.about .dot:before {
+  position: absolute;
+  content: "";
+  left: -38px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #7E6A4E;
+}
+
+/* ### 텍스트 ### */
+/* 년도 */
+.about .timeline span {
+  font-family: "Cormorant Garamond";
+  font-size: 2rem;
+  color: #7E6A4E;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: block;
+}
+
+/* 설명 */
+.about .timeline p {
+    font-family: "Noto Serif KR";
+    color: #7E6A4E;
+    font-size: 1.05rem;
+}
+
+/* #########################자동슬라이드 배너############################ */
+/* **************숨김/표시***************** */
+.slide_banner .autobanner .banner-mbtb {display: none;}
+.slide_banner .autobanner .banner-pc {display: block;}
+/* ******************************* */
+
+.slide_banner {
+  height: auto;
+  margin-bottom: 0;
+}
+
+.slide_banner .banner-pc {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* 버튼 */
+.autobanner .Abtn {
+  width: 350px;
+  height: 70px;
+  font-size: 1.7rem;
+  position: absolute;
+  top: 80%;
+  left: 7%;
+}
+
+/* 인디케이터 */
+.slide_banner .idc {
+  gap: 15px;
+  position: absolute;
+  bottom: 20px;
+  left: 3%;
+  z-index: 50;
+}
+
+.slide_banner .idc .idc_on {
+  width: 100px;
+}
+
+.slide_banner .idc a {
+  width: 15px;
+  height: 6px;
+}
+
+/* 화살표 */
+.slide_banner .arrow a {
+  width: 15px;
+}
+
+
+
+
+
+
+/* #########################시그니처 상품 파트################################ */
+.signature {
+    width: 85%;
+    margin: 0 auto;
+    padding: 60px 0px 0px;
+  }
+
+  /* 메인 텍스트 */
+  .signature .sig_txt_flex {
+    display: flex;
+    justify-content: space-around;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: 30px;
+  }
+
+  .signature .sig_txt_flex small {
+    font-size: 1.5rem;
+    font-family: "Cormorant Garamond", serif;
+    color: #C8A96A;
+  }
+
+  .signature .sig_txt_flex h2 {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 3.5rem;
+    color: #1F1F1F;
+  }
+
+  .signature .sig_txt_flex a {
+    display: flex;
+    align-items: center;
+    margin-left: 0;
+    margin-top: 0;
+    width: auto;
+    font-size: 1.1rem;
+    color: #C8A96A;
+    font-family: "abel";
+    font-weight: bold;
+  }
+
+  .signature .sig_txt_flex a img {
+    width: 25px;
+  }
+
+  /* ###### 셀렉션 파트 ###### */
+  .selection {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* ###왼쪽 탭### */
+  .selection .tab {
+    width: 26%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    font-family: "Cormorant Garamond", "Pretendard";
+  }
+
+  .selection .tab .tab_title.mb {
+    display: none;
+  }
+
+  .selection .tab .tab_title:not(.mb) {
+    display: block;
+  }
+
+  .selection .tab_sub {
+    display: block;
+  }
+
+  .selection .tab div {
+    width: 100%;
+    border-top: #D4C4AD solid 1px;
+    border-bottom: none;
+    padding: 24px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .selection .tab div:last-child {
+    border-bottom: #D4C4AD solid 1px;
+    padding-bottom: 24px;
+  }
+
+  .selection .tab div.active {
+    border-top: #D4C4AD solid 1px;
+    border-bottom: none;
+  }
+
+  .selection .tab div.active:last-child {
+    border-bottom: #D4C4AD solid 1px;
+  }
+
+  .selection .tab div.active::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 65%;
+    background: #6B402B;
+  }
+
+  .selection .tab div.active::after {
+    display: none;
+  }
+
+  .selection .tab_title span {
+    display: inline;
+    color: #BC955A;
+    margin-right: 10px;
+  }
+
+  .selection .tab_title {
+    color: #76654F;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  .selection .tab div.active .tab_title {
+    color: #4F3527;
+  }
+
+  .selection .tab_sub {
+    font-size: 0.95rem;
+    color: #716154;
+    margin-left: 30px;
+  }
+
+  .selection .tab div.active .tab_sub {
+    color: #5F5045;
+  }
+
+  /* ### 이미지 ### */
+  .image_tab {
+    width: 32%;
+  }
+
+  .image_tab div {
+    display: none;
+    width: 95%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin: 0;
+  }
+
+  .image_tab .active {
+    display: block;
+  }
+
+  .image_tab div img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* ### 오른쪽 텍스트 전체 ### */
+  .recom_tab {
+    width: 36%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* 상품명+설명 */
+  .recom_txt small {
+    font-size: 1rem;
+    font-family: "Pretendard";
+    color: #BC955A;
+  }
+
+  .recom_txt h2 {
+    font-size: 2.6rem;
+    color: #514431;
+    font-family: "Cormorant Garamond", serif;
+  }
+
+  .recom_txt p {
+    color: #716154;
+    font-family: "Pretendard";
+    font-weight: 400;
+    font-size: 1rem;
+    margin-top: 15px;
+  }
+
+  /* ##### taste range #### */
+  .taste {
+    border-top: 1px solid #E2D4C3;
+    border-bottom: 1px solid #E2D4C3;
+    padding: 14px 0;
+    margin: 8px 0;
+  }
+
+  .taste div {
+    margin-bottom: 5px;
+  }
+
+  .taste .taste_title {
+    color: #76654F;
+    font-family: "Cormorant Garamond";
+    font-weight: 700;
+    display: inline-block;
+    width: 120px;
+    font-size: 1.1rem;
+  }
+
+  .taste span {
+    display: inline-block;
+    width: 54px;
+    height: 7px;
+    border-radius: 20px;
+    background: #E1D2BF;
+    margin-right: 5px;
+  }
+
+  .taste .active {
+    background: #6B402B;
+  }
+
+  /* ### recom_box 영역 ### */
+  .recom_box {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-family: "Pretendard";
+  }
+
+  .recom_box div {
+    width: 95%;
+    height: 130px;
+    background: #E3DDD4;
+    border: #E1D2BD 1px solid;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .recom_box div small {
+    color: #BC955A;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .recom_box div p {
+    color: #716154;
+    font-weight: 500;
+    font-size: 1rem;
+  }
+
+  .recom_box .gift_for {
+    font-size: 0.9rem;
+    color: #C8A96A;
+  }
+
+  /* ### 가격, 버튼 라인 ### */
+  .button_line {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .button_line p {
+    font-size: 1.7rem;
+    font-family: "Pretendard";
+    font-weight: 600;
+    margin-right: 8px;
+  }
+
+  .button_line a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 140px;
+    height: 48px;
+    font-family: "Cormorant Garamond";
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+
+  .button_line .view {
+    border: #6B402B solid 1px;
+    color: #6B402B;
+  }
+
+  .button_line .view:hover {
+    background: rgb(107, 64, 43, 0.7);
+    border: none;
+    color: #FFF8ED;
+  }
+
+  .button_line .cart {
+    background: #6B402B;
+    color: #FFF8ED;
+  }
+
+  .button_line .cart:hover {
+    background: rgb(107, 64, 43, 0.7);
+    color: #FFF8ED;
+  }
+
+
+
+/* ######################아틀리에 노트############################ */
+.atelier {
+  /* height: 70vh; */
+  display: flex;
+  margin-top: 100px;
+}
+
+.atelier > div {
+  width: 75%;
+}
+
+.atelier > div img {
+  width: 100%;  height: 100%;
+  object-fit: cover;
+}
+
+
+/* 메인 문구 파트 */
+.atelier .ate_txt {
+  padding: 72px 70px;
+}
+
+.atelier .ate_txt small {
+  font-size: 1.1rem;
+}
+
+.atelier .ate_txt h2 {
+  font-size: 3.3rem;
+}
+
+.atelier .ate_txt > p {
+  font-size: 1.3rem;
+}
+
+
+/* 1,2,3 텍스트 */
+.atelier .ate_txt_box {
+  margin-top: 38px;
+  font-size: 1.4rem;
+}
+
+.atelier .ate_txt_box p {
+  padding: 25px;
+}
+
+
+
+/* ###################### GIFT ########################## */
+.gift {
+  padding: 100px 0;
+}
+/* 메인 텍스트 */
+.gift_txt {
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+}
+
+.gift .gift_txt small {
+  font-size: 1.5rem;
+}
+
+.gift .gift_txt h2 {
+  font-size: 4.5rem;
+}
+
+.gift .gift_txt a {
+  margin-left: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.gift .gift_txt a img {width: 30px;}
+
+
+/* 이미지카드 리스트 */
+.gift ul {
+  width: 80%;
+  margin: 70px auto;
+  display: flex;
+  justify-content: space-between;
+}
+
+.gift ul li {
+  width: 24%;
+}
+
+
+/* 텍스트 wrap */
+.gift .giftlist_txt {
+  padding: 20px;
+}
+
+.gift ul li h3 {
+  font-size: 2.8rem;
+}
+
+.gift ul li p {
+  font-size: 1.1rem;
+}
+
+
+/* ##################### STORE ######################## */
+.store .store_back-pc {display: block;}
+.store .store_back-mbtb {display: none;}
+
+
+
+/* 배경이미지 */
+.store .store_back-pc {
+  width: 100%;
+  /* height: 650px; */
+  height: 60vh;
+  display: block;
+  object-fit: cover;
+}
+
+/* 텍스트 & 검색창 정렬 */
+.store_flex_wrap {
+  width: 90%;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  top: 15%; left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 메인 텍스트 */
+.store .store_txt {
+  width: 40%;
+  padding: 0px;
+  position: static;
+}
+
+.store .store_txt small {
+  font-size: 1rem;
+}
+
+.store .store_txt h2 {
+  width: 100%;
+  font-size: 3rem;
+  margin: 20px 0;
+}
+
+.store .store_txt p {
+  font-size: 1.1rem;
+}
+
+/* 매장 찾기 박스 */
+.store .store_finder {
+  width: 50%;
+  height: 270px;
+  position: static;
+  padding: 30px;
+  transform: none;
+}
+
+.store .store_finder p {
+  font-size: 1.3rem;
+}
+
+.store .store_finder input {
+  height: 60px;
+}
+
+.store .store_finder input::placeholder {
+  font-size: 1rem;
+}
+
+/* 검색 버튼 */
+.store_finder a {
+  height: 50px;
+  margin-top: 20px;
+}
+
+/* ##########################와인 페어링 섹션############################## */
+/* 와인 이미지 */
+.wine-pc {display: block;}
+.wine-pc img {
+  display: block;
+  width: 75%;
+  object-fit: cover;
+  opacity: 55%;
+}
+
+.wine {
+  padding:0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+/* 메인 텍스트 */
+.wine .wine_txt {
+  width: 50%;
+  margin-bottom: 40px;
+  position: absolute;
+  top: 20%; left: 0;
+  padding-left: 60px;
+}
+
+.wine .wine_txt small {
+  font-size: 1.1rem;
+}
+
+.wine .wine_txt h2 {
+  width: 90%;
+  font-size: 4.5rem;
+  margin: 0;
+}
+
+.wine .wine_txt p {
+ font-size: 1.3rem;
+ margin-top: 30px;
+ color: #9a9a9a;
+}
+
+/* 1,2,3 텍스트 박스 */
+.wine .wine_txt_box {
+  width: 50%;
+}
+
+.wine .wine_txt_box li {
+  padding: 40px;
+}
+
+
+
+.wine .wine_txt_box li .Wtitle {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+}
+
+.wine .wine_txt_box li p {
+  font-size: 1.1rem;
+}
+
+.wine .wine_txt_box li .Wtitle span {
+  color: #D1B886;
+  margin-right: 10px;
+  font-size: 2rem;
+  font-family: "Cormorant Garamond",serif;
+}
+
+
+
+/* ####################이미지 카테고리 ####################*/
+.categ {
+      /* padding: 10px; */
+}
+
+
+.categ ul {
+  display: flex; 
+  justify-content: space-around;
+  /* width: 100%; padding: 10px; */
+ 
+}
+
+.categ ul li {
+  width: 25%;
+  height: 100%; 
+}
+
+.categ ul li a img {
+      margin: 0 auto;
+      display: block;
+      width: 100%;
+      height: 660px;
+      object-fit: cover;
+}
+
+.categ ul li a span {
+      width: fit-content; height: fit-content;
+      font-size: 2.6rem;
+      color: rgba(255,255,255,0.85);
+      font-family: "EB Garamond", serif;
+      text-align: center;
+}
+.categ ul li:nth-child(1) span {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+}
+
+.categ ul li:nth-child(2) span {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+}
+.categ ul li:nth-child(3) span {
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+}
+.categ ul li:nth-child(4) span {
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+}
+
+.categ ul li:last-child {
+      margin-bottom: 0;
+}
+
+
+/* 호버시 문구 상자 화이트 */
+.categ ul li a{
+  position: relative;
+}
+
+.categ ul li a:before {
+  position: absolute; 
+  left: 0; top: 0;
+  width: 100%; 
+  height: 100%; 
+  z-index: 10; 
+  background: #C8A96A;
+  content: ""; 
+  opacity: 0; 
+  transition: all 0.2s;
+}
+.categ ul li a:hover:before {
+  opacity: 0.7;
+}
+
+.categ ul li a:hover .wrap {
+  display: block;
+  opacity: 1; 
+  width: 100%;
+  height:100%;  
+  text-align: center;
+  position: absolute;
+}
+
+/* 호버시 카테고리 타이틀 */
+.categ ul li a:hover .Ctitle {
+  opacity: 0;
+}
+
+.wrap {
+  position: absolute; 
+  left: 50%; top: 50%; 
+  transform: translate(-50%,-50%);
+  z-index: 20; 
+  opacity: 0;
+}
+
+.wrap span.txt {
+  font-size: 1.2rem;
+  font-family: "abel","Pretendard";
+  font-weight: 200;
+  line-height: 2.1;
+  color: #fff; 
+  width: 86%;}
+
+/* 호버시 등장 버튼 */
+.categ .Cbtn {
+  width: 190px; height: 38px;
+  line-height: 38px;
+  border: #fff solid 1px;
+  position: absolute;
+  bottom: 32%; left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  font-size: 1.15rem;
+  font-family: "abel";
+}
+
+/* 버튼 호버 */
+.categ .Cbtn:hover {
+  background: #D1B886;
+  border: transparent solid 1px;
+}
+
+/* ##########################브랜드스토리 ############################*/
+.brandstory div .mb {display: none;}
+.brandstory div .pc {display: block;}
+
+.brandstory img {
+      width: 100%; 
+      height: 1000px;
+}
+
+.brandstory div .BStext1 {
+      position: absolute;
+      top: 15%;
+      text-align: center; width: 94.4%;
+      font-size: 4.5rem;
+}
+
+.brandstory div .BStext2 { 
+      position: absolute;
+      text-align: center; width: 94.4%;
+      top: 30%;
+      font-size: 4.5rem;     
+}
+
+.BSbtn {
+  width: 500px;
+  height: 80px;
+  line-height: 80px;
+  font-size: 1.9rem;
+  position: absolute;
+  bottom: 25%; left: 50%;
+  transform: translateX(-50%);
+  backdrop-filter: blur(3px);
+}
+
+.BSbtn:hover {
+  background: rgba(0, 0, 0, 0.3);
+  color: #fff;
+  box-shadow:
+    inset 1px 1px 1px rgba(200, 200, 200, 0.5),
+    0 8px 24px rgba(81, 81, 81, 0.3);
+}
+
+
+
+
+}
+
+
+
+

@@ -1,0 +1,1513 @@
+@charset "utf-8";
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Abel&family=Ballet:opsz@16..72&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+a {text-decoration: none; color: #000 }
+body {
+  font-family: "Cormorant Garamond", "Pretendard";
+}
+
+/* =========================================================
+   상세페이지 공통 설정
+   - 상하 여백: px
+   - 좌우 반응형 여백/너비: %
+   - 폰트 크기: rem
+   ========================================================= */
+:root {
+  --brown: #75665e;
+  --dark: #3d2b23;
+  --gold: #c9aa66;
+  --cream: #fbf7ed;
+  --line: #dfd4bd;
+  --text: #332923;
+}
+
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.product_top img,
+.product_detail img {
+  display: block;
+  max-width: 100%;
+}
+
+/* =========================================================
+   MOBILE COMMON: product_left -> product_right -> product_detail
+   ========================================================= */
+.product_top {
+  display: block;
+  margin-top: 60px;
+  color: var(--text);
+  background: var(--cream);
+}
+
+/* 모바일 상품 비주얼 영역 높이와 배경 이미지 */
+.product_left {
+  position: relative;
+  height: 355px;
+  overflow: visible;
+  color: #f6ead8;
+  isolation: isolate;
+}
+
+.product_left::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url("../img/background_texture.png") center / cover no-repeat;
+  clip-path: inset(0 100% 0 0);
+  animation: productBgReveal 1.25s cubic-bezier(.25, .72, .28, 1) .08s forwards;
+}
+
+@keyframes productBgReveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.pro_logo {
+  display: none;
+}
+
+.back {
+  display: none;
+}
+
+/* 모바일 왼쪽 영역의 제품명 위치와 크기 */
+.product_title {
+  position: absolute;
+  z-index: 2;
+  top: 58px;
+  left: 0;
+  width: 100%;
+  padding: 0 18px;
+  text-align: center;
+}
+
+.product_title h2 {
+  margin: 0 0 7px;
+  font: 500 1.7rem/1.1 "Cormorant Garamond", serif;
+  letter-spacing: .02em;
+}
+
+.product_title > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.product_title > div img {
+  width: 70px;
+}
+.product_title span {
+  color: #d8c9b7;
+  font-size: 0.6rem;
+}
+
+/* 별점 아래 BUY NOW / LOGIN 버튼 위치 */
+.product_btn {
+  position: absolute;
+  z-index: 2;
+  top: 142px;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+
+.product_btn button {
+  width: 88px;
+  height: 27px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  font: 500 0.65rem "Cormorant Garamond", serif;
+  letter-spacing: .06em;
+}
+
+.Pbuy {
+  color: #574637;
+  background: var(--gold);
+}
+.Plog {
+  color: var(--gold);
+  background: transparent;
+}
+
+/* 경계에 걸치는 메인 아이스크림 이미지 */
+.icecream_image {
+  position: absolute;
+  z-index: 8;
+  bottom: -78px;
+  left: 50%;
+  width: 138px;
+  transform: translateX(-50%);
+  opacity: 0;
+  animation: productImageIn 1.05s cubic-bezier(.2, .72, .25, 1) .42s forwards;
+}
+
+@keyframes productImageIn {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+    scale: .97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+.icecream_image > div:first-child {
+  position: absolute;
+  z-index: 12;
+  top: -5px;
+  right: auto;
+  left: -30px;
+  display: block;
+  width: 22px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.icecream_image > div:nth-child(2) img {
+  width: 100%;
+  filter: drop-shadow(0 17px 16px rgb(43 24 17 / 20%));
+  transition: filter .3s ease, opacity .3s ease;
+}
+
+/* 모바일/태블릿 위시리스트·장바구니 액션 캡슐 */
+.hoverbox {
+  position: absolute;
+  z-index: 11;
+  top: 58%;
+  bottom: auto;
+  left: calc(100% + 18px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 13px 10px;
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 22px;
+  background: rgb(60 42 34 / 52%);
+  backdrop-filter: blur(4px);
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(-50%);
+  transition: opacity .3s ease, visibility .3s ease;
+}
+
+.hoverbox > div {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+}
+
+.hoverbox img {
+  width: 27px;
+  max-height: 27px;
+  object-fit: contain;
+}
+
+/* 모바일/태블릿은 hover가 없으므로 액션 아이콘을 항상 노출 */
+
+/* JS 연결 전 임시 썸네일 레이어: + 부모에 tabindex="0" 필요 */
+.thumb {
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 45px;
+  background: rgb(34 22 18 / 82%);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .3s ease, visibility .3s ease;
+}
+
+.thumb > div {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: min(310px, 78vw);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -50%) translateX(35px);
+  transition: opacity .35s ease, transform .35s ease, visibility .35s ease;
+}
+.thumb > div.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) translateX(0);
+}
+.thumb > div img {
+  width: 100%;
+  border-radius: 2px;
+  box-shadow: 0 26px 60px rgb(0 0 0 / 38%);
+  user-select: none;
+  pointer-events: none;
+}
+
+.thumb.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+body.gallery-open {
+  overflow: hidden;
+}
+
+.thumb_close,
+.thumb_prev,
+.thumb_next,
+.thumb_dots button {
+  border: 0;
+  color: #fff;
+  background: transparent;
+}
+.thumb_close {
+  position: absolute;
+  z-index: 3;
+  top: 25px;
+  right: 25px;
+  font: 300 2.4rem/1 Arial, sans-serif;
+}
+.thumb_prev,
+.thumb_next {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  padding: 10px;
+  font: 300 2.8125rem/1 Arial, sans-serif;
+  transform: translateY(-50%);
+}
+.thumb_prev {
+  left: 18px;
+}
+.thumb_next {
+  right: 18px;
+}
+.thumb_dots {
+  position: absolute;
+  z-index: 3;
+  bottom: 30px;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.thumb_dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 1px solid #fff;
+  border-radius: 50%;
+}
+.thumb_dots button.is-active {
+  background: #fff;
+}
+
+/* 상품 요약 + 옵션 + 아코디언: 모바일에서는 일반 세로 흐름 */
+/* 오른쪽 상품 설명 영역: 좌우 %는 모바일 폭 대응을 위해 유지 */
+.product_right {
+  min-width: 0;
+  /* 좌우 6%는 작은 모바일 화면에서 고정 px보다 안전해서 유지 */
+  padding: 132px 6% 0;
+  background: var(--cream);
+}
+
+.product_info {
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.product_info h2 {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+
+.product_info p {
+  margin: 0 0 14px;
+  max-width: 88%;
+  margin-right: auto;
+  margin-left: auto;
+  font-size: 1rem;
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.option {
+  margin: 0 auto;
+  padding-top: 4px;
+}
+.package > p,
+.qty > p:first-child {
+  margin: 0 0 9px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* 상품 구성 선택 버튼 */
+.packtab {
+  display: flex;
+  width: 142px;
+}
+.packtab:has(.pack-btn) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+.packtab:has(.pack-btn:nth-child(3)) {
+  width: min(100%, 213px);
+}
+.pack-btn,
+.pack-label {
+  height: 27px;
+  border: 1px solid #817163;
+  background: transparent;
+  font-size: 0.8125rem;
+}
+.pack-btn {
+  min-width: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.pack-btn:first-child {
+  border-radius: 999px 0 0 999px;
+}
+.pack-btn + .pack-btn {
+  border-left: 0;
+}
+.pack-btn:last-child {
+  border-radius: 0 999px 999px 0;
+}
+.pack-btn:focus-visible {
+  z-index: 1;
+  outline: 2px solid #817163;
+  outline-offset: 2px;
+}
+.pack-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 71px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.pack-btn.active {
+  color: #fff;
+  background: #55493d;
+}
+
+body[data-hero] {
+  --hero-mobile: 174px;
+  --hero-tablet: 262px;
+  --hero-desktop: 280px;
+  --hero-aspect: .83;
+  --hero-overhang: 87px;
+  --hero-tablet-overhang: 92px;
+}
+
+body[data-hero="tall"] {
+  --hero-mobile: 148px;
+  --hero-tablet: 214px;
+  --hero-desktop: 236px;
+  --hero-aspect: .56;
+}
+
+body[data-hero="pearl"] {
+  --hero-mobile: 100px;
+  --hero-tablet: 132px;
+  --hero-desktop: 157px;
+  --hero-aspect: .375;
+}
+
+body[data-hero="icecream"] {
+  --hero-mobile: 155px;
+  --hero-tablet: 227px;
+  --hero-desktop: 251px;
+  --hero-aspect: .63;
+}
+
+body[data-hero="butters"] {
+  --hero-mobile: 159px;
+  --hero-tablet: 225px;
+  --hero-desktop: 244px;
+  --hero-aspect: .81;
+}
+
+body[data-hero="baked"] {
+  --hero-mobile: 194px;
+  --hero-tablet: 275px;
+  --hero-desktop: 300px;
+  --hero-aspect: 1.52;
+  --hero-overhang: 61px;
+  --hero-tablet-overhang: 76px;
+}
+
+body[data-hero] .icecream_image {
+  width: min(var(--hero-mobile), 48vw, var(--hero-stack-space, 100vw));
+  bottom: calc(-1 * var(--hero-overhang));
+}
+
+@media (min-width: 768px) {
+  body[data-hero] .icecream_image {
+    width: min(var(--hero-tablet), var(--hero-stack-space, 100vw));
+    bottom: calc(-1 * var(--hero-tablet-overhang));
+  }
+}
+
+@media (min-width: 1440px) {
+  body[data-hero] .product_right {
+    padding-inline-start: max(9%, 172px);
+  }
+
+  body[data-hero] .product_btn {
+    top: max(calc(35% + 145px), var(--product-action-top, 0px));
+  }
+
+  body[data-hero] .icecream_image {
+    width: min(var(--hero-desktop), calc(64vh * var(--hero-aspect)), var(--hero-space, 300px));
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  body[data-hero] .icecream_image > div:first-child {
+    top: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+.product_detail .intro_box > div {
+  max-width: 300px;
+}
+
+.product_detail .intro_box img,
+.product_detail .inform img {
+  height: auto;
+}
+
+.product_detail .inform > img:first-child {
+  max-width: 400px;
+}
+
+.product_detail .inform .packimg {
+  max-width: 340px;
+}
+
+.product_detail .inform .listimg {
+  max-width: 400px;
+}
+
+.gold-product .product_detail .inform .listimg {
+  max-width: 520px;
+}
+
+/* 수량 선택과 총 가격 영역 */
+.qty {
+  position: relative;
+  margin-top: 18px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.qtytab {
+  display: flex;
+  width: 78px;
+  overflow: hidden;
+  border: 1px solid #9e9185;
+  border-radius: 999px;
+}
+
+.qtytab button,
+.qty-num {
+  width: 26px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8125rem;
+}
+
+.qtytab button {
+  border: 0;
+  background: transparent;
+}
+.qty-num {
+  border-right: 1px solid #bdb2a7;
+  border-left: 1px solid #bdb2a7;
+}
+
+.total {
+  position: absolute;
+  right: 0;
+  bottom: 28px;
+  margin: 0;
+  font: 600 1.5625rem "Cormorant Garamond", serif;
+}
+
+/* 포인트 적립 / 무료배송 안내 */
+.product_sub {
+  margin: 18px auto 32px;
+  font-size: 0.8125rem;
+}
+
+.product_sub > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.product_sub > div span:first-child {
+  font-weight: 700;
+}
+.product_sub > div span:last-child {
+  max-width: 62%;
+  margin-left: auto;
+  text-align: right;
+  word-break: keep-all;
+}
+
+/* 아코디언 */
+/* 아코디언 전체 묶음 */
+.accordian {
+  /* margin: 0 -24px; */
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.nutrition {
+  order: 1;
+}
+.deliver {
+  order: 2;
+}
+.contact {
+  order: 3;
+}
+.review_btn {
+  order: 4;
+}
+.review {
+  order: 5;
+}
+/* 아코디언 제목 버튼 공통 디자인 */
+.nut_btn,
+.deli_btn,
+.cont_btn,
+.review_btn {
+  position: relative;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+
+.deli_btn,
+.cont_btn,
+.review_btn {
+  margin-top: 12px;
+}
+
+.nut_btn button,
+.deli_btn button,
+.cont_btn button,
+.review_btn button {
+  border: 0;
+  color: var(--gold);
+  background: transparent;
+  font: 500 0.75rem "Cormorant Garamond", serif;
+  letter-spacing: .08em;
+}
+
+.nut_btn img,
+.deli_btn img,
+.cont_btn img,
+.review_btn img {
+  position: absolute;
+  right: 12px;
+  width: 11px;
+}
+
+.accordion-toggle {
+  cursor: pointer;
+}
+/* 아코디언 내용 열림/닫힘 애니메이션 */
+.accordion-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .55s ease, opacity .35s ease;
+}
+.accordion-panel.is-open {
+  max-height: 4000px;
+  opacity: 1;
+}
+
+.nutrition_info {
+  padding: 20px 5px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.notice,
+.cont_info,
+.review {
+  display: block;
+}
+.nutrition_info .nut_left,
+.nutrition_info .nut_right {
+  flex: 0 0 auto;
+}
+.nutrition_info ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nutrition_info li {
+  margin: 0.5rem 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.nutrition > .divider1 {
+  display: none;
+}
+.nut_right {
+  text-align: right;
+}
+.divider1,
+.divider2,
+.divider3 {
+  height: 1px;
+  background: var(--line);
+}
+
+.notice {
+  padding: 28px 24px 38px;
+  text-align: center;
+}
+.notice h3 {
+  margin: 0 0 0.4375rem;
+  font: 500 1.375rem "Cormorant Garamond", serif;
+}
+.notice_st {
+  margin: 0 0 1.375rem;
+  font-size: 0.6875rem;
+}
+.notice > div:not(.divider2) {
+  padding: 18px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+}
+.notice > div > span {
+  font-size: 0.625rem;
+  font-weight: 700;
+}
+.notice > div > p,
+.notice .first p {
+  width: 66%;
+  margin: 0 0 0.4375rem auto;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+}
+.notice > div > span {
+  flex: 0 0 auto;
+  color: #515151;
+}
+.notice .fswrap .first {
+  width: 66%;
+  margin-left: auto;
+}
+.notice .fswrap .first p {
+  width: 100%;
+}
+.notice .first p span {
+  display: inline-flex;
+  width: 28px;
+  height: 22px;
+  margin-right: 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  background: #e7e5dd;
+}
+
+.cont_info {
+  padding: 28px 24px 38px;
+}
+/* Contact 카드 */
+.cont_box {
+  width: 100%;
+  margin: 0 auto 25px;
+  padding: 12px 0;
+  border: 1px solid #e7e5dd;
+  border-radius: 5px;
+}
+.text_box {
+  margin-bottom: 22px;
+}
+.cont_box .text_box {
+  margin: 0 14px 14px;
+}
+.text_box h3 {
+  margin: 0.1875rem 0 0.4375rem;
+  font: 600 1.625rem "Raleway", sans-serif;
+}
+.text_box small {
+  color: var(--gold);
+  font-size: 0.6875rem;
+  letter-spacing: .12em;
+}
+.text_box small:last-child {
+  color: #6e6e6e;
+  letter-spacing: 0;
+}
+.tel,
+.email {
+  width: 90%;
+  min-height: 60px;
+  margin: 14px auto 0;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 20px 1fr 12px;
+  align-items: center;
+  gap: 10px;
+  background: #f0ede5;
+}
+.tel > img,
+.email > img {
+  width: 20px;
+}
+.tel p,
+.email p {
+  margin: 0.125rem 0 0;
+  font: 500 0.875rem "Raleway", sans-serif;
+}
+.tel small,
+.email small {
+  color: #6e6e6e;
+  font-size: 0.75rem;
+}
+.arrow {
+  width: 30px;
+}
+.cont_box > div:last-child {
+  width: 90%;
+  min-height: 42px;
+  margin: 14px auto 0;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #e7e5dd;
+  border-radius: 5px;
+}
+.cont_box > div:last-child img {
+  width: 16px;
+}
+.cont_box > div:last-child p {
+  max-width: 82%;
+  margin: 0;
+  color: #6e6e6e;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.connect {
+  padding: 38px 0 10px;
+  text-align: center;
+}
+.connect > p {
+  margin: 0 0 0.32rem;
+  font: 600 1.75rem "Raleway", sans-serif;
+}
+.connect > small {
+  font-size: 0.8rem;
+}
+.connect ul {
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  list-style: none;
+}
+.connect li img {
+  width: 25px;
+}
+
+.review {
+  padding: 28px 24px;
+  border-top: 1px solid var(--gold);
+}
+/* Review가 열린 경우 버튼과 내용 사이 간격 */
+.review.is-open {
+  margin-top: 20px;
+}
+.review > div {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.review > div > span {
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+.review h5 {
+  margin: 0.31rem 0 0.5rem;
+  font-size: 0.87rem;
+}
+.review img {
+  display: inline-block;
+  width: 68px;
+}
+.review small {
+  margin-left: 5px;
+}
+.review p {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+/* product_top 종료 후 전체 폭으로 등장하는 일반 상세 영역 */
+/* 전체 폭 제품 상세 설명 영역 */
+.product_detail {
+  position: relative;
+  z-index: 10;
+  padding: 80px 0 110px;
+  background: var(--cream);
+}
+
+.product_detail .detail-1 {
+  width: 100%;
+  margin: auto;
+}
+.intro {
+  margin-bottom: 55px;
+  padding: 0 24px;
+  text-align: center;
+}
+.intro h2 {
+  margin: 0 0 0.625rem;
+  color: #422820;
+  font: 500 2.5rem/1.1 "EB Garamond", serif;
+}
+.intro > p {
+  margin: 1.25rem 0;
+  color: var(--gold);
+  font: 500 1.3125rem "Raleway", sans-serif;
+}
+.intro > p span {
+  font-size: 0.875rem;
+}
+/* 제품 상세 첫 인트로: 이미지 + 설명 글 */
+.intro_box {
+  margin-top: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  text-align: left;
+}
+.intro_box > div {
+  flex: 0 0 36%;
+  width: 36%;
+  margin: 0;
+}
+.intro_box article {
+  flex: 1;
+}
+.intro_box article {
+  color: #333;
+  font: 400 0.9375rem/1.85 "Pretendard", sans-serif;
+}
+
+.inform {
+  color: #333;
+  text-align: center;
+  font-family: "Pretendard", sans-serif;
+}
+.inform > img:first-child {
+  width: 100%;
+  margin: 0 auto 32px;
+}
+.inform h3,
+.inform small,
+.inform article,
+.inform > p {
+  margin-right: 24px;
+  margin-left: 24px;
+}
+.inform h3 {
+  margin-top: 0.625rem;
+  margin-bottom: 0.3125rem;
+  font-size: 1.625rem;
+  font-weight: 500;
+}
+.inform small {
+  color: var(--gold);
+  font: 400 1.1875rem "EB Garamond", serif;
+}
+.inform article {
+  width: 88%;
+  margin: 2.375rem auto;
+  font-size: 0.9375rem;
+  line-height: 1.85;
+}
+.packimg {
+  display: block !important;
+  width: 80%;
+  margin: 0 auto 22px;
+}
+.inform > span {
+  display: block;
+  margin: 0.625rem 0 3.125rem;
+  color: #454545;
+  font: 400 1.125rem "Raleway", sans-serif;
+}
+.listimg {
+  width: 80%;
+  margin: auto;
+  padding: 0;
+}
+.inform > p {
+  max-width: 85%;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 2.8125rem;
+  margin-bottom: 4.375rem;
+  color: #919191;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+@media screen and (min-width: 768px) {
+
+  .product_top {
+    margin-top: 100px;
+  }
+  .product_left {
+    height: 690px;
+  }
+  .pro_logo {
+    top: 28px;
+    width: 86px;
+  }
+  .product_title {
+    top: 85px;
+  }
+  .product_title h2 {
+    font-size: 2.625rem;
+  }
+  .product_title > div img {
+    width: 95px;
+  }
+  .product_title span {
+    font-size: 0.6875rem;
+  }
+  .product_btn {
+    top: 190px;
+    gap: 14px;
+  }
+  .product_btn button {
+    width: 8.4375rem;
+    height: 2.375rem;
+    font-size: 0.75rem;
+  }
+  .icecream_image {
+    bottom: -88px;
+    width: 285px;
+  }
+  .icecream_image > div:first-child {
+    top: 5px;
+    left: -42px;
+    width: 27px;
+  }
+
+  /* 태블릿 액션 캡슐: 제품 오른쪽에 세로 배치 */
+  .hoverbox {
+    left: calc(100% + 28px);
+    gap: 16px;
+    padding: 16px 12px;
+    border-radius: 26px;
+  }
+
+  .hoverbox > div {
+    width: 34px;
+    height: 34px;
+  }
+
+  .hoverbox img {
+    width: 30px;
+    max-height: 30px;
+  }
+
+  .product_right {
+    /* 태블릿 좌우 여백은 화면 폭에 비례하도록 10% 유지 */
+    padding: 145px 10% 0;
+  }
+  .product_info {
+    max-width: 620px;
+    margin-bottom: 55px;
+  }
+  .product_info h2 {
+    font-size: 2.1875rem;
+  }
+  .product_info p {
+    max-width: 82%;
+    font-size: 1.125rem;
+  }
+  .option,
+  .product_sub,
+  .accordian {
+    max-width: 650px;
+  }
+  .packtab {
+    width: 220px;
+  }
+  .packtab:has(.pack-btn:nth-child(3)) {
+    width: min(100%, 330px);
+  }
+  .pack-btn,
+  .pack-label {
+    height: 2.375rem;
+    font-size: 0.9375rem;
+  }
+  .pack-label {
+    min-width: 110px;
+  }
+  .qtytab {
+    width: 111px;
+  }
+  .qtytab button,
+  .qty-num {
+    width: 2.3125rem;
+    height: 2.125rem;
+    font-size: 0.9375rem;
+  }
+  .total {
+    font-size: 1.875rem;
+  }
+  .product_sub {
+    font-size: 0.875rem;
+  }
+  .nut_btn,
+  .deli_btn,
+  .cont_btn,
+  .review_btn {
+    height: 52px;
+  }
+  .nutrition_info {
+    padding: 28px 12px;
+  }
+  .nutrition_info li {
+    font-size: 0.875rem;
+  }
+  .notice {
+    padding: 40px 20px 50px;
+  }
+  .notice > div > span {
+    font-size: 0.875rem;
+  }
+  .notice > div > p,
+  .notice .first p {
+    font-size: 0.875rem;
+  }
+  .cont_info {
+    padding: 40px 20px 55px;
+  }
+  .text_box h3 {
+    font-size: 2rem;
+  }
+  .text_box small {
+    font-size: 0.8125rem;
+  }
+  .tel small,
+  .email small {
+    font-size: 0.875rem;
+  }
+  .tel p,
+  .email p {
+    font-size: 1.125rem;
+  }
+  .connect > p {
+    font-size: 2.125rem;
+  }
+  .connect > small {
+    font-size: 0.9375rem;
+  }
+  .review {
+    padding: 35px 15px;
+  }
+  .review > div > span,
+  .review h5 {
+    font-size: 1rem;
+  }
+  .review p {
+    font-size: 0.9375rem;
+  }
+
+  .product_detail {
+    padding-top: 110px;
+    padding-bottom: 150px;
+  }
+  .product_detail .detail-1 {
+    width: min(900px, 88%);
+  }
+  .intro {
+    margin-bottom: 90px;
+  }
+  .intro h2 {
+    font-size: 3.5rem;
+  }
+  .intro_box {
+    margin-top: 45px;
+    display: grid;
+    grid-template-columns: 40% 1fr;
+    gap: 7%;
+    align-items: center;
+    text-align: left;
+  }
+  .intro_box > div {
+    width: 100%;
+    margin: 0;
+  }
+  .intro_box article {
+    font-size: 1.125rem;
+  }
+  .inform > img:first-child {
+    width: min(700px, 100%);
+  }
+  .inform h3 {
+    font-size: 2.3125rem;
+  }
+  .inform small {
+    font-size: 1.5rem;
+  }
+  .inform article {
+    max-width: 45rem;
+    margin-right: auto;
+    margin-left: auto;
+    font-size: 1.125rem;
+  }
+  .packimg {
+    width: 50%;
+  }
+  .listimg {
+    width: 60%;
+    margin: auto;
+    padding: 0;
+  }
+
+}
+
+@media screen and (min-width: 1440px) {
+
+  .product_top {
+    position: relative;
+    display: grid;
+    grid-template-columns: 46% 54%;
+    align-items: start;
+    margin-top: 0;
+  }
+
+  .product_left {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: visible;
+  }
+
+  .pro_logo {
+    position: absolute;
+    top: 34px;
+    left: 5%;
+    display: block;
+    width: 100px;
+    margin: 0;
+    transform: none;
+  }
+  .back {
+    position: absolute;
+    top: 145px;
+    left: 5%;
+    display: block;
+  }
+  .back a {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--gold);
+    font-size: 0.75rem;
+    text-decoration: none;
+  }
+  .back img {
+    width: 18px;
+  }
+
+  .product_title {
+    top: 35%;
+    left: 10%;
+    width: 53%;
+    padding: 0;
+  }
+  .product_title h2 {
+    margin-bottom: 0.9rem;
+    font-size: 2.4rem;
+  }
+  .product_title > div img {
+    width: 90px;
+  }
+  .product_title span {
+    font-size: 1rem;
+  }
+  .product_btn {
+    top: calc(35% + 145px);
+    left: 10%;
+    width: 53%;
+    justify-content: center;
+    transform: none;
+  }
+  .product_btn button {
+    width: 180px;
+    height: 45px;
+    font-size: 1rem;
+  }
+
+  .icecream_image {
+    top: 50%;
+    right: 0;
+    bottom: auto;
+    left: auto;
+    width: min(310px, 48vh);
+    transform: translate(22%, -50%);
+  }
+  .icecream_image > div:first-child {
+    position: absolute;
+    z-index: 12;
+    top: -3%;
+    right: auto;
+    left: -45px;
+    display: block;
+    width: 30px;
+  }
+
+  /* PC에서만 실제 hover 인터랙션 표현 */
+  .hoverbox {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
+    flex-direction: row;
+    gap: 10px;
+    padding: 5px;
+    background: transparent;
+    backdrop-filter: none;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    visibility: hidden;
+    cursor: pointer;
+    width: 100px;
+  }
+  .icecream_image:hover > div:nth-child(2) img {
+    filter: brightness(.63) drop-shadow(0 17px 16px rgb(43 24 17 / 20%));
+  }
+  .icecream_image:hover .hoverbox {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .product_right {
+    min-height: 100vh;
+    /* PC 54% 영역 안에서 설명 폭을 안정적으로 확보하기 위한 비율 여백 */
+    padding: 10vh 4% 100px 9%;
+  }
+  .product_info {
+    max-width: 680px;
+    margin-bottom: 60px;
+  }
+  .product_info h2 {
+    font-size: 2.35rem;
+  }
+  .product_info p {
+    max-width: 90%;
+    font-size: 1.2rem;
+  }
+  .option,
+  .product_sub {
+    max-width: 680px;
+  }
+  .accordian {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+
+  /* PC 아코디언 제목 */
+  .nut_btn,
+  .deli_btn,
+  .cont_btn,
+  .review_btn {
+    width: 100%;
+    height: 48px;
+    margin: 20px auto 0;
+    border: 1px solid var(--gold);
+  }
+
+  .nutrition_info,
+  .notice,
+  .cont_info,
+  .review {
+    width: 100%;
+  }
+
+  /* 전체 상세가 PC 고정 구간보다 위로 덮이며 일반 스크롤 시작 */
+  .product_detail {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+    padding: 130px 0 190px;
+  }
+  .product_detail .detail-1 {
+    width: min(1100px, 88%);
+  }
+  .intro h2 {
+    font-size: 3.5rem;
+  }
+  .intro > p {
+    font-size: 1.9rem;
+  }
+  .intro > p span {
+    font-size: 1.2rem;
+  }
+  /* 인트로 첫 이미지는 기존의 큰 비율로 복원 */
+  .intro_box {
+    grid-template-columns: 33% 1fr;
+  }
+
+  .intro_box > div {
+    width: 100%;
+  }
+  .intro_box article {
+    font-size: 1.35rem;
+    width: 90%;
+  }
+  /* 클래식 골드 컬렉션 제목 위 메인 이미지는 축소 */
+  .inform > img:first-child {
+    width: 65%;
+  }
+  .inform h3 {
+    margin-top: 3.125rem;
+    font-size: 2.3125rem;
+  }
+  .inform small {
+    font-size: 1.5rem;
+  }
+  .inform article {
+    width: 58%;
+    font-size: 1.25rem;
+    line-height: 2;
+  }
+  .inform .packimg {
+    width: 38%;
+    margin-bottom: 90px;
+  }
+  .inform .listimg {
+    width: 43%;
+  }
+  .inform > p {
+    font-size: 1.1875rem;
+  }
+
+  /* PC header: initial hidden, show smoothly while scrolling upward */
+  .gnb {
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    right: 0;
+    left: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-105%);
+    transition: transform .42s ease, opacity .3s ease, visibility .42s ease;
+  }
+  .gnb.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* PC purchase button hover */
+  .product_btn button {
+    transition: color .28s ease, background-color .28s ease, border-color .28s ease, transform .28s ease;
+  }
+  .Pbuy:hover {
+    color: var(--gold);
+    border-color: var(--gold);
+    background: transparent;
+    transform: translateY(-2px);
+  }
+  .Plog:hover {
+    color: #574637;
+    background: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .thumb > div {
+    width: min(480px, 58vw, 80vh);
+  }
+
+  .accordion-panel:not(.is-open) { padding: 0; border: 0; margin-top: 0; }
+  .nut_btn button, .deli_btn button, .cont_btn button, .review_btn button { font-size: 0.875rem; }
+
+
+
+
+  .thumb_prev {
+    left: 5vw;
+  }
+  .thumb_next {
+    right: 5vw;
+  }
+
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+
+  .product_left::before,
+  .icecream_image {
+    animation: none;
+    opacity: 1;
+    scale: 1;
+  }
+  .product_left::before {
+    clip-path: inset(0);
+  }
+
+}
+

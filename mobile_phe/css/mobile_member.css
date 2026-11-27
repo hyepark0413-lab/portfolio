@@ -1,0 +1,133 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none;}
+
+/* 헤더 */
+header {width: 100%; height: 50px;
+       display: flex;
+       align-items: center;
+       position: fixed; z-index: 1000;}
+header p img {width: 80%;}
+header .right_icon {display: flex; 
+                   justify-content: space-between;
+                   margin-right: 15px;
+                   position: relative; top: 5px;}
+
+header .left_icon {margin-left: 15px; position: relative; top: 3px;}
+
+header .right_icon .arrow {position: relative; top:-5px;left: 4px;
+                           margin-right: 10px;}
+   
+
+header h1 {margin: 0 auto; line-height: 50px; }
+header h1 a {font-family: "EB Garamond"; 
+             font-size: 1.2rem; 
+             color: #2883ce;
+             font-weight: 500; }
+
+/* 햄버거 메뉴 */
+.hammenu {padding:60px 60px ; background:#f3f3f3;
+         z-index: 100000; position: fixed; top: 0; /*left:0%;*/ left: -80%;
+         height: 100%;  width: 80%;}
+.hammenu li a {font-family: "Noto Sans KR";
+               color: #5E5E5E;}
+.hammenu ul {position: relative;}
+.hammenu ul .main > a {font-weight: bold;} 
+.hammenu .main {margin-bottom: 30px; position: relative;}
+
+.cross {background: none; border: none;
+        font-size: 3.5rem; 
+        position: absolute; top: 5px; left: 10px;
+        cursor: pointer; outline: none;}
+/* .sub {display: none;} */
+.sub li:last-child {border-bottom: 1px solid #AAAAAA;
+                    padding-bottom: 20px;}
+.sub {text-indent: 5px; margin-top: 5px;}
+
+.main img {position: absolute; top: 7px; right: 40px;}
+.main:first-child ul li:nth-child(5) {border-bottom: 1px solid #AAAAAA;
+                                      margin-bottom: 10px; padding-bottom: 10px;}
+
+
+
+/* 회원가입폼 */
+body {font-size: 0.8rem;
+      font-family: "Noto Sans KR", sans-serif;
+      background: url(../img/background60.png) no-repeat center fixed;
+      background-size: cover;}
+
+
+legend {font-size: 1.5rem;
+       font-weight: 600;
+       color:#030066;
+       text-align: center;
+       position: relative; top: -60px;}  
+
+.join {background:rgba(255,255,255,0.5);
+       width: 320px; height: 500px;
+       position: absolute; left:50%; top:50%; transform: translate(-50%,-50%);
+       box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+       padding:20px 0;}
+
+.joinform {width: 90%; margin: 0 auto;}
+
+.join ul .joinlist {display: flex; align-items: center;
+                    margin-bottom: 25px;}
+
+.join .joinlist select {width: 160px;height: 28px;
+                        border: #b3b3b3 solid 1px;
+                        padding-left: 5px;
+                        box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.15);}
+
+.join .joinlist label {width: 70px;}
+
+.join .joinlist input {width: 160px;
+                      height: 28px;
+                      border: #b3b3b3 solid 1px;
+                      padding-left: 5px;
+                      box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.15);}
+
+.join span {background: #030066;
+            width: 40px; height: 25px;
+            display: block;
+            text-align: center;
+            margin-left:10px;}
+
+.join span a {font-size: 0.7rem; 
+              color: #fff; 
+              line-height: 25px; 
+              display: block;}
+
+.checklist {margin-top: 80px;
+          font-size: 0.7rem;
+           width: 100%;}
+.checklist > ul {width: 90%; margin: 0 auto;}
+          
+.check1 {font-weight: bold;
+         margin-top: 20px;
+         font-size: 0.8rem;}
+           
+.button {display: flex;  
+         justify-content: center;
+         gap: 35px;}
+
+.button input {font-size: 0.9rem; color: #fff;
+               width: 120px; height: 30px; line-height: 30px;
+               border: none;
+               margin-top: 90px; margin-bottom: 30px;
+               cursor: pointer;}
+
+.joinbtn {background: #0073CF;}
+.resetbtn {background: #8E8E8E;}
+
+
+
+
+
+
+
+
+input::placeholder{color:#999;font-size: 13px;}
+input::-webkit-input-placeholder {/*크롬, 사파리*/ color: #999;}

@@ -1,0 +1,173 @@
+@charset "utf-8";
+
+*,*:after, *:before {box-sizing: border-box;}
+a {text-decoration: none; color:#5E5E5E }
+
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
+
+
+/* 메인 이미지 + 제목 */
+.wellmain img {
+    width: 100%;
+    display: block;
+}
+
+.wellmain h3 {
+    color: #030066;
+    font-size: 1.2rem;
+    text-align: center;
+    margin: 16px 0 20px;
+    padding: 0 16px;
+    font-weight: 700;
+}
+
+/* 체험 내용 박스 */
+.text {
+    width: 95%;
+    margin: 10px auto 40px;
+    padding: 14px;
+    background: rgba(255,255,255,0.5);
+    border: 1px solid lightgray;
+}
+
+.text .content {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.text .content div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.text .content img {
+    width: 17px;
+    display: block;
+}
+
+.text .content span {
+    font-size: 0.9rem;
+    color: #222;
+}
+
+.text p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* 체험 예약 정보 전체 */
+.reservation {
+    width: 230px;
+    margin: 0 auto;
+}
+
+.reservation > div {
+    width: 230px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.reservation label { 
+    width: 60px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #222;
+    text-align: left;
+   
+}
+
+.reservation input,
+.reservation select {
+    width: 100%;
+    height: 34px;
+    border: 1px solid #9f9f9f;
+    background: #fff;
+    padding: 0 10px;
+    font-size: 0.9rem;
+}
+
+.reservation #calendar {
+    max-width: 170px;
+}
+
+.reservation .field {
+    position: relative;
+    width: 170px;
+}
+
+.reservation .time img {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    width: 16px;
+    pointer-events: none;
+}
+
+.reservation .time select {
+    padding-left: 32px;
+    appearance: auto;
+}
+
+/* 참가자 */
+.reservation .count_box {width: 170px;
+    display: flex;
+    align-items: center;
+}
+
+.reservation .count_box img {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #9f9f9f;
+    padding: 8px;
+    background: #fff;
+    cursor: pointer;
+    display: block;
+}
+
+.reservation .count_box input {
+    width: 42px;
+    height: 34px;
+    border-left: none;
+    border-right: none;
+    text-align: center;
+    padding: 0;
+}
+
+.reservation .count_box input::-webkit-outer-spin-button,
+.reservation .count_box input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.reservation .count_box input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* 체험 예약 버튼 */
+.reservation a {
+    display: block;
+    margin: 50px auto 70px;
+    width: 130px;
+    height: 34px;
+    line-height: 34px;
+    background: #0073CF;
+    color: #fff;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+
+
+
+
+
+
+

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css" type="text/css" />
+   <link rel="stylesheet" href="css/reset.css">
+   <link rel="stylesheet" href="css/security.css"> 
+   <link rel="stylesheet" href="css/common.css"> 
+   
+</head>
+ 
+<body>
+
+<!-- ============================= 상단 ================================= -->
+<header class="header">
+  <div class="left">
+    <span>09 : 26</span>
+    <span>
+      <img src="img/icon_sun.png" alt="맑음">
+      <span>24ºC</span>
+    </span>
+  </div>
+
+  <div class="right">
+    <img src="img/icon_wifi.png" alt="와이파이">
+    <img src="img/icon_setting.png" alt="설정">
+  </div>
+</header>
+
+<!-- =============================== 컨트롤 박스 전체 =================================== -->
+<section class="control_box">
+  <!-- 왼쪽 패널 탭 -->
+  <ul class="left_panel">
+    <li>
+      <a href="home.html">
+        <img src="img/icon_tab_home.png" alt="홈">
+        <span>Home</span>
+      </a>
+    </li>
+    <li class="panel_active">
+      <a href="mode.html">
+        <img src="img/icon_tab_active_mode.png" alt="모드">
+        <span>Mode</span>
+      </a>
+    </li>
+    <li>
+      <a href="device.html">
+        <img src="img/icon_tab_device.png" alt="디바이스">
+        <span>Devices</span>
+      </a>
+    </li>
+    <li>
+      <a href="security.html">
+        <img src="img/icon_tab_security.png" alt="보안">
+        <span>Security</span>
+      </a>
+    </li>
+    <li>
+      <a href="energy.html">
+        <img src="img/icon_tab_energy.png" alt="전력사용량">
+        <span>Energy</span>
+      </a>
+    </li>
+  </ul>
+
+  <!-- 오른쪽 컨트롤 박스 -->
+  <section class="right_panel">
+    <div class="text"> 
+      <h2>Security</h2>
+    </div>
+  
+    <!-- ============================grid용 전체 박스 wrapper==================================== -->
+    <div class="box_grid">
+
+      <!-- 현관문 카메라 -->
+      <div class="front_door">
+        <div class="front_title">
+          <div><img src="img/icon_security_camera.png" alt="현관문"></div>
+          <h4>Front Door</h4>
+        </div>
+        <div class="front_live"><img src="img/security_frontdoor.png" alt="실시간 현관문 앞"></div>
+      </div>
+
+      <!-- 현관문 카메라 기능 -->
+      <div class="action">
+        <h4>Camera Actions</h4>
+        <p>Front Door Cameras</p>
+        <ul class="action_function">
+          <li tabindex="0" role="button" aria-pressed="false">
+            <div><img src="img/icon_security_talk.png" alt="통화"></div>
+            <p>Talk</p>
+          </li>
+          <li tabindex="0" role="button" aria-pressed="false">
+            <div><img src="img/icon_security_record.png" alt="녹음"></div>
+            <p>Record</p>
+          </li>
+          <li tabindex="0" role="button" aria-pressed="false">
+            <div><img src="img/icon_security_alarm.png" alt="알람"></div>
+            <p>Alarm</p>
+          </li>
+          <li tabindex="0" role="button" aria-pressed="false">
+            <div><img src="img/icon_security_porch.png" alt="조명"></div>
+            <p>Porch Light</p>
+          </li>
+        </ul>
+      </div>
+
+      <!-- 현재 상태 -->
+       <ul class="security_status">
+        <li>
+          <div><img src="img/icon_security_door.png" alt="현관문 잠김/열림 상태"></div>
+          <div>
+            <p>Door</p>
+            <span>Locked</span>
+          </div>
+        </li>
+        <li>
+          <div><img src="img/icon_security_window.png" alt="창문 닫힘/열림 상태"></div>
+          <div>
+            <p>Window</p>
+            <span>Closed</span>
+          </div>
+        </li>
+        <li>
+          <div><img src="img/icon_security_package.png" alt="택배 감지"></div>
+          <div>
+            <p>Package</p>
+            <span>Detected</span>
+            <small>Front Door <span>09:10</span></small>
+          </div>
+        </li>
+        <li>
+          <div><img src="img/icon_security_bell.png" alt="방문자 여부"></div>
+          <div>
+            <p>Door Bell</p>
+            <span>No Visitors</span>
+          </div>
+        </li>
+       </ul>
+
+       <!-- 접근 컨트롤 -->
+        <div class="access">
+
+          <div class="access_title">
+            <div><img src="img/icon_security_access.png" alt="보안 컨트롤"></div>
+            <div>
+              <p>Access Control</p>
+              <span>Manage entry permissions</span>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <!-- 출입 설정 -->
+          <div class="entry_setting setting">
+            <h5>Entry Settings</h5>
+            <div>
+              <div><img src="img/icon_security_timer.png" alt="자동 잠금"></div>
+              <p>Auto Lock</p>
+              <span class="js-auto-lock" role="button" tabindex="0">30 sec</span>
+            </div>
+            <div>
+              <div><img src="img/icon_security_alert.png" alt="출입 알림"></div>
+              <p>Entry Alert</p>
+              <span class="js-entry-alert" role="button" tabindex="0">On</span>
+            </div>
+          </div>
+
+          <!-- 게스트 출입 -->
+           <div class="guest setting">
+            <h5>Guest Access</h5>
+            <div class="pin_setting" data-pin-type="visitor">
+              <div><img src="img/icon_security_visitor.png" alt="방문자 비밀번호"></div>
+              <p class="js-pin-open" role="button" tabindex="0">Visitor Pin</p>
+              <span class="pin_status js-pin-status" role="button" tabindex="0">None Active<img src="img/icon_security_arrow_right.png" alt="화살표"></span>
+            </div>
+            <div class="pin_setting" data-pin-type="delivery">
+              <div><img src="img/icon_security_pin.png" alt="배송기사 비밀번호"></div>
+              <p class="js-pin-open" role="button" tabindex="0">Delivery Pin</p>
+              <span class="pin_status js-pin-status is-active" role="button" tabindex="0">One-time<img src="img/icon_security_arrow_right.png" alt="화살표"></span>
+            </div>
+          </div>
+
+          <button type="button" class="door_toggle" aria-pressed="false">
+            <div><img src="img/icon_security_unlock.png" alt="문 열림"></div>
+            <span>Unlock Front Door</span>
+          </button>
+        </div>
+        <!-- 접근 컨트롤 종료-->
+    </div>
+    <!-- ============================grid용 전체 박스 wrapper 종료 ==================================== -->
+
+
+    
+
+    </section>
+    <!-- 오른쪽 컨트롤 박스 종료 -->
+
+<!-- ============================ Visitor PIN 오버레이 박스 ================================= -->
+<section class="visitor_pin visitor_pin_modal" aria-hidden="true">
+  <div class="pin_box">
+    <!-- 제목 -->
+     <div class="pin_title">
+      <h4>Create Visitor PIN</h4>
+      <p>Set temporary access for a visitor</p>
+     </div>
+
+     <!-- 이름 -->
+     <div class="pin_content">
+      <p>Visitor Name</p>
+      <input type="text" name="visitor_name" placeholder="Enter name" required>
+     </div>
+
+     <!-- 날짜 -->
+     <div class="pin_content">
+      <p>Valid Date</p>
+      <input type="date" name="valid_date" required>
+     </div>
+
+     <!-- 시간 -->
+     <div class="pin_content pin_time">
+      <div>
+        <p>From</p>
+        <input type="time" name="from_time" required>
+      </div>
+      <div>
+        <p>Until</p>
+        <input type="time" name="until_time" required>
+      </div>
+     </div>
+
+     <!-- 사용 횟수 제한 -->
+      <div class="pin_content">
+        <p>Usage Limit</p>
+        <div class="usage_btn">
+           <button type="button" class="usage_active">One-time</button>
+           <button type="button">Multiple</button>
+        </div>
+        <label for="notify">
+          <input type="checkbox" id="notify">Notify me when used
+        </label>
+      </div>
+
+      <div class="pin_btn">
+        <button type="button" class="cancel_btn">Cancel</button>
+        <button type="button" class="create_btn">Create PIN</button>
+      </div>
+  </div>
+</section>
+
+<!-- ============================ Delivery PIN 오버레이 박스 ================================= -->
+<section class="visitor_pin delivery_pin" aria-hidden="true">
+  <div class="pin_box">
+    <!-- 제목 -->
+     <div class="pin_title">
+      <h4>Delivery PIN</h4>
+      <p>Access for your delivery</p>
+     </div>
+
+     <!-- pin 번호 -->
+      <div class="pin_num">
+        <ul class="num_box" role="button" tabindex="0" aria-label="Edit six-digit delivery PIN">
+          <li>8</li>
+          <li>8</li>
+          <li>6</li>
+          <li>2</li>
+          <li>4</li>
+          <li>5</li>
+        </ul>
+
+        <div>
+          <div><img src="img/icon_time.png" alt="시계 아이콘"></div>
+          <p>Expires in <span>30 : 00</span></p>
+        </div>
+      </div>
+
+      <!-- 터치 월패드용 PIN 숫자 키패드 -->
+      <div class="pin_keypad" aria-hidden="true">
+        <button type="button" data-number="1">1</button>
+        <button type="button" data-number="2">2</button>
+        <button type="button" data-number="3">3</button>
+        <button type="button" data-number="4">4</button>
+        <button type="button" data-number="5">5</button>
+        <button type="button" data-number="6">6</button>
+        <button type="button" data-number="7">7</button>
+        <button type="button" data-number="8">8</button>
+        <button type="button" data-number="9">9</button>
+        <button type="button" class="pin_clear">Clear</button>
+        <button type="button" data-number="0">0</button>
+        <button type="button" class="pin_delete" aria-label="마지막 숫자 지우기">⌫</button>
+        <button type="button" class="pin_done" disabled>Done</button>
+      </div>
+
+      <!-- 접근 권한 -->
+       <div class="pin_access">
+        <div>
+          <img src="img/icon_access.png" alt="출입 가능 위치">
+          <p>Access</p>
+          <span>Lobby</span>
+        </div>
+
+        <div>
+          <img src="img/icon_usage.png" alt="사용 가능 횟수">
+          <p>Usage</p>
+          <span>One-time</span>
+        </div>
+
+        <div>
+          <img src="img/icon_notification.png" alt="알림">
+          <p>Notification</p>
+          <span>Enabled</span>
+        </div>
+        
+       </div>
+
+       <div class="pin_btn">
+        <button type="button" class="cancel_btn">Cancel</button>
+        <button type="button" class="create_btn">Share PIN</button>
+      </div>
+
+  </div>
+
+</section>
+
+</section> <!-- =============================== 컨트롤 박스 전체 종료 =================================== -->
+
+
+
+
+<script src="js/jquery-1.11.2.min.js"></script>
+<script src="js/common.js"></script>
+<script src="js/security.js"></script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
