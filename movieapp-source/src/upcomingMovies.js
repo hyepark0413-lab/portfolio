@@ -1,4 +1,4 @@
-export const dummy3 = {
+export const upcomingMovies = {
   "dates": {
     "maximum": "2023-07-26",
     "minimum": "2023-07-05"

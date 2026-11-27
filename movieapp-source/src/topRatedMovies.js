@@ -1,4 +1,4 @@
-export const dummy2 = {
+export const topRatedMovies = {
   "page": 1,
   "results": [
     {

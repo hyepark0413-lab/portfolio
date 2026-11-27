@@ -1,5 +1,5 @@
 import Movie from "../components/Movie"
-import {dummy3} from "../movieDummy3";
+import {upcomingMovies} from "../upcomingMovies";
 
 export default function Upcoming() {
   
@@ -7,7 +7,7 @@ export default function Upcoming() {
     <div>
       <div className="movies-container">
         {
-          dummy3.results.map((item)=> {
+          upcomingMovies.results.map((item)=> {
             return(
               <Movie
                  key={item.id}

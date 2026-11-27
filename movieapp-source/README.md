@@ -23,7 +23,7 @@ npm run dev
 - src/pages/MovieDetail.jsx: 상세 화면
 - src/App.jsx: 페이지 경로
 - src/index.css, src/home.css: 스타일
-- src/movieDummy*.js: 영화 데이터
+- src/nowPlayingMovies.js, src/topRatedMovies.js, src/upcomingMovies.js: 목록별 영화 데이터
 
 ## 빌드
 

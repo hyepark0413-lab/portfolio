@@ -1,17 +1,17 @@
 import Movie from "../components/Movie"
-import {dummy} from "../movieDummy";
-import {dummy2} from "../movieDummy2";
+import {nowPlayingMovies} from "../nowPlayingMovies";
+import {topRatedMovies} from "../topRatedMovies";
 
 export default function Home() {
-  const nowMovie1 = dummy.results[0]
-  const nowMovie2 = dummy.results[1]
-  const nowMovie3 = dummy.results[2]
-  const nowMovie4 = dummy.results[3]
+  const nowMovie1 = nowPlayingMovies.results[0]
+  const nowMovie2 = nowPlayingMovies.results[1]
+  const nowMovie3 = nowPlayingMovies.results[2]
+  const nowMovie4 = nowPlayingMovies.results[3]
 
-  const topMovie1 = dummy2.results[0]
-  const topMovie2 = dummy2.results[1]
-  const topMovie3 = dummy2.results[2]
-  const topMovie4 = dummy2.results[3]
+  const topMovie1 = topRatedMovies.results[0]
+  const topMovie2 = topRatedMovies.results[1]
+  const topMovie3 = topRatedMovies.results[2]
+  const topMovie4 = topRatedMovies.results[3]
   
     return (
     <div className="page-container">

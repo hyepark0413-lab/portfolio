@@ -1,5 +1,5 @@
 import Movie from "../components/Movie"
-import {dummy2} from "../movieDummy2";
+import {topRatedMovies} from "../topRatedMovies";
 
 export default function TopMovies() {
   
@@ -7,7 +7,7 @@ export default function TopMovies() {
     <div>
       <div className="movies-container">
         {
-          dummy2.results.map((item)=> {
+          topRatedMovies.results.map((item)=> {
             return(
               <Movie
                  key={item.id}
