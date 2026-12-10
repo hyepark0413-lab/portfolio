@@ -44,7 +44,7 @@ export default function Header() {
           <img
             className="hamburger"
             src={menu}
-            alt="hamburger"
+            alt="메뉴 열기"
             onClick={MenuShow}
           />
 
@@ -70,5 +70,3 @@ export default function Header() {
     </div>
   );
 }
-
-
