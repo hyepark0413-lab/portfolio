@@ -51,7 +51,5 @@
 const hyattCard = document.querySelector("#project-hyatt");
 const isPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
 if (hyattCard && isPhone) {
-  hyattCard.querySelectorAll(".work-image, .work-site").forEach(link => {
-    link.href = hyattCard.dataset.phoneHref;
-  });
+  hyattCard.querySelector(".work-image").href = hyattCard.dataset.phoneHref;
 }
