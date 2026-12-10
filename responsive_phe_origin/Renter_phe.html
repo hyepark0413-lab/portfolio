@@ -15,16 +15,18 @@
 
 <div class="wrap">
 
+  <!-- 로고와 메인 버튼 -->
   <div class="left-area">
     <h1><img src="img/logo_header_tb.png" alt="로고"></h1>
     <p class="txt">Experience the art <br> of <span>chocolate</span></p>
     <div class="BTN"><a href="Rmain_phe.html">EXPLORE GODIVA</a></div>
   </div>
 
+  <!-- 카테고리 메뉴 -->
   <section class="contents">
 
     <article>
-      <a href="Rmain_phe.html#about" class="link"></a>
+      <a href="Rmain_phe.html#about" class="link" aria-label="About Godiva"></a>
       <h2>About Godiva</h2>
       <video muted playsinline preload="none" poster="img/category-about.jpg">
         <source src="video/chocolate_drop.mp4" type="video/mp4">
@@ -35,7 +37,7 @@
     </article>
 
     <article>
-      <a href="Rlist_all_phe.html" class="link"></a>
+      <a href="Rlist_all_phe.html" class="link" aria-label="Shopping"></a>
       <h2>Shopping</h2>
       <video muted playsinline preload="none" poster="img/category-shop.jpg">
         <source src="video/icecream.mp4" type="video/mp4">
@@ -46,7 +48,7 @@
     </article>
 
     <article>
-      <a href="Rmain_phe.html#gift" class="link"></a>
+      <a href="Rlist_gift_phe.html?category=situation" class="link" aria-label="Gift"></a>
       <h2>Gift</h2>
       <video muted playsinline preload="none" poster="img/category-gift.jpg">
         <source src="video/gift.mp4" type="video/mp4">
@@ -57,7 +59,7 @@
     </article>
 
     <article>
-      <a href="https://godivabakery.kr/" class="link"></a>
+      <a href="https://godivabakery.kr/" class="link" aria-label="Bakery"></a>
       <h2>Bakery</h2>
       <video muted playsinline preload="none" poster="img/category-bakery.jpg">
         <source src="video/cake.mp4" type="video/mp4">
@@ -71,6 +73,7 @@
 </div>
 
 <script>
+// 메뉴 영상
 const articles = document.querySelectorAll("article");
 
 articles.forEach(article => {

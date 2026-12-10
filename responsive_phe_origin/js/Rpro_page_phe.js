@@ -85,7 +85,8 @@ document.addEventListener("DOMContentLoaded", () => {
     thumbOverlay.append(closeButton, prevButton, nextButton, dots);
 
     function showSlide(index) {
-      slideIndex = (index + thumbSlides.length) % thumbSlides.length;
+      const count = thumbOverlay.classList.contains("single-photo") ? 1 : thumbSlides.length;
+      slideIndex = (index + count) % count;
       thumbSlides.forEach((slide, slideNumber) => {
         slide.classList.toggle("is-active", slideNumber === slideIndex);
       });
@@ -209,6 +210,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let quantity = 1;
   let unitPrice = Number(document.querySelector(".pack-btn.active, .pack-label")?.dataset.price || 32500);
 
+  // 수량 선택과 합계 표시
   function renderTotal() {
     if (quantityText) quantityText.textContent = String(quantity);
     if (totalText) totalText.textContent = `₩${(unitPrice * quantity).toLocaleString("ko-KR")}`;
@@ -255,9 +257,58 @@ document.addEventListener("DOMContentLoaded", () => {
   heartButton?.setAttribute("role", "button");
   heartButton?.setAttribute("tabindex", "0");
   heartButton?.addEventListener("click", loginAlert);
-  cartButton?.setAttribute("role", "button");
-  cartButton?.setAttribute("tabindex", "0");
-  cartButton?.addEventListener("click", () => alert("장바구니에 담겼습니다."));
+  if (cartButton && typeof godivaCart !== "undefined") {
+    const cartActions = document.createElement("div");
+    cartActions.className = "product_cart";
+    cartActions.innerHTML = '<div class="product_cart_buttons"><button type="button">Cart에 담기</button><a href="Rcart_phe.html">Cart 보기 <span aria-hidden="true">→</span></a></div><p class="product_cart_result" role="status"></p>';
+    document.querySelector(".product_right .option").append(cartActions);
+    const addButton = cartActions.querySelector("button");
+    const status = cartActions.querySelector('[role="status"]');
+    const imageArea = cartButton.closest(".icecream_image");
+
+    function addToCart() {
+      // 상세 페이지에서 선택한 구성과 수량 그대로 저장
+      const pack = document.querySelector(".pack-btn.active, .pack-label");
+      const name = pack?.dataset.productName || document.querySelector(".product_info h2")?.textContent.trim();
+      const image = pack?.dataset.front || document.querySelector(".icecream_image > div:nth-child(2) img")?.getAttribute("src");
+      const product = location.pathname.split("/").pop();
+      if (!pack || !name || !image || !product) return;
+      const option = pack.textContent.trim();
+      const saved = godivaCart.add({
+        id: product + ":" + (pack.dataset.pack || option),
+        product, pack: pack.dataset.pack, option, name, image, price: Number(pack.dataset.price), quantity
+      });
+      status.classList.toggle("is-added", saved);
+      status.classList.toggle("is-error", !saved);
+      status.textContent = saved
+        ? quantity + "개 담았어요 · Cart 총 " + godivaCart.totalQuantity() + "개"
+        : "Cart에 담지 못했어요. 브라우저 저장 설정을 확인해 주세요.";
+      return saved;
+    }
+
+    function addFromPhoto() {
+      if (!addToCart()) return;
+      if (document.activeElement === cartButton) addButton.focus({ preventScroll: true });
+      imageArea.classList.add("cart_photo_added");
+    }
+
+    addButton.addEventListener("click", addToCart);
+    cartButton.setAttribute("role", "button");
+    cartButton.setAttribute("tabindex", "0");
+    cartButton.setAttribute("aria-label", "Cart에 담기");
+    cartButton.addEventListener("click", addFromPhoto);
+    cartButton.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      addFromPhoto();
+    });
+    imageArea.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse") imageArea.classList.remove("cart_photo_added");
+    });
+    imageArea.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse") imageArea.classList.remove("cart_photo_added");
+    });
+  }
 });
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -300,7 +351,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  if (!document.querySelector(".collection-product")) return;
+  if (!document.querySelector(".collection-product, .gold-product")) return;
   const buttons = [...document.querySelectorAll(".pack-btn")];
   function showProduct(button) {
     const name = document.querySelector("[data-product-name]:not(button)");
@@ -308,16 +359,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const frontImage = document.querySelector("[data-front-image]");
     const productImage = document.querySelector("[data-product-image]");
     const galleryImages = document.querySelectorAll(".thumb > div > img");
+    const extraPackage = document.querySelector("[data-gold-extra-package]");
+    const gallery = document.querySelector(".thumb");
+    const gold12 = extraPackage && button.textContent.trim() === "12개입";
     if (name) name.textContent = button.dataset.productName;
+    if (extraPackage) {
+      extraPackage.hidden = gold12;
+      gallery?.classList.toggle("single-photo", gold12);
+      if (galleryImages[0]) {
+        galleryImages[0].src = gold12 ? button.dataset.package : galleryImages[0].dataset.defaultSrc;
+        galleryImages[0].alt = gold12 ? "클래식 골드 12개입 패키지와 전체 구성" : "클래식 골드 8개입 패키지와 전체 구성";
+      }
+    }
     if (packageImage) packageImage.src = button.dataset.package;
     if (frontImage) frontImage.src = button.dataset.front;
-    if (galleryImages[0]) galleryImages[0].src = button.dataset.front;
-    if (galleryImages[1]) galleryImages[1].src = button.dataset.package;
+    if (!extraPackage && galleryImages[0]) galleryImages[0].src = button.dataset.front;
+    if (!extraPackage && galleryImages[1]) galleryImages[1].src = button.dataset.package;
     if (productImage && button.dataset.detailImage) productImage.src = button.dataset.detailImage;
-    if (galleryImages[2] && button.dataset.detailImage) galleryImages[2].src = button.dataset.detailImage;
+    if (!extraPackage && galleryImages[2] && button.dataset.detailImage) galleryImages[2].src = button.dataset.detailImage;
   }
   buttons.forEach(button => button.addEventListener("click", () => showProduct(button)));
   const requested = new URLSearchParams(location.search).get("pack");
-  const initial = buttons.find(button => button.dataset.pack === requested) || buttons[0];
+  const initial = buttons.find(button => (button.dataset.pack || button.textContent.trim().replace(/개입$/, "")) === requested) || buttons[0];
   if (initial) initial.click();
 });

@@ -1,4 +1,5 @@
 @charset "utf-8";
+/* 진입 화면 */
 
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abel&family=Ballet:opsz@16..72&display=swap');
@@ -7,6 +8,7 @@
 * {margin:0; padding:0; box-sizing:border-box;}
 a {text-decoration:none; color:#fff;}
 
+/* 페이지 기본 레이아웃 */
 body {
   overflow: hidden;
 }
@@ -32,6 +34,7 @@ body {
   width: 100px;
 }
 
+/* 슬로건 */
 .txt {
   font-size: 60px;
   color: #3a1f1d;
@@ -198,12 +201,9 @@ article:hover p {
 }
 
 
-/* =====================
-   TABLET (max-width: 1199px)
-   ===================== */
-@media (max-width: 1199px) {
-
-  body { overflow: auto; }
+/* 모바일 기본 배치 */
+@media screen {
+  body {overflow: auto;}
 
   .wrap {
     flex-direction: column;
@@ -213,18 +213,20 @@ article:hover p {
 
   .left-area {
     width: 100%;
-    padding: 32px 40px 28px;
+    padding: 24px 24px 28px;
     align-items: center;
     text-align: center;
     gap: 0;
     border-bottom: 1px solid rgba(255,255,255,0.12);
   }
 
-  .left-area h1 img { width: 110px; }
+  .left-area h1 img {width: 90px;}
 
   .txt {
-    font-size: 36px;
-    margin-top: 14px;
+    font-size: 38px;
+    margin-top: 28px;
+    width: 100%;
+    line-height: 1.25;
   }
 
   .BTN {
@@ -234,11 +236,10 @@ article:hover p {
     margin: 22px auto 0;
   }
 
-  .BTN a { font-size: 15px; }
+  .BTN a {font-size: 15px;}
 
   .contents {
     width: 100%;
-    display: flex;
     flex-direction: column;
   }
 
@@ -248,76 +249,10 @@ article:hover p {
     overflow: visible;
   }
 
-  article video { display: none; }
-  article div { display: none; }
-
-  article h2 {
-    position: static;
-    transform: none;
-    font-size: 22px;
-    padding: 20px 40px;
-    width: 100%;
-    height: auto;
-    line-height: 1.4;
-    background: transparent !important;
-    color: rgba(255,255,255,0.85);
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-  }
-
+  article video,
+  article div,
   article h3,
-  article p { display: none; }
-}
-
-
-/* =====================
-   MOBILE (max-width: 767px)
-   ===================== */
-@media (max-width: 767px) {
-
-  .wrap {
-    flex-direction: column;
-    height: auto;
-    min-height: 100vh;
-  }
-
-  /* 로고+슬로건 영역 — 버튼 제거 */
-  .left-area {
-    width: 100%;
-    padding: 24px 24px 28px;
-    align-items: flex-start;  /* 로고 왼쪽 */
-    text-align: left;
-    gap: 0;
-    border-bottom: 1px solid rgba(255,255,255,0.12);
-  }
-
-  .left-area h1 img { width: 90px; }
-
-  .txt {
-    font-size: 38px;
-    margin-top: 28px;
-    text-align: center;
-    width: 100%;
-    line-height: 1.25;
-  }
-
-  /* 버튼은 여기서 숨기고 메뉴 아래로 이동 */
-  .BTN { display: none; }
-
-  /* 메뉴 */
-  .contents {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-  }
-
-  article {
-    width: 100%;
-    height: auto;
-    overflow: visible;
-  }
-
-  article video { display: none; }
-  article div { display: none; }
+  article p {display: none;}
 
   article h2 {
     position: static;
@@ -327,34 +262,93 @@ article:hover p {
     width: 100%;
     height: auto;
     line-height: 1.4;
-    background: transparent !important;
     color: rgba(255,255,255,0.85);
     border-bottom: 1px solid rgba(255,255,255,0.08);
   }
 
-  article h3,
-  article p { display: none; }
+  article:hover h2 {background: transparent;}
+}
 
-  /* 버튼을 메뉴 아래에 다시 표시 */
-  .contents::after {
-    content: "EXPLORE GODIVA";
-    display: block;
-    width: 210px;
-    height: 50px;
-    line-height: 50px;
-    text-align: center;
-    border-radius: 50px;
-    margin: 32px auto 40px;
-    background: rgba(0,0,0,0.43);
-    backdrop-filter: blur(5px);
-    border: 1px solid rgba(119,119,119,0.6);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
-    color: #fff;
-    font-family: "Abel", sans-serif;
-    font-size: 15px;
-    letter-spacing: 0.7px;
-    font-weight: 200;
+/* 태블릿에서 달라지는 로고, 슬로건과 메뉴 */
+@media screen and (width > 767px) {
+  .left-area {padding: 32px 40px 28px;}
+  .left-area h1 img {width: 110px;}
+
+  .txt {
+    font-size: 36px;
+    margin-top: 14px;
+    width: auto;
+    line-height: normal;
+  }
+
+  article h2 {
+    font-size: 22px;
+    padding: 20px 40px;
   }
 }
 
+/* PC에서는 메뉴를 가로로 배치하고 영상 표시 */
+@media screen and (width > 1199px) {
+  body {overflow: hidden;}
 
+  .wrap {
+    flex-direction: row;
+    height: 100vh;
+    min-height: auto;
+  }
+
+  .left-area {
+    width: 35%;
+    padding: 10px 30px;
+    align-items: normal;
+    text-align: start;
+    gap: 30px;
+    border-bottom: 0;
+  }
+
+  .left-area h1 img {width: 100px;}
+
+  .txt {
+    font-size: 60px;
+    margin-top: 20px;
+  }
+
+  .BTN {
+    width: 250px;
+    height: 60px;
+    line-height: 60px;
+    margin: 70px auto;
+  }
+
+  .BTN a {font-size: 18px;}
+
+  .contents {
+    width: 65%;
+    flex-direction: row;
+  }
+
+  article {
+    width: 25%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  article video {display: inline;}
+  article div,
+  article h3,
+  article p {display: block;}
+
+  article h2 {
+    position: absolute;
+    transform: translateY(-50%);
+    font-size: 30px;
+    padding: 0 0 0 20px;
+    width: 90%;
+    height: 50px;
+    line-height: 50px;
+    color: #fff;
+    border-bottom: 0;
+  }
+
+  article:hover h2 {background: rgba(255, 255, 255,0.4);}
+}

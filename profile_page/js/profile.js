@@ -45,8 +45,13 @@
   addEventListener('load', schedule);
   document.fonts?.ready.then(schedule);
   update();
-  const notice = document.querySelector('.plan-notice');
-  document.querySelectorAll('[data-pdf]').forEach(button => {
-    button.addEventListener('click', () => notice.showModal());
-  });
 })();
+
+// 좁은 창으로 열어 둔 PC에서도 기기 프레임을 유지합니다.
+const hyattCard = document.querySelector("#project-hyatt");
+const isPhone = matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600;
+if (hyattCard && isPhone) {
+  hyattCard.querySelectorAll(".work-image, .work-site").forEach(link => {
+    link.href = hyattCard.dataset.phoneHref;
+  });
+}

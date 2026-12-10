@@ -1,0 +1,269 @@
+// 입력 폼, 목록, 버튼에 같이 쓰는 값
+$text-color: #251f18;
+$accent-color: #dca435;
+$muted-text: #746957;
+$card-border: #e9e1d5;
+$card-radius: 8px;
+$button-radius: 8px;
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #f1ece1;
+  color: $text-color;
+  font-family: "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(92vw, 540px);
+  margin: 56px auto;
+  padding: 32px;
+  border: 1px solid $card-border;
+  border-radius: 20px;
+  background: #fcf9f2;
+  box-shadow: 0 5px 16px rgba(85, 69, 40, 0.04);
+}
+
+.app-header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0 0 9px;
+  color: $text-color;
+  font-size: 42px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  line-height: 1.13;
+}
+
+.app-header p {
+  margin: 0;
+  color: #716451;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.todo-form {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid $card-border;
+  border-radius: $card-radius;
+  background: #fffefa;
+
+  input[type='text'] {
+    flex: 1;
+    min-width: 0;
+    padding: 0 12px;
+    border: 0;
+    color: $text-color;
+    background: transparent;
+    border-radius: $button-radius;
+  }
+
+  input::placeholder {
+    color: $muted-text;
+  }
+}
+
+button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: $button-radius;
+  background: $accent-color;
+  color: #2b200e;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+
+  &:hover {
+    background: #ce972a;
+  }
+}
+
+.todo-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 18px 0 16px;
+
+  span {
+    padding: 8px 2px;
+    border-radius: 6px;
+    background: #f3ead8;
+    color: #62533e;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+  }
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-empty {
+  padding: 34px 18px;
+  border: 1px dashed rgba(36, 33, 29, 0.18);
+  border-radius: $card-radius;
+  color: #938a7d;
+  background: rgba(255, 255, 255, 0.48);
+  text-align: center;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid $card-border;
+  border-radius: $card-radius;
+  background: #fffefa;
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+  color: #2f2b24;
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.todo-item.is-completed .todo-text {
+  color: $muted-text;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.todo-edit-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(216, 161, 47, 0.42);
+  border-radius: $button-radius;
+  color: $text-color;
+}
+
+.todo-buttons {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+
+  .secondary {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid #ebe2d4;
+    background: #faf5ea;
+    color: #554735;
+  }
+
+  .secondary:hover {
+    background: #f6ecd9;
+    box-shadow: none;
+  }
+
+  .danger {
+    color: #8c5144;
+  }
+}
+
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: 0 0 auto;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #b27a22;
+  border-radius: 5px;
+  background: #fffefa;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  &:checked {
+    background: $accent-color;
+    border-color: #b27a22;
+  }
+
+  &:checked::after {
+    content: "✓";
+    color: #2b200e;
+    font-size: 15px;
+    font-weight: 750;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid #966218;
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 520px) {
+  .app {
+    width: min(calc(100% - 30px), 540px);
+    margin: 35px auto;
+    padding: 22px;
+  }
+
+  h1 {
+    font-size: 35px;
+  }
+
+  .app-header p {
+    font-size: 13px;
+    letter-spacing: -0.035em;
+  }
+
+  .todo-form {
+    flex-direction: column;
+
+    input[type='text'] {
+      min-height: 44px;
+    }
+  }
+
+  .todo-list {
+    gap: 11px;
+  }
+
+  .todo-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 13px 12px 11px;
+  }
+
+  .todo-text {
+    font-size: 14px;
+  }
+
+  .todo-edit-input {
+    width: 100%;
+  }
+
+  .todo-buttons {
+    padding-left: 34px;
+
+    button {
+      flex: 1;
+      min-width: 0;
+      font-size: 13px;
+    }
+  }
+}

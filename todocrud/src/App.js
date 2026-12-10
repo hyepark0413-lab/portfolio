@@ -69,7 +69,6 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <span className="app-kicker">Daily Task</span>
         <h1>To-Do List</h1>
         <p>오늘 해야 할 일을 간단하게 기록하고 관리해보세요.</p>
       </header>

@@ -1,0 +1,89 @@
+@charset "utf-8";
+/* 장바구니 페이지 */
+
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&display=swap");
+
+.cart_wrap {
+  width: 90%;
+  max-width: 1200px;
+  min-height: 58vh;
+  margin: 60px auto 0;
+  padding: 20px 0 54px;
+  color: #332923;
+  font: 400 1rem/1.6 "Pretendard", "Malgun Gothic", sans-serif;
+}
+
+.cart_wrap [hidden] { display: none !important; }
+.cart_wrap a { color: inherit; text-decoration: none; }
+.cart_wrap button { font: inherit; color: inherit; cursor: pointer; }
+.cart_wrap img { display: block; max-width: 100%; }
+.cart_path { color: #65564d; font-size: .8125rem; }
+.cart_path span { margin-left: 7px; }
+.cart_heading { display: flex; align-items: baseline; gap: 14px; margin: 12px 0 18px; }
+.cart_heading h1 { font: 400 3.4rem/.98 "EB Garamond", Georgia, serif; }
+.cart_types { color: #65564d; font-size: .875rem; }
+
+.cart_list { border-top: 1px solid #9c7a48; }
+.cart_item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 8px 12px;
+  align-items: start;
+  border-bottom: 1px solid #dfd4bd;
+  padding: 16px 0;
+}
+.cart_photo { display: block; background: #f1e8db; }
+.cart_photo img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.cart_info h2 { font-weight: 500; font-size: 1rem; line-height: 1.4; overflow-wrap: anywhere; }
+.cart_info h2 a:hover { text-decoration: underline; }
+.cart_info p, .cart_price p { color: #65564d; font-size: .8125rem; }
+.cart_controls { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; margin-top: 8px; }
+.cart_qty { display: flex; align-items: center; border: 1px solid #dfd4bd; background: #fff; }
+.cart_qty span { min-width: 26px; text-align: center; }
+.cart_qty button, .cart_remove {
+  min-height: 40px;
+  border: 0;
+  background: transparent;
+  padding: 0 9px;
+}
+.cart_qty button { min-width: 38px; }
+.cart_qty button:disabled { color: #75665e; opacity: .65; cursor: default; }
+.cart_remove { color: #65564d; text-decoration: underline; font-size: .8125rem !important; }
+.cart_price { grid-column: 2; text-align: right; }
+.cart_price strong { font-size: 1.0625rem; font-weight: 500; }
+
+.cart_summary { margin-top: 24px; padding: 16px 18px 18px; border-top: 2px solid #c9aa66; background: #fffdf8; }
+.cart_summary h2 { font-size: 1.0625rem; font-weight: 500; margin-bottom: 11px; }
+.cart_summary p { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 9px 0; }
+.cart_summary strong { font-weight: 500; text-align: right; }
+.cart_summary .cart_total { border-top: 1px solid #dfd4bd; padding-top: 13px; }
+.cart_total_price { font-size: 1.45rem; }
+.cart_wrap .cart_shop { display: block; border: 1px solid #a48654; margin-top: 13px; padding: 9px 15px; text-align: center; }
+.cart_shop span { margin-left: 6px; }
+.cart_shop:hover { background: #f1e8db; }
+
+.cart_empty { border-top: 1px solid #9c7a48; border-bottom: 1px solid #dfd4bd; padding: 52px 12px; text-align: center; }
+.cart_empty h2 { font-size: 1.125rem; font-weight: 500; }
+.cart_empty img { width: 26px; margin: 0 auto 14px; }
+.cart_empty .cart_shop { display: inline-block; }
+.cart_status { font-size: .8125rem; margin-top: 10px; }
+.cart_status:empty { display: none; }
+
+
+/* ===== 768px 이상 (태블릿) ===== */
+@media screen and (min-width: 768px) {
+  .cart_wrap { padding-top: 24px; }
+  .cart_heading { margin: 14px 0 25px; }
+  .cart_content { display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: 4%; align-items: start; }
+  .cart_item { grid-template-columns: 110px minmax(0, 1fr) auto; gap: 18px; align-items: center; }
+  .cart_price { grid-column: auto; }
+  .cart_summary { margin-top: 0; }
+}
+
+/* ===== 1440px 이상 (PC) ===== */
+@media screen and (min-width: 1440px) {
+  .cart_wrap { margin-top: var(--pc-header-height); }
+  .cart_heading h1 { font-size: 4rem; }
+  .cart_item { grid-template-columns: 132px minmax(0, 1fr) auto; gap: 22px; }
+  .cart_summary { padding: 21px 24px 24px; }
+}

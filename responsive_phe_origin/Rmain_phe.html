@@ -6,7 +6,7 @@
     <title>Document</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Pretendard/Pretendard.css" type="text/css" />
     <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/bottom.css">
+    <link rel="stylesheet" href="css/hamburger.css">
     <link rel="stylesheet" href="css/Rmain_phe.css">
     <link rel="stylesheet" href="css/common.css">
 
@@ -18,12 +18,13 @@
 
 
 <body>
-<!-- ############# 햄버거 ################ -->
+<!-- 햄버거 -->
 <section class="hammenu-panel">
 	<div>
 	   <h1 class="title"><img src="img/logo_header_pc.png" alt="로고"></h1>
 	   <img class="cross" src="img/icon_cross_ham.png" alt="close">
 	</div>
+	<!-- 햄버거 메뉴 카테고리 -->
 	<nav class="block">
 		<ul>
 			<li class="main"><a href="#">PRODUCT</a>
@@ -38,9 +39,9 @@
 			<li class="main"><a href="#">GIFT</a>
 				<img class="plus" src="img/icon_plus_ham.png" alt="마이너스 아이콘">
 			   <ul class="sub">
-				 <li><a href="Rlist_gift_phe.html?category=situation">상황별</a></li>
-				 <li><a href="Rlist_gift_phe.html?category=person">받는사람별</a></li>
-				 <li><a href="Rlist_gift_phe.html?category=price">가격대별</a></li>
+				 <li><a href="Rlist_gift_phe.html?category=situation">By Occasion</a></li>
+				 <li><a href="Rlist_gift_phe.html?category=person">By Recipient</a></li>
+				 <li><a href="Rlist_gift_phe.html?category=price">By Price</a></li>
 			   </ul>
 			</li>
 			<li class="main"><a href="#">CAFE MENU</a>
@@ -49,15 +50,16 @@
 				<li><a href="RCafe_beverage_phe.html">Beverage</a></li>
 				<li><a href="RCafe_icecream_phe.html">Ice Cream</a></li>
 				<li><a href="RCafe_crepe_phe.html">Crepe</a></li>
+				<li><a href="RCafe_mochi_phe.html">Mochi</a></li>
 				<li><a href="https://godivabakery.kr/">Bakery</a></li>
 			   </ul>
 			</li>
-			<li class="main"><a href="#">NEWS&EVENT</a>
+			<li class="main"><a href="#">NEWS &amp; EVENT</a>
 				<img class="plus" src="img/icon_plus_ham.png" alt="마이너스 아이콘">
 			   <ul class="sub">
-				<li><a href="#">공지사항</a></li>
-				<li><a href="#">미디어</a></li>
-				<li><a href="#">이벤트</a></li>
+				<li><a href="Rnotice_phe.php">Notices</a></li>
+				<li><a href="#">Media</a></li>
+				<li><a href="#">Events</a></li>
 			   </ul>
 			</li>
 			<li class="main"><a href="#">ABOUT GODIVA</a>
@@ -71,11 +73,12 @@
 		</ul>
 	</nav>
 	
+	<!-- 햄버거 하단 메뉴 -->
 	<nav class="bottomNav">
 		<div>
 			<a href="#">
                <img src="img/icon_membership_ham.png" alt="아이콘">
-			   <span>My membership</span>
+			   <span>My Membership</span>
 			</a>
 		</div>
 		<div>
@@ -91,7 +94,7 @@
 			</a>
 		</div>
 		<div>
-			<a href="#">
+			<a href="Rcart_phe.html" class="cart_link">
                <img src="img/icon_cart_ham.png" alt="아이콘">
 			<span>Cart</span>
 			</a>
@@ -103,22 +106,22 @@
 
 
 
-<!-- #################################헤더######################################## -->
+<!-- 헤더 -->
 
 <section class="hero">
    <!-- 배경 이미지 -->
-    <!-- ========모바일/태블릿 공통 배경 =========-->
+    <!-- 모바일/태블릿 공통 배경 -->
     <div class="hero_img-mbtb">
       <img src="img/main_videopart.png" alt="비디오">
     </div>
 
-    <!-- ===========PC 배경============ -->
+    <!-- PC 배경 -->
     <div class="hero_img-pc">
       <img src="img/video_pc.png" alt="이미지">
     </div>
 
     <!-- 히어로 헤더 -->
-     <!-- ===============모바일/태블릿 공통 히어로 헤더================ -->
+     <!-- 모바일/태블릿 공통 히어로 헤더 -->
     <header class="top_header-mbtb">
 
       <a href="#" class="hammenu"><img class="icon" src="img/icon_hamburger.png" alt="메뉴"></a>
@@ -126,7 +129,7 @@
       
       <h1><a href="Rmain_phe.html">GODIVA</a></h1>
 
-      <a href="#"><img class="icon" src="img/icon_cartbag.png" alt="장바구니"></a>
+      <a href="Rcart_phe.html" class="cart_link"><img class="icon" src="img/icon_cartbag.png" alt="장바구니"></a>
       <a href="#"><img class="icon" src="img/icon_person.png" alt="마이페이지"></a>
 
     </header>
@@ -136,13 +139,13 @@
       <h2>Make your Gift Luxury</h2>
       <div class="button">
         <a class="Cbtn" href="Rlist_all_phe.html">컬렉션 보기</a>
-        <a class="Gbtn" href="Rlist_all_phe.html">선물추천</a>
+        <a class="Gbtn" href="Rlist_gift_phe.html?category=situation">선물추천</a>
       </div>
     </div>
 
 </section>
 
-<!-- ====================PC 히어로 헤더================ -->
+<!-- PC 히어로 헤더 -->
 <nav class="headertop">
 
     <div class="search">
@@ -156,14 +159,14 @@
         <li><a href="#">Login</a></li>
         <li><a href="#">Sign up</a></li>
         <li><a href="#">My page</a></li>
-        <li><a href="#"><img src="img/icon_cartbag.png" alt="장바구니"></a></li>
+        <li><a href="Rcart_phe.html" class="cart_link"><img src="img/icon_cartbag.png" alt="장바구니"></a></li>
       </ul>
 </nav>
 
 
-<!-- ###########################스크롤 시 등장 헤더############################# -->
+<!-- 스크롤 시 등장 헤더 -->
 
-   <!-- ===============모바일/태블릿 공통 헤더============= -->
+   <!-- 모바일/태블릿 공통 헤더 -->
    <header class="scroll_header-mbtb">
       <div class="top">
         <a href="#" class="hammenu"><img class="icon" src="img/icon_hamburger_brown.png" alt="햄버거메뉴"></a>
@@ -173,24 +176,26 @@
           <a href="Rmain_phe.html"><img src="img/logo_header.png" alt="logo"></a>
         </h1>
 
-        <a href="#"><img class="icon" src="img/icon_cartbag_brown.png" alt="장바구니"></a>
+        <a href="Rcart_phe.html" class="cart_link"><img class="icon" src="img/icon_cartbag_brown.png" alt="장바구니"></a>
         <a href="#"><img class="icon" src="img/icon_person_brown.png" alt="마이페이지"></a>
       </div>
     </header>
 
- <!-- ===============================PC 스크롤 헤더=============================== -->
+ <!-- PC 스크롤 헤더 -->
 
-<!-- ################헤더+풀메뉴판#################### -->
+<!-- 헤더+풀메뉴판 -->
 <section class="gnb">
+<!-- PC 상단 메뉴 목록 -->
 <nav class="gnb-list-wrap">   
   <ul class="gnb-list">
     <li><a href="#" class="gnb-link" data-menu="product">PRODUCT</a></li>
     <li><a href="#" class="gnb-link" data-menu="gift">GIFT</a></li>
     <li><a href="#" class="gnb-link" data-menu="cafemenu">CAFE MENU</a></li>
-    <li class="Plogo"><a href="Rmain_phe.html"><img src="img/logo_header_pc02.png" alt=""></a></li>
-    <li><a href="#" class="gnb-link" data-menu="news">NEWS&EVENT</a></li>
+    <li class="Plogo"><a href="Rmain_phe.html"><img src="img/logo_header_pc02.png" alt="GODIVA Home"></a></li>
+    <li><a href="#" class="gnb-link" data-menu="news">NEWS &amp; EVENT</a></li>
     <li><a href="#" class="gnb-link" data-menu="about">ABOUT GODIVA</a></li> 
    </ul>
+  <a href="Rcart_phe.html" class="cart_link cart_pc"><img src="img/icon_cartbag.png" alt="Cart"></a>
 </nav>
 
 <!-- PRODUCT 풀메뉴 -->
@@ -199,25 +204,44 @@
     <ul class="full-leftlist">
       <li><a href="Rlist_all_phe.html" class="sub-link active" data-sub="chocolate">Chocolate</a></li>
       <li><a href="Rlist_dessert_phe.html" class="sub-link" data-sub="dessert">Dessert</a></li>
-      <li><a href="Rlist_all_phe.html" class="sub-link" data-sub="cake">Cake</a></li>
+      <li><a href="#" class="sub-link" data-sub="cake">Cake</a></li>
     </ul>
-    <ul class="product-rightlist" data-sub="chocolate">
-      <li><a href="Rlist_assort_phe.html"><img src="img/chocolate1.jpg" alt="어쏘트 컬렉션"><span class="Ptitle">Assorted/Collection</span></a></li>
-      <li><a href="Rlist_cube_phe.html"><img src="img/chocolate2.jpg" alt="큐브형"><span class="Ptitle">Cube</span></a></li>
-      <li><a href="Rlist_pearl_phe.html"><img src="img/chocolate3.jpg" alt="펄"><span class="Ptitle">Pearl</span></a></li>
-      <li><a href="Rlist_truffle_phe.html"><img src="img/chocolate4.jpg" alt="트러플"><span class="Ptitle">Truffle</span></a></li>
-      <li><a href="Rlist_tablet_phe.html"><img src="img/chocolate5.jpg" alt="까레/태블릿"><span class="Ptitle">Tablet</span></a></li>
-      <li><a href="Rlist_biscuit_phe.html"><img src="img/chocolate6.jpg" alt="비스킷"><span class="Ptitle">Biscuit</span></a></li>
-    </ul>
-    <ul class="product-rightlist" data-sub="dessert" style="display:none">
-      <li><a href="Rlist_dessert_butters_phe.html"><img src="img/dessert1.png" alt="디저트이미지"><span class="Ptitle">G butters'</span></a></li>
-      <li><a href="Rlist_dessert_brownie_phe.html"><img src="img/dessert2.jpg" alt="디저트이미지"><span class="Ptitle">브라우니/마카롱</span></a></li>
-      <li><a href="Rlist_dessert_baked_phe.html"><img src="img/dessert3.png" alt="디저트이미지"><span class="Ptitle">구움과자</span></a></li>
-      <li><a href="Rlist_dessert_icecream_bar_phe.html"><img src="img/dessert4.jpg" alt="디저트이미지"><span class="Ptitle">아이스크림 바</span></a></li>
-    </ul>
-    <ul class="product-rightlist" data-sub="cake" style="display:none">
-      <li><a href="#"><img src="img/pr_cake.png" alt="디저트이미지"><span class="Ptitle">Cake 둘러보기</span></a></li>
-    </ul>
+    <div class="product-menu">
+      <div class="product-menu-panel" data-sub="chocolate">
+        <div class="product-menu-title">
+          <h2>Chocolate</h2>
+          <a href="Rlist_all_phe.html" aria-label="Chocolate &middot; View all">View all <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="Rlist_assort_phe.html"><img src="img/chocolate1.jpg" alt=""><span class="Ptitle">Assorted/Collection</span></a></li>
+          <li><a href="Rlist_cube_phe.html"><img src="img/chocolate2.jpg" alt=""><span class="Ptitle">Cube</span></a></li>
+          <li><a href="Rlist_pearl_phe.html"><img src="img/chocolate3.jpg" alt=""><span class="Ptitle">Pearl</span></a></li>
+          <li><a href="Rlist_truffle_phe.html"><img src="img/chocolate4.jpg" alt=""><span class="Ptitle">Truffle</span></a></li>
+          <li><a href="Rlist_tablet_phe.html"><img src="img/chocolate5.jpg" alt=""><span class="Ptitle">Tablet</span></a></li>
+          <li><a href="Rlist_biscuit_phe.html"><img src="img/chocolate6.jpg" alt=""><span class="Ptitle">Biscuit</span></a></li>
+        </ul>
+      </div>
+      <div class="product-menu-panel" data-sub="dessert" hidden>
+        <div class="product-menu-title">
+          <h2>Dessert</h2>
+          <a href="Rlist_dessert_phe.html" aria-label="Dessert &middot; View all">View all <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="Rlist_dessert_butters_phe.html"><img src="img/dessert1.png" alt=""><span class="Ptitle">G butters'</span></a></li>
+          <li><a href="Rlist_dessert_brownie_phe.html"><img src="img/dessert2.jpg" alt=""><span class="Ptitle">Brownies &amp; Macarons</span></a></li>
+          <li><a href="Rlist_dessert_baked_phe.html"><img src="img/dessert3.png" alt=""><span class="Ptitle">Baked Pastries</span></a></li>
+          <li><a href="Rlist_dessert_icecream_bar_phe.html"><img src="img/dessert4.jpg" alt=""><span class="Ptitle">Ice Cream Bars</span></a></li>
+        </ul>
+      </div>
+      <div class="product-menu-panel" data-sub="cake" hidden>
+        <div class="product-menu-title">
+          <h2>Cake</h2>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="#"><img src="img/pr_cake.png" alt=""><span class="Ptitle">Explore Cake</span></a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -225,28 +249,48 @@
 <div class="fullmenu-wrap" data-category="gift" data-sub="situation" style="display:none">
   <div class="fullmenu">
     <ul class="full-leftlist">
-      <li><a href="Rlist_gift_phe.html?category=situation" class="sub-link active" data-sub="situation">상황별</a></li>
-      <li><a href="Rlist_gift_phe.html?category=person" class="sub-link" data-sub="person">받는사람별</a></li>
-      <li><a href="Rlist_gift_phe.html?category=price" class="sub-link" data-sub="price">가격대별</a></li>
+      <li><a href="Rlist_gift_phe.html?category=situation" class="sub-link active" data-sub="situation">By Occasion</a></li>
+      <li><a href="Rlist_gift_phe.html?category=person" class="sub-link" data-sub="person">By Recipient</a></li>
+      <li><a href="Rlist_gift_phe.html?category=price" class="sub-link" data-sub="price">By Price</a></li>
     </ul>
-    <ul class="product-rightlist" data-sub="situation">
-      <li><a href="Rlist_gift_phe.html?category=birthday"><img src="img/gift1-1.png" alt=""><span class="Ptitle">생일/기념일</span></a></li>
-      <li><a href="Rlist_gift_phe.html?category=celebration"><img src="img/gift1-2.png" alt=""><span class="Ptitle">축하 선물</span></a></li>
-      <li><a href="Rlist_gift_phe.html?category=thanks"><img src="img/gift1-3.png" alt=""><span class="Ptitle">감사 선물</span></a></li>
-      <li><a href="Rlist_gift_phe.html?category=seasonal"><img src="img/gift1-4.png" alt=""><span class="Ptitle">시즌별</span></a></li>
-    </ul>
-    <ul class="product-rightlist" data-sub="person" style="display:none">
-      <li><a href="Rlist_gift_phe.html?category=women"><img src="img/gift2-1.png" alt=""><span class="Ptitle">여성 선물</span></a></li>
-      <li><a href="Rlist_gift_phe.html?category=men"><img src="img/gift2-2.png" alt=""><span class="Ptitle">남성 선물</span></a></li>
-      <li><a href="Rlist_gift_phe.html?category=family"><img src="img/gift2-3.png" alt=""><span class="Ptitle">가족 선물</span></a></li>
-      <li><a href="Rlist_gift_phe.html?category=business"><img src="img/gift2-4.png" alt=""><span class="Ptitle">직장 선물</span></a></li>
-    </ul>
-    <ul class="product-rightlist" data-sub="price" style="display:none">
-      <li><a href="Rlist_gift_phe.html?category=bestseller"><span class="Ptitle">베스트셀러</span></a></li>
-      <li><a href="Rlist_gift_phe.html?category=under30"><span class="Ptitle">1-2만원대 선물</span></a></li>
-      <li><a href="Rlist_gift_phe.html?category=under50"><span class="Ptitle">3-4만원대 선물</span></a></li>
-      <li><a href="Rlist_gift_phe.html?category=over50"><span class="Ptitle">5만원대 이상 선물</span></a></li>
-    </ul>
+    <div class="product-menu">
+      <div class="product-menu-panel" data-sub="situation">
+        <div class="product-menu-title">
+          <h2>By Occasion</h2>
+          <a href="Rlist_gift_phe.html?category=situation" aria-label="By Occasion &middot; View all">View all <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="Rlist_gift_phe.html?category=birthday"><img src="img/gift1-1.png" alt=""><span class="Ptitle">Birthday &amp; Anniversary</span></a></li>
+          <li><a href="Rlist_gift_phe.html?category=celebration"><img src="img/gift1-2.png" alt=""><span class="Ptitle">Congratulations</span></a></li>
+          <li><a href="Rlist_gift_phe.html?category=thanks"><img src="img/gift1-3.png" alt=""><span class="Ptitle">Thank You</span></a></li>
+          <li><a href="Rlist_gift_phe.html?category=seasonal"><img src="img/gift1-4.png" alt=""><span class="Ptitle">Seasonal Gifts</span></a></li>
+        </ul>
+      </div>
+      <div class="product-menu-panel" data-sub="person" hidden>
+        <div class="product-menu-title">
+          <h2>By Recipient</h2>
+          <a href="Rlist_gift_phe.html?category=person" aria-label="By Recipient &middot; View all">View all <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="Rlist_gift_phe.html?category=women"><img src="img/gift2-1.png" alt=""><span class="Ptitle">Gifts for Her</span></a></li>
+          <li><a href="Rlist_gift_phe.html?category=men"><img src="img/gift2-2.png" alt=""><span class="Ptitle">Gifts for Him</span></a></li>
+          <li><a href="Rlist_gift_phe.html?category=family"><img src="img/gift2-3.png" alt=""><span class="Ptitle">Family Gifts</span></a></li>
+          <li><a href="Rlist_gift_phe.html?category=business"><img src="img/gift2-4.png" alt=""><span class="Ptitle">Business Gifts</span></a></li>
+        </ul>
+      </div>
+      <div class="product-menu-panel" data-sub="price" hidden>
+        <div class="product-menu-title">
+          <h2>By Price</h2>
+          <a href="Rlist_gift_phe.html?category=price" aria-label="By Price &middot; View all">View all <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="Rlist_gift_phe.html?category=bestseller"><span class="Ptitle">Bestsellers</span></a></li>
+          <li><a href="Rlist_gift_phe.html?category=under30"><span class="Ptitle">&#8361;10,000&ndash;29,999</span></a></li>
+          <li><a href="Rlist_gift_phe.html?category=under50"><span class="Ptitle">&#8361;30,000&ndash;49,999</span></a></li>
+          <li><a href="Rlist_gift_phe.html?category=over50"><span class="Ptitle">&#8361;50,000 and Above</span></a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -257,20 +301,55 @@
       <li><a href="RCafe_beverage_phe.html" class="sub-link active" data-sub="beverage">Beverage</a></li>
       <li><a href="RCafe_icecream_phe.html" class="sub-link" data-sub="icecream">Ice Cream</a></li>
       <li><a href="RCafe_crepe_phe.html" class="sub-link" data-sub="crepe">Crepe</a></li>
-      <li><a href="#" class="sub-link" data-sub="bakery">Bakery</a></li>
+      <li><a href="RCafe_mochi_phe.html" class="sub-link" data-sub="mochi">Mochi</a></li>
+      <li><a href="https://godivabakery.kr/" class="sub-link" data-sub="bakery">Bakery</a></li>
     </ul>
-    <ul class="product-rightlist" data-sub="beverage">
-      <li><a href="RCafe_beverage_phe.html"><img src="img/cm_beverage.png" alt=""><span class="Ptitle">Beverage 둘러보기</span></a></li>
-    </ul>
-    <ul class="product-rightlist" data-sub="icecream" style="display:none">
-      <li><a href="RCafe_icecream_phe.html"><img src="img/cm_icecream.png" alt=""><span class="Ptitle">Ice Cream 둘러보기</span></a></li>
-    </ul>
-    <ul class="product-rightlist" data-sub="crepe" style="display:none">
-      <li><a href="#"><img src="img/cm_crepe.png" alt=""><span class="Ptitle">Crepe 둘러보기</span></a></li>
-    </ul>
-    <ul class="product-rightlist" data-sub="bakery" style="display:none">
-      <li><a href="https://godivabakery.kr/"><img src="img/cm_bakery.png" alt=""><span class="Ptitle">Bakery 둘러보기</span></a></li>
-    </ul>
+    <div class="product-menu">
+      <div class="product-menu-panel" data-sub="beverage">
+        <div class="product-menu-title">
+          <h2>Beverage</h2>
+          <a href="RCafe_beverage_phe.html" aria-label="Beverage &middot; View all">View all <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="RCafe_beverage_phe.html"><img src="img/cm_beverage.png" alt=""><span class="Ptitle">Explore Beverages</span></a></li>
+        </ul>
+      </div>
+      <div class="product-menu-panel" data-sub="icecream" hidden>
+        <div class="product-menu-title">
+          <h2>Ice Cream</h2>
+          <a href="RCafe_icecream_phe.html" aria-label="Ice Cream &middot; View all">View all <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="RCafe_icecream_phe.html"><img src="img/cm_icecream.png" alt=""><span class="Ptitle">Explore Ice Cream</span></a></li>
+        </ul>
+      </div>
+      <div class="product-menu-panel" data-sub="crepe" hidden>
+        <div class="product-menu-title">
+          <h2>Crepe</h2>
+          <a href="RCafe_crepe_phe.html" aria-label="Crepe &middot; View all">View all <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="RCafe_crepe_phe.html"><img src="img/cm_crepe.png" alt=""><span class="Ptitle">Explore Crepes</span></a></li>
+        </ul>
+      </div>
+      <div class="product-menu-panel" data-sub="mochi" hidden>
+        <div class="product-menu-title">
+          <h2>Mochi</h2>
+          <a href="RCafe_mochi_phe.html" aria-label="Mochi &middot; View all">View all <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="RCafe_mochi_phe.html"><span class="mochi-menu-photo" aria-hidden="true"></span><span class="Ptitle">Explore Mochi</span></a></li>
+        </ul>
+      </div>
+      <div class="product-menu-panel" data-sub="bakery" hidden>
+        <div class="product-menu-title">
+          <h2>Bakery</h2>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="https://godivabakery.kr/"><img src="img/cm_bakery.png" alt=""><span class="Ptitle">Explore Bakery</span></a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -278,10 +357,18 @@
 <div class="fullmenu-wrap" data-category="news">
   <div class="fullmenu">
     <ul class="full-leftlist">
-      <li><a href="#">공지사항</a></li>
-      <li><a href="#">미디어</a></li>
-      <li><a href="#">이벤트</a></li>
+      <li><span class="active">News &amp; Event</span></li>
     </ul>
+    <div class="product-menu">
+      <div class="product-menu-panel">
+        <div class="product-menu-title"><h2>News &amp; Event</h2></div>
+        <ul class="product-rightlist">
+          <li><a href="Rnotice_phe.php">Notices</a></li>
+          <li><a href="#">Media</a></li>
+          <li><a href="#">Events</a></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -289,19 +376,36 @@
 <div class="fullmenu-wrap" data-category="about">
   <div class="fullmenu">
     <ul class="full-leftlist">
-      <li><a href="#" class="sub-link active" data-sub="brandstory">Brandstory</a></li>
+      <li><a href="#" class="sub-link active" data-sub="brandstory">Brand Story</a></li>
       <li><a href="#" class="sub-link" data-sub="store">Store</a></li>
       <li><a href="#" class="sub-link" data-sub="membership">Membership</a></li>
     </ul>
-    <ul class="product-rightlist" data-sub="brandstory">
-      <li><a href="#"><img src="img/brandstory.png" alt=""><span class="Ptitle">Brand Story 둘러보기</span></a></li>
-    </ul>
+    <div class="product-menu">
+      <div class="product-menu-panel" data-sub="brandstory">
+        <div class="product-menu-title">
+          <h2>Brand Story</h2>
+        </div>
+        <ul class="product-rightlist">
+          <li><a href="#"><img src="img/brandstory.png" alt=""><span class="Ptitle">Explore Brand Story</span></a></li>
+        </ul>
+      </div>
+      <div class="product-menu-panel" data-sub="store" hidden>
+        <div class="product-menu-title">
+          <h2>Store</h2>
+        </div>
+      </div>
+      <div class="product-menu-panel" data-sub="membership" hidden>
+        <div class="product-menu-title">
+          <h2>Membership</h2>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 </section>
 
-<!-- ##########################ABOUT GODIVA########################### -->
+<!-- ABOUT GODIVA -->
 <section class="about" id="about">
 <div class="about_wrap">
   <div class="about_txt">
@@ -353,23 +457,53 @@
 </section>
 
 
-<!-- ############################배너 자동슬라이드######################### -->
-<!-- ==========모바일 태블릿 공통 배너======== -->
+<!-- 배너 자동슬라이드 -->
+<!-- 모바일 태블릿 공통 배너 -->
 <section class="slide_banner">
    <div class="autobanner">
       <div>
-        <img class="banner-mbtb" src="img/main_banner-mbtb01.png" alt="배너">
-        <img class="banner-pc" src="img/main_banner_de01.png" alt="배너">
+        <a href="Rpro_page_phe.html" aria-label="초콜릿 아이스크림 바 상세 보기">
+          <picture class="campaign-photo">
+            <source media="(min-width: 1440px)" srcset="img/main-campaign-ice-cream-pc.jpg">
+            <img src="img/main-campaign-ice-cream-mobile.jpg" alt="" width="912" height="1183">
+          </picture>
+          <div class="campaign-copy">
+            <span class="campaign-label" lang="en">GODIVA ICE CREAM</span>
+            <h2 lang="en">Melt Into<br>Chocolate</h2>
+            <span class="campaign-rule" aria-hidden="true"></span>
+            <p>진한 초콜릿 코팅 속 부드러운 아이스크림.<br>한 입마다 깊고 차가운 달콤함을 전합니다.</p>
+          </div>
+        </a>
       </div>
 
       <div>
-        <img class="banner-mbtb" src="img/main_banner-mbtb02.png" alt="배너">
-        <img class="banner-pc" src="img/main_banner_de02.png" alt="배너">
+        <a href="RCafe_mochi_phe.html" aria-label="카페 초콜릿 모찌 메뉴 보기" tabindex="-1">
+          <picture class="campaign-photo">
+            <source media="(min-width: 1440px)" srcset="img/main-campaign-mochi-cafe-pc.jpg">
+            <img src="img/main-campaign-mochi-cafe-mobile.jpg" alt="" width="912" height="1183">
+          </picture>
+          <div class="campaign-copy">
+            <span class="campaign-label" lang="en">GODIVA CAFÉ MOCHI</span>
+            <h2 lang="en">Chocolate<br>Mochi</h2>
+            <span class="campaign-rule" aria-hidden="true"></span>
+            <p>쫀득한 모찌 속 진한 초콜릿 가나슈.<br>프랄린과 생과일을 더한 고디바 모찌.</p>
+          </div>
+        </a>
       </div>
 
       <div>
-        <img class="banner-mbtb" src="img/main_banner-mbtb03.png" alt="배너">
-        <img class="banner-pc" src="img/main_banner_de03.png" alt="배너">
+        <a href="Rpro_brownie_phe.html" aria-label="다크 초콜릿 브라우니 상세 보기" tabindex="-1">
+          <picture class="campaign-photo">
+            <source media="(min-width: 1440px)" srcset="img/main-campaign-brownie-pc.jpg">
+            <img src="img/main-campaign-brownie-mobile.jpg" alt="" width="912" height="1183">
+          </picture>
+          <div class="campaign-copy">
+            <span class="campaign-label" lang="en">GODIVA BROWNIE</span>
+            <h2 lang="en">Dark Chocolate<br>Brownie</h2>
+            <span class="campaign-rule" aria-hidden="true"></span>
+            <p>묵직한 초콜릿 풍미와 촉촉한 식감.<br>진한 여운이 남는 고디바 브라우니.</p>
+          </div>
+        </a>
       </div>
    </div>
 
@@ -387,17 +521,17 @@
 </section> 
 
 
-<!-- #########################시그니처 상품 파트########################### -->
+<!-- 시그니처 상품 파트 -->
 <section class="signature">
   <div class="sig_txt_flex">
     <small>our signature range</small>
     <h2>A Collection by Depth of Taste</h2>
-    <a href="#">View All <img src="img/icon_arrow_gold.png" alt="화살표"></a>
+    <a href="Rlist_all_phe.html">View All <img src="img/icon_arrow_gold.png" alt="화살표"></a>
   </div>
 
 <div class="selection">
 
-  <div class="tab"> <!--######왼쪽 탭버튼######-->
+  <div class="tab"> <!-- 왼쪽 탭버튼 -->
 
     <div>
       <p class="tab_title"><span>01</span>Soft & Creamy</p>
@@ -420,18 +554,18 @@
       <p class="tab_sub">진한 다크 초콜릿과 와인 페어링에 어울리는 농도.</p>
     </div>
 
-  </div>  <!--######왼쪽 탭버튼 종료######-->
+  </div>  <!-- 왼쪽 탭버튼 종료 -->
 
 
-  <div class="image_tab"> <!--######## 이미지 #######-->
+  <div class="image_tab"> <!-- 이미지 -->
     <div class="active"><img src="img/best03.png" alt="이미지"></div>
     <div><img src="img/bestseller_tb.png" alt="이미지"></div>
     <div><img src="img/chocolate4.jpg" alt="이미지"></div>
     <div><img src="img/chocolate2.jpg" alt="이미지"></div>
-  </div>   <!--######## 이미지 종료 #######-->
+  </div>   <!-- 이미지 종료 -->
 
 
-  <div class="recom_tab">  <!--######## 결과 텍스트 #######-->
+  <div class="recom_tab">  <!-- 결과 텍스트 -->
     <div class="recom_txt"> <!--상품명+설명-->
       <small>RECOMMENDED PRODUCT</small>
       <h2>Dark Chocolate Brownie</h2>
@@ -460,32 +594,33 @@
     <div class="button_line">  <!--가격+버튼 라인-->
       <p>￦34,000</p>
       <a href="Rpro_brownie_phe.html" class="view">View Detail</a>
-      <a href="#" class="cart">Add Cart</a>
+      <a href="Rlist_dessert_brownie_phe.html" class="products">Products</a>
     </div>
 
-  </div>   <!--######## 결과 텍스트 종료 #######-->
+  </div>   <!-- 결과 텍스트 종료 -->
 
 </div>
 
 </section>
 
-<!-- ################아틀리에 노트 What makes godiva special ####################-->
+<!-- 아틀리에 노트 What makes godiva special -->
 <section class="atelier">
-  <div><img src="img/WHAT MAKES GODIVA SPECIAL.png" alt="이미지"></div>
+  <div><img src="img/WHAT MAKES GODIVA SPECIAL.png" alt="카카오 열매"></div>
   <div class="ate_txt">
     <small>ATELIER NOTES</small>
     <h2>What Makes GODIVA Chocolate Special</h2>
-    <p>카카오의 깊은 풍미부터 부드러운 필링까지, 한 조각에 담긴 고디바의 정성을 만나보세요.</p>
+    <p>카카오의 풍미부터 고소한 견과와 부드러운 필링까지, 고디바 초콜릿의 맛과 식감을 만나보세요.</p>
     <div class="ate_txt_box">
-       <p><span>01</span>Bean-to-Bar 카카오 노트</p>
-       <p><span>02</span>프랄린 첫 단면</p>
-       <p><span>02</span>Wine & Coffee 페어링 가이드</p>
+       <p><span>01</span>카카오의 풍미 · 밀크의 부드러운 단맛과 다크의 쌉싸름한 여운</p>
+       <p><span>02</span>헤이즐넛 프랄린 · 밀크 초콜릿에 더하는 고소함</p>
+       <p><span>03</span>초콜릿 셸과 가나슈 · 가볍게 깨지는 겉과 부드럽게 녹는 속</p>
     </div>
   </div>
 </section>
 
-<!-- ######################## GIFT 섹션 ############################# -->
+<!-- GIFT 섹션 -->
  <section class="gift" id="gift">
+
 
   <div class="gift_txt">
     <small>gift concierge</small>
@@ -496,7 +631,7 @@
   <ul>
     <li>
       <a href="Rlist_gift_phe.html?category=birthday">
-        <div class="img_wrap"><img src="img/gift1-2.png" alt="이미지"></div>
+        <div class="img_wrap"><img src="img/gift-anniversary.jpg" alt="잔을 들어 기념일을 축하하는 모습"></div>
         <div class="giftlist_txt">
           <h3>Anniversary</h3>
           <p>기억에 남을 순간을 위한 프리미엄 기프트 박스</p>
@@ -506,7 +641,7 @@
 
     <li>
       <a href="Rlist_gift_phe.html?category=thanks">
-        <div class="img_wrap"><img src="img/gift1-3.png" alt="이미지"></div>
+        <div class="img_wrap"><img src="img/gift-thanks.jpg" alt="두 손으로 선물을 건네는 모습"></div>
         <div class="giftlist_txt">
           <h3>Thanks</h3>
           <p>고마운 마음을 품격있게 전하는 골드 패키지</p>
@@ -516,17 +651,17 @@
 
     <li>
       <a href="Rlist_gift_phe.html?category=business">
-        <div class="img_wrap"><img src="img/gift2-4.png" alt="이미지"></div>
+        <div class="img_wrap"><img src="img/gift-business.jpg" alt="회의 테이블에 모인 사람들"></div>
         <div class="giftlist_txt">
           <h3>Business</h3>
-          <p>격식있는 자리에도 잘 어울리는 클래식 초롤릿 셀렉션</p>
+          <p>격식 있는 자리에 어울리는 클래식 초콜릿 셀렉션</p>
         </div>
       </a>
     </li>
 
     <li>
       <a href="Rlist_gift_phe.html?category=family">
-        <div class="img_wrap"><img src="img/gift2-3.png" alt="이미지"></div>
+        <div class="img_wrap"><img src="img/gift-family.jpg" alt="함께 웃고 있는 가족"></div>
         <div class="giftlist_txt">
           <h3>Family</h3>
           <p>소중한 사람들과 함께 나누기 좋은 달콤한 시간을 선물하세요.</p>
@@ -537,7 +672,7 @@
  </section>
 
 
- <!-- #########################와인 페어링 섹션############################ -->
+ <!-- 와인 페어링 섹션 -->
 <section class="wine">
   <div class="wine-pc"><img src="img/wine.png" alt="이미지"></div>
 
@@ -567,7 +702,7 @@
 </section>
 
 
-<!-- ##########################STORE############################ -->
+<!-- STORE -->
 <section class="store">
   <img class="store_back-mbtb" src="img/store_mbtb.png" alt="이미지">
   <img class="store_back-pc" src="img/store_pc.png" alt="이미지">
@@ -579,20 +714,22 @@
        <p>가까운 매장에서 고디바의 다양한 초콜릿과 시즌 한정 기프트를 직접 만나보세요.</p>
      </div>
 
-     <div class="store_finder">
-       <p>지역 또는 매장명</p>
-       <input type="text" placeholder="예: 강남, 더현대 서울">
-       <a href="#">검색</a>
-     </div>
+     <form class="store_finder" action="https://www.google.com/maps/search/" method="get">
+       <p><label for="store-search">지역 또는 매장명</label></p>
+       <input id="store-search" type="search" placeholder="예: 강남, 더현대 서울">
+       <input type="hidden" name="api" value="1">
+       <input type="hidden" name="query" value="고디바">
+       <button type="submit">검색</button>
+     </form>
   </div>
 </section>
 
 
-<!-- ###########################이미지 카테고리########################### -->
+<!-- 이미지 카테고리 -->
  <section class="categ">
   <ul>
     <li>
-      <a href="Rlist_assort_phe.html">
+      <a href="Rlist_gift_phe.html?category=bestseller">
         <div class="wrap">
               <span class="txt">
                   깊고 진한 풍미로 오랜 시간<br>사랑 받아온 베스트셀러입니다.
@@ -616,7 +753,7 @@
       </a>
     </li>
     <li>
-      <a href="RCafe_crepe_phe.html">
+      <a href="RCafe_beverage_phe.html">
         <div class="wrap">
               <span class="txt">
                   디저트와 음료가 함께하는 고디바 카페의 다양한 메뉴를 만나보세요.
@@ -628,10 +765,10 @@
       </a>
     </li>
     <li>
-      <a href="RCafe_icecream_phe.html">
+      <a href="Rlist_gift_phe.html?category=seasonal">
         <div class="wrap">
               <span class="txt">
-                  계절마다 새롭게 선보이는 고디바의 시즌 한정 초콜릿 컬렉션을 만나보실 수 있습니다.
+                  계절마다 어울리는 고디바의 선물 컬렉션을 만나보세요.
               </span>
               <div class="Cbtn">View</div>
          </div>
@@ -645,7 +782,7 @@
  <!-- 이미지 카테고리 PC에서만 호버시 상자있음 CSS-->
 
 
- <!-- ######################브랜드 스토리####################### -->
+ <!-- 브랜드 스토리 -->
  <section class="brandstory">
   <div>
     <img class="mb" src="img/chef_making.png" alt="이미지">
@@ -653,19 +790,20 @@
     <p class="BStext1">Made by hand.</p>
     <p class="BStext2">Remembered by taste.</p>
 
-    <a href="#" class="BSbtn">Discover Our Story</a>
+    <a href="#about" class="BSbtn">Discover Our Story</a>
   </div>
   
  </section>
 
 
 
+ <!-- 푸터 -->
  <footer>
    <div class="foot1">
     <div class="footlogo"><img src="img/logo_footer_gold_pc.png" alt="로고"></div>
     <ul>
       <li class="Ftitle">
-        <a href="#">OPENING TIME<img src="img/icon_plus_gold.png" alt="아이콘"></a>
+        <a href="#">OPENING TIME<img src="img/icon_plus_gold.png" alt=""></a>
          <ul class="Fsub">
           <li>TEL.080-759-7700</li>
           <li>평일 10:00 ~ 17:00</li>
@@ -676,7 +814,7 @@
     </ul>
     <ul>
       <li class="Ftitle">
-        <a href="#">SITEMAP<img src="img/icon_plus_gold.png" alt="아이콘"></a>
+        <a href="#">SITEMAP<img src="img/icon_plus_gold.png" alt=""></a>
         <ul class="Fsub">
           <li><a href="#">사이트맵</a></li>
           <li><a href="#">개인정보 처리방침</a></li>
@@ -686,7 +824,7 @@
     </ul>
     <ul>
       <li class="Ftitle">
-        <a href="#">CUSTOMER SERVICE<img src="img/icon_plus_gold.png" alt="아이콘"></a>
+        <a href="#">CUSTOMER SERVICE<img src="img/icon_plus_gold.png" alt=""></a>
         <ul class="Fsub">
           <li><a href="#">고객센터</a></li>
           <li><a href="#">1:1 문의</a></li>
@@ -695,7 +833,7 @@
       </li>
     </ul>
 
-    <!--================== PC만 추가================= -->
+    <!-- PC만 추가 -->
    <div class="footsns">
     <p>CONNECT WITH US</p>
     <ul>
@@ -743,6 +881,7 @@
       <span>통신판매업신고번호 제2010-서울강남-02017호</span>
       <span>개인정보보호책임자 : 나상도 (privacy@godiva.kr)</span>
    </address>
+
  </footer>
 
  <button type="button" id="topBtn">
@@ -757,7 +896,7 @@
 </div>
 
 
- <!-- **********************JS********************* -->
+ <!-- JS -->
  <script>
   // 탑버튼
 const topBtn = document.getElementById('topBtn');
@@ -775,8 +914,8 @@ topBtn.addEventListener('click', function () {
 </script>
 
 <script src="js/jquery-1.11.2.min.js"></script>
-<script src="js/scroll_header.js"></script>
 
+<script src="js/cart_storage.js"></script>
 <script src="js/common_interactions.js"></script> 
 <script src="js/bottom.js"></script> 
  
@@ -787,16 +926,3 @@ topBtn.addEventListener('click', function () {
 
 </body>
 </html>
-      
-</body>
-
-
-
-
-
-
-
-
-
-
-

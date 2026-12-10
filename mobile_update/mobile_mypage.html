@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이페이지 | World of Hyatt</title>
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/renewal.css">
+<link rel="stylesheet" href="css/mobile_mypage.css">
+<script defer src="js/renewal.js"></script>
+<script defer src="js/account-api.js"></script>
+<script defer src="js/mypage.js"></script>
+</head>
+<body id="top" class="renew-page restored-account account-home">
+<header class="renew-header">
+  <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="renew-menu" aria-expanded="false"><img src="img/ui-menu.svg" alt=""></button>
+  <a class="header-home" href="mobile_main.html" aria-label="World of Hyatt 홈"><span class="header-monogram" aria-hidden="true">H</span></a>
+  <a href="mobile_login.html" class="renew-login" aria-label="로그인"><img src="img/ui-person.svg" alt=""></a>
+</header>
+<dialog class="renew-menu" id="renew-menu" aria-label="전체 메뉴"></dialog>
+<main><p id="account-status" role="status"></p><section class="mypage">
+  <h2><span id="account-greeting"></span><br>안녕하세요</h2>
+    <section class="profile">
+      <p>PROFILE <a href="mobile_mypage_profile.html"><img src="img/ui-add.svg" alt="프로필 자세히 보기"></a></p>
+     <ul>
+      <li><p>이름</p></li>
+      <li><p id="dashboard-name">—</p></li>
+      <li><p>이메일</p></li>
+      <li><p id="dashboard-email">—</p></li>
+      <li><p>주소</p></li>
+      <li><p id="dashboard-address">—</p></li>
+     </ul>
+    </section>
+
+
+<!-- 예약 정보 -->
+  <section class="reservation">
+    <p>RESERVATION <a href="mobile_mypage_reservations.html"><img src="img/ui-add.svg" alt="예약 자세히 보기"></a></p>
+    <ul>
+      <li><p>ROOM</p></li>
+      <li><p>체험 예약</p></li>
+      <li><p>EVENT</p></li>
+      <li><p id="dashboard-rooms">0</p></li>
+      <li><p id="dashboard-activities">0</p></li>
+      <li><p>0</p></li>
+    </ul>
+  </section>
+
+
+  <!-- 멤버십 정보 -->
+  <section class="member">
+    <p>MEMBERSHIP <a href="mobile_mypage_membership.html"><img src="img/ui-add.svg" alt="멤버십 자세히 보기"></a></p>
+    <ul>
+      <li><p>등급</p></li>
+      <li><p>잔여포인트</p></li>
+      <li><p>멤버십번호</p></li>
+      <li><p>—</p></li>
+      <li><p>—</p></li>
+      <li><p>—</p></li>
+     </ul>
+  </section>
+</section>
+
+
+
+<form id="logout-form" class="renew-content" method="post" hidden><button class="action" type="submit">로그아웃</button><p data-form-error role="status"></p></form>
+</main>
+<footer class="site-footer"></footer>
+</body></html>

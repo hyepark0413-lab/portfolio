@@ -1,9 +1,11 @@
 @charset "utf-8";
+/* 카페 음료 페이지 */
 
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
 a {text-decoration: none; color: #000 }
 
+/* 카페 메뉴 바로가기 */
 .scroll_categ.mb ul {
   width: 95%;
   display: flex;
@@ -17,11 +19,16 @@ a {text-decoration: none; color: #000 }
   padding:0 15px}
 
 /* 소다 */
-.soda {
-  margin-left: 50px!important;
-  gap: 80px!important;
+/* ===== 1440px 이상 (PC) ===== */
+@media screen and (min-width: 1440px) {
+  /* 카페 상품 목록 */
+  .menu_list .pic-wrap.soda {
+    margin-left: 50px;
+    gap: 80px;
+  }
 }
 
+/* 카페 상품 목록 */
 .menu_list .pic-wrap {
   width: 90%;
   display: flex;
@@ -43,24 +50,25 @@ a {text-decoration: none; color: #000 }
   margin-bottom: 10px;
 }
 
+/* 카페 상품 설명 */
 .menu_list .list_txt {
-  text-align: center;
-  font-family: "Pretendard",serif;
   width: 80%;
   margin: 0 auto;
 }
  
  
-/* ######텍스트 전환 애니메이션####### */
+/* 텍스트 전환 애니메이션 */
 .menu_list .list_txt {
   animation: fadeIn 0.3s ease;
 }
  
+/* 애니메이션 · fadeIn */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@media screen and (min-width:768px) {
+/* ===== 768px 이상 (태블릿) ===== */
+@media screen and (min-width: 768px) {
 
 
 
@@ -72,9 +80,17 @@ a {text-decoration: none; color: #000 }
 
 }
 
-@media screen and (min-width:1440px) {
+/* 모바일·태블릿 음료 사진 */
+.menu_list .big-pic img {
+  transform: scale(1.20);
+  transform-origin: center;
+}
+
+/* ===== 1440px 이상 (PC) ===== */
+@media screen and (min-width: 1440px) {
 
 
+/* 카페 상품 목록 */
 .menu_list .pic-wrap {width: 45%;}
 
 /* 큰 이미지 */
@@ -83,63 +99,9 @@ a {text-decoration: none; color: #000 }
 .menu_list .small-pic li {width: 36%;}
 
 
-/* #####################텍스트##################### */
+/* 텍스트 */
 
 .menu_list .list_txt {width: 50%;}
 
-}
-
-
-
-
-.menu_list .thumb-browser {
-  position: relative;
-  width: 50%;
-}
-
-.menu_list .thumb-browser .small-pic {
-  width: 100%;
-  touch-action: pan-x pinch-zoom;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.menu_list .thumb-browser .small-pic li,
-.menu_list .thumb-browser .small-pic img {
-  cursor: grab;
-}
-
-.menu_list .thumb-browser .small-pic.is-dragging,
-.menu_list .thumb-browser .small-pic.is-dragging li,
-.menu_list .thumb-browser .small-pic.is-dragging img {
-  cursor: grabbing;
-}
-
-.menu_list .thumb-browser .small-pic:focus-visible {
-  outline: 1px solid #C8A96A;
-  outline-offset: 5px;
-}
-
-.drag-gesture {
-  position: absolute;
-  width: 20px;
-  height: 24px;
-  z-index: 2;
-  color: #A98549;
-  pointer-events: none;
-}
-
-.drag-gesture svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.drag-gesture.is-at-end {
-  transform: rotate(180deg);
-}
-
-
-.menu_list .big-pic img {
-  transform: scale(1.41);
-  transform-origin: center;
+  .menu_list .big-pic img {transform: scale(1.41);}
 }

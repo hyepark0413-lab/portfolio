@@ -1,0 +1,64 @@
+@charset "utf-8";
+
+body.wellness-detail-page .renew-header {margin-bottom: 0;}
+
+/* 대표 사진과 체험명 */
+.wellmain img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 402 / 272;
+    object-fit: cover;
+}
+
+.wellmain h3 {
+    margin: 16px 0 18px;
+    padding: 0 16px;
+    color: #030066;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* 체험 내용 */
+.well-detail .text {
+    width: 90%;
+    margin: 0 auto 24px;
+    padding: 14px;
+    background: rgba(255,255,255,.5);
+    border: 1px solid #d9cfc0;
+}
+
+.text .content {
+    display: flex;
+    gap: 8px 20px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.text .content div {display: flex; align-items: center; gap: 6px;}
+.text .content img {width: 17px; display: block;}
+.text .content span {font-size: .9rem; color: #51483e;}
+.text p {margin: 0; font-size: .92rem; line-height: 1.6; color: #333;}
+
+/* 체험 예약 */
+.well-detail .reservation {width: 90%; max-width: 340px; margin: 0 auto 68px;}
+.reservation > div {display: flex; align-items: center; gap: 12px; margin-bottom: 12px;}
+.reservation label {width: 60px; font-size: .9rem;}
+.reservation input[type=date], .reservation select {
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid #d9cfc0;
+    background-color: #fffdfa;
+    color: #333;
+}
+.reservation .action {display: flex; width: 100%; margin-top: 8px; background: #30294c;}
+.reservation-buttons {margin-top: 38px;}
+.reservation-buttons .action {flex: 1; width: auto;}
+.well-detail #program-back {background: #d1cfcc; border-color: #d1cfcc; color: #393735;}
+.reservation [data-form-error] {margin: 8px 0 0; color: #971830;}
+.reservation [data-form-error]:empty {display: none;}
+.well-detail-actions {display: flex; justify-content: center; gap: 16px; margin: 8px 0 26px;}

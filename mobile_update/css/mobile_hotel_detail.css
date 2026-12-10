@@ -1,0 +1,142 @@
+.hotel-detail-content {
+  padding:4px 16px 48px;
+}
+
+.hotel-detail-back a {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  gap:6px;
+  color:#63574a;
+  font-size:.82rem;
+  text-decoration:none;
+}
+
+.hotel-detail-back img {
+  width:15px;
+  height:15px;
+}
+
+.hotel-detail-hero {
+  overflow:hidden;
+  border:1px solid var(--rule);
+  border-radius:5px;
+  background:var(--cream);
+}
+
+.hotel-detail-photo {
+  display:block;
+  width:100%;
+  aspect-ratio:4 / 3;
+  object-fit:cover;
+}
+
+.hotel-detail-heading {
+  padding:18px clamp(14px,4vw,22px) 20px;
+}
+
+.hotel-detail-heading #detail-area {
+  color:#69533c;
+  font-size:.8rem;
+  font-weight:600;
+}
+
+.hotel-detail-heading h1 {
+  margin:4px 0 3px;
+  color:var(--navy);
+  font-size:clamp(1.37rem,5.7vw,1.75rem);
+  font-weight:650;
+  line-height:1.3;
+  letter-spacing:-.035em;
+  text-wrap:balance;
+}
+
+.hotel-detail-heading #detail-name-en {
+  color:#655749;
+  font:500 1.05rem/1.25 var(--serif);
+}
+
+.hotel-detail-actions {
+  margin-top:16px;
+}
+
+.hotel-detail-actions .action {
+  min-width:124px;
+  padding:7px 6px;
+  border-radius:3px;
+  text-align:center;
+  font-size:.85rem;
+}
+
+.hotel-detail-overview,.hotel-detail-related {
+  margin-top:30px;
+}
+
+.hotel-detail-overview {
+  padding-inline:6px;
+}
+
+.hotel-detail-content h2 {
+  color:var(--navy);
+  font-size:1.12rem;
+  font-weight:650;
+  margin-bottom:9px;
+}
+
+.hotel-detail-overview p {
+  font-size:.9rem;
+  line-height:1.65;
+}
+
+.hotel-detail-location {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px solid var(--rule);
+}
+
+.hotel-detail-location img {
+  width:18px;
+  height:18px;
+  margin-top:2px;
+}
+
+.hotel-detail-location h3 {
+  margin-bottom:3px;
+  font-size:.83rem;
+  font-weight:650;
+}
+
+.hotel-detail-location p {
+  color:#625646;
+  font-size:.84rem;
+}
+
+.hotel-detail-related li {
+  border-top:1px solid var(--rule);
+}
+
+.hotel-detail-related li > a {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-height:64px;
+  padding:8px 0;
+  color:var(--navy);
+  font-size:.88rem;
+  text-decoration:none;
+}
+
+.hotel-detail-related li img {
+  flex:0 0 78px;
+  width:78px;
+  aspect-ratio:3 / 2;
+  object-fit:cover;
+  border-radius:3px;
+}
+
+.hotel-detail-related li a:hover span {
+  text-decoration:underline;
+}

@@ -40,29 +40,29 @@ $(function () {
       .append($arrow);
   }
 
-  // Camera Actions: 각 기능을 독립적으로 켜고 끈다.
+  // 카메라 기능별 켜기·끄기
   $('.action_function li').on('click', function () {
     const active = !$(this).hasClass('is-active');
     $(this).toggleClass('is-active', active).attr('aria-pressed', String(active));
   });
 
-  // Auto Lock: 30초와 60초를 순환한다.
+  // 자동 잠금 간격을 30초와 60초로 전환
   $('.js-auto-lock').on('click', function () {
     $(this).text($.trim($(this).text()) === '30 sec' ? '60 sec' : '30 sec');
   });
 
-  // Entry Alert: On/Off 토글.
+  // 출입 알림 켜기·끄기
   $('.js-entry-alert').on('click', function () {
     const isOn = $.trim($(this).text()) === 'On';
     $(this).text(isOn ? 'Off' : 'On').toggleClass('is-off', isOn);
   });
 
-  // PIN 이름을 누르면 해당 모달을 연다.
+  // PIN 이름을 눌러 설정 창 열기
   $('.js-pin-open').on('click', function () {
     openModal($(this).closest('.pin_setting').data('pin-type'));
   });
 
-  // 상태 글씨는 빠른 활성/비활성 토글. 비활성 상태에서 이름을 누르면 설정 가능.
+  // 상태 글씨로 켜기·끄기, 비활성일 때도 이름을 눌러 설정 가능
   $('.js-pin-status').on('click', function () {
     const $setting = $(this).closest('.pin_setting');
     const type = $setting.data('pin-type');
@@ -82,12 +82,12 @@ $(function () {
     setPinStatus('delivery', !$(this).hasClass('is-active'), 'One-time');
   });
 
-  // Visitor PIN의 사용 횟수 선택.
+  // 방문자 PIN 사용 횟수 선택
   $visitorModal.find('.usage_btn button').on('click', function () {
     $(this).addClass('usage_active').siblings().removeClass('usage_active');
   });
 
-  // Cancel은 값을 적용하지 않고 닫는다.
+  // 취소하면 바꾼 값을 저장하지 않고 닫기
   $('.visitor_pin .cancel_btn').on('click', function () {
     const $modal = $(this).closest('.visitor_pin');
 
@@ -99,7 +99,7 @@ $(function () {
     closeModal($modal);
   });
 
-  // Visitor PIN 생성: 필수 입력을 확인한 뒤 상태에 반영한다.
+  // 필수 입력을 확인한 뒤 방문자 PIN 생성
   $visitorModal.find('.create_btn').on('click', function () {
     let valid = true;
     const from = $visitorModal.find('[name="from_time"]').val();
@@ -168,7 +168,7 @@ $(function () {
     finishDeliveryPinEdit();
   });
 
-  // Share PIN: 편집 중인 번호를 확정하고 Delivery 상태에 적용한다.
+  // 편집한 번호를 확정해서 배송용 PIN에 반영
   $deliveryModal.find('.create_btn').on('click', function () {
     if ($deliveryModal.hasClass('is-editing') && deliveryPin.length !== 6) {
       return;
@@ -179,7 +179,7 @@ $(function () {
     closeModal($deliveryModal);
   });
 
-  // 문 버튼은 현재 상태와 반대 동작을 보여 준다.
+  // 잠긴 문에는 열기, 열린 문에는 잠금 표시
   $('.door_toggle').on('click', function () {
     const $button = $(this);
     const doorIsUnlocked = !$button.hasClass('needs-lock');
@@ -193,7 +193,7 @@ $(function () {
     });
   });
 
-  // 오버레이 배경 클릭 및 ESC로 닫기.
+  // 배경을 누르거나 Esc로 닫기
   $('.visitor_pin').on('click', function (event) {
     if (event.target === this) closeModal($(this));
   });

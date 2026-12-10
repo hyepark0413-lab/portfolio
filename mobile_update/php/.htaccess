@@ -1,0 +1,3 @@
+<Files "dbconn.php">
+    Require all denied
+</Files>

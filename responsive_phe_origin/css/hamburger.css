@@ -1,43 +1,150 @@
 @charset "utf-8";
-
-*,*:after, *:before {box-sizing: border-box;}
-a {text-decoration: none; color:#5E5E5E }
-
+/* 공통 햄버거 메뉴 */
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
 
 
-.hammenu {padding:60px 60px ; background:#CEC4B2;
-         z-index: 100000; position: fixed; top: 0;/*left: 0;*/left:-80%;
-         height: 100%;  width: 80%;
-         font-family: "Noto Sans KR";}
-.hammenu ul {position: relative;}
-.hammenu ul .main > a {font-weight: bold;} 
-.hammenu .main {margin-bottom: 30px; position: relative;}
+/* 햄버거 메뉴 기본 위치 (숨김) && */
+.hammenu-panel {
+  font-family: "EB Garamond",serif;
+  background: #F5F2EE; 
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1000;
+  overflow-y: auto;
+  overflow-x: hidden;
+  transition: left 0.3s ease;
+}
 
-.cross {background: none; border: none;
-        font-size: 4rem; 
-        position: absolute; top: 0; left: 10px;
-        cursor: pointer; outline: none;}
-
-.main .sub {display: none;}
-.sub li:last-child {border-bottom: 1px solid #AAAAAA;
-                    padding-bottom: 20px;}
-.sub {text-indent: 5px; margin-top: 10px;}
-
-.main img {position: absolute; top: 3px; right: 40px; width: 20px;}
-.main:first-child ul li:nth-child(5) {border-bottom: 1px solid #AAAAAA;
-                                      margin-bottom: 10px; padding-bottom: 10px;}
-
-
+/* 메뉴를 열면 JS가 .open 붙임 */
+.hammenu-panel.open {
+  left: 0;
+}
+/* 햄버거 메뉴 기본 위치 (숨김) && */
 
 
+/* 로고 */
+.hammenu-panel > div {position: relative;}
+.hammenu-panel h1 {
+    width: 72px;
+    margin: 0 auto;
+}
+.hammenu-panel h1 img {
+    width: 100%;
+    height: 70px;
+    object-fit: contain;
+    display: block;
+}
+
+/* 메뉴 닫기 버튼 */
+.hammenu-panel .cross {
+    width: 44px;
+    height: 44px;
+    padding: 13px;
+    object-fit: contain;
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    transform: translateY(-50%);
+}
+/* 모바일·태블릿 햄버거 메뉴 */
+.hammenu-panel .main {position: relative;}
+
+.hammenu-panel .plus {
+    width: 13px;
+    position: absolute; 
+    right: 25px;
+    top: 25px;
+    transform: none;
+}
+
+.hammenu-panel .on {width: 20px;}
+
+/* 주메뉴 글씨 */
+.hammenu-panel .main > a {
+    background: #F5F2EE; 
+    display: block;
+    height: fit-content;
+    padding: 20px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    border-bottom: 1px solid #C3BFBA;
+    color: #595959;
+    font-size: 1rem;
+    }
+
+.hammenu-panel .main:first-child > a {
+        border-top: 1px solid #C3BFBA;
+    }
+
+/* 서브메뉴 */
+.hammenu-panel .sub {
+  display: none;
+  background: #F2EDE6;
+  height: fit-content;
+  flex-direction: column; 
+  justify-content: center;
+  font-size: 1rem;
+}
 
 
 
 
+.hammenu-panel .sub.active {
+  display: flex;
+}
 
 
+.hammenu-panel .sub { font-family: "EB Garamond", "Pretendard", serif; }
+.hammenu-panel .sub a { display: block; padding: 13px 20px; color: #805e31; }
+.hammenu-panel .block { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+.hammenu-panel .main > a { padding-right: 55px; }
+html.godiva-menu-open { overflow: hidden; }
+/* 모바일·태블릿 햄버거 메뉴 */
+.hammenu-panel { overscroll-behavior: contain; }
+/* 메뉴 닫기 버튼 */
+.hammenu-panel .cross { cursor: pointer; }
 
+/* 네 탭은 메뉴 바닥에 고정하고 메뉴 내용만 스크롤 */
+.hammenu-panel .bottomNav {
+  display: none;
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-bottom: env(safe-area-inset-bottom);
+  border-top: 1px solid #ded3c4;
+  background: #f2ede6;
+}
+.hammenu-panel.open .bottomNav { display: grid; }
+.hammenu-panel .bottomNav > div + div { border-left: 1px solid #ded3c4; }
+.hammenu-panel .bottomNav a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 67px;
+  padding: 8px 3px;
+  color: #332923;
+  text-align: center;
+  font: 400 clamp(.75rem, 2.8vw, .9375rem)/1.15 "EB Garamond", "Pretendard", serif;
+}
+.hammenu-panel .bottomNav img { display: block; width: 22px; height: 22px; object-fit: contain; }
+.hammenu-panel .bottomNav a[aria-disabled] { color: #695c53; cursor: default; }
+.hammenu-panel .bottomNav .cart_link .cart_count {
+  top: 8px;
+  right: auto;
+  left: calc(50% + 8px);
+}
 
-
-
+/* ===== 768px 이상 (태블릿) ===== */
+@media screen and (min-width: 768px) {
+  /* 모바일·태블릿 햄버거 메뉴 */
+  .hammenu-panel h1 { width: 78px; }
+  /* 햄버거 하단 메뉴 */
+  .hammenu-panel .bottomNav img { width: 24px; height: 24px; }
+}

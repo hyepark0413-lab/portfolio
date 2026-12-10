@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로필 | World of Hyatt</title>
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/renewal.css">
+<script defer src="js/renewal.js"></script>
+<script defer src="js/account-api.js"></script>
+<script defer src="js/profile.js"></script>
+</head>
+<body id="top" class="renew-page restored-account account-profile">
+<header class="renew-header">
+  <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="renew-menu" aria-expanded="false"><img src="img/ui-menu.svg" alt=""></button>
+  <a class="header-home" href="mobile_main.html" aria-label="World of Hyatt 홈"><span class="header-monogram" aria-hidden="true">H</span></a>
+  <a href="mobile_login.html" class="renew-login" aria-label="로그인"><img src="img/ui-person.svg" alt=""></a>
+</header>
+<dialog class="renew-menu" id="renew-menu" aria-label="전체 메뉴"></dialog>
+<main class="account-original account-sub"><h1>프로필</h1><section class="btn">
+  <ul>
+    <li>
+      <a href="mobile_mypage_profile.html" aria-current="page">
+        <img src="img/icon_person_navy.png" alt="개인정보아이콘">
+        <p>개인정보</p>
+      </a>
+    </li>
+
+     <li>
+      <a href="mobile_mypage_reservations.html">
+        <img src="img/icon_reservation.png" alt="예약아이콘">
+        <p>예약</p>
+      </a>
+    </li>
+
+     <li>
+      <a href="mobile_mypage_membership.html">
+        <img src="img/icon_medal.png" alt="멤버십아이콘">
+        <p>멤버십</p>
+      </a>
+    </li>
+  </ul>
+ </section>
+<form id="profile-form" method="post">
+<section class="personal"><h2>개인정보</h2><div class="account-section-body"><ul>
+<li><label for="profile-name">이름</label><input id="profile-name" class="txt_box" name="nickname" required maxlength="24"></li>
+<li><label for="profile-email">이메일</label><input id="profile-email" class="txt_box" type="email" name="email" required autocomplete="email"></li>
+<li><label for="profile-address">자택 주소</label><input id="profile-address" class="txt_box" name="address" autocomplete="street-address"></li>
+</ul></div></section>
+<section class="credit"><h2>결제 정보</h2><div class="account-section-body"><p>귀하의 카드</p><p class="txt_box2">등록된 결제 수단 없음</p></div></section>
+<section class="prefer"><h2>선호 유형</h2><div class="account-section-body"><ul>
+<li><label for="preferred-room">객실 유형</label><select name="roomType" class="txt_box3" id="preferred-room"><option value="">선택 안 함</option><option>디럭스</option><option>스위트</option></select></li>
+<li><label for="preferred-bed">침대 유형</label><select name="bedType" class="txt_box3" id="preferred-bed"><option value="">선택 안 함</option><option>킹 베드</option><option>트윈 베드</option></select></li>
+<li><label for="preferred-location">객실 위치</label><select name="roomLocation" class="txt_box3" id="preferred-location"><option value="">선택 안 함</option><option>엘리베이터 근처</option><option>조용한 위치</option></select></li>
+<li><label for="preferred-access">접근성 시설</label><select name="access" class="txt_box3" id="preferred-access"><option value="">선택 안 함</option><option>접근성 객실</option></select></li>
+</ul></div></section>
+<section class="agree"><h2>수신 동의</h2><ul class="account-section-body">
+<li><label><input type="checkbox" name="marketing"> 마케팅 소식 수신</label></li><li><label><input type="checkbox" name="stayUpdates"> 계정 요약 및 투숙 소식 수신</label></li>
+</ul></section>
+<button type="submit" class="action">정보 저장</button><p role="alert" data-form-error></p>
+</form></main>
+<footer class="site-footer"></footer>
+</body></html>

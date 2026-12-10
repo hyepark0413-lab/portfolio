@@ -1,54 +1,85 @@
-let lastScrollTop = 0;
-const delta = 5;
-const fixBox = document.querySelector('.bottomNav');
-const fixBoxHeight = fixBox.offsetHeight;
-let didScroll;
+document.addEventListener("DOMContentLoaded", () => {
+  const panel = document.querySelector(".hammenu-panel");
+  if (!panel) return;
 
-//스크롤 이벤트 
-window.onscroll = function(e) {
-    didScroll = true;
-};
+  const triggers = [...document.querySelectorAll(".hammenu")];
+  const close = panel.querySelector(".cross");
+  const tabs = panel.querySelector(".bottomNav");
+  let trigger;
 
-//0.25초마다 스크롤 여부 체크하여 스크롤 중이면 hasScrolled() 호출
-setInterval(function(){
-    if(didScroll){
-        hasScrolled();
-        didScroll = false;
-    }
-}, 250);
+  panel.id ||= "godiva-menu";
+  panel.inert = true;
 
-function hasScrolled(){
-const nowScrollTop = window.scrollY;
-if(Math.abs(lastScrollTop - nowScrollTop) <= delta){
-        return;
-}
-if(nowScrollTop > lastScrollTop && nowScrollTop > fixBoxHeight){
-        //Scroll down
-        fixBox.classList.remove('show');
-  }else{
-   if(nowScrollTop+window.innerHeight<document.body.offsetHeight){
-            //Scroll up    페이지 맨 아래가 아닐 때만
-            fixBox.classList.add('show');
-        }
-    }
-       lastScrollTop = nowScrollTop;
-}
-/*
-nowScrollTop → 현재 스크롤 위치
-window.innerHeight → 현재 브라우저 창 높이
-document.body.offsetHeight → 문서 전체 높이
+  // 메뉴 닫기와 포커스 복귀
+  function closeMenu(restoreFocus = true) {
+    panel.classList.remove("open");
+    panel.inert = true;
+    document.documentElement.classList.remove("godiva-menu-open");
+    triggers.forEach(button => button.setAttribute("aria-expanded", "false"));
+    if (restoreFocus) trigger?.focus({ preventScroll: true });
+  }
 
-스크롤 위치 + 화면 높이 < 문서 전체 높이
-==> 사용자가 페이지 맨 아래까지 도달하지 않았다면
-    맨 아래에서는 show를 다시 추가하지 않도록 방지
-*/
+  triggers.forEach(button => {
+    button.setAttribute("aria-controls", panel.id);
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      trigger = button;
+      panel.classList.add("open");
+      panel.inert = false;
+      document.documentElement.classList.add("godiva-menu-open");
+      button.setAttribute("aria-expanded", "true");
+      close?.focus({ preventScroll: true });
+    });
+  });
 
+  if (close) {
+    close.setAttribute("role", "button");
+    close.setAttribute("aria-label", "메뉴 닫기");
+    close.tabIndex = 0;
+    close.addEventListener("click", () => closeMenu());
+    close.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      closeMenu();
+    });
+  }
 
+  // 하위 메뉴 펼치기
+  panel.querySelectorAll(".main > a").forEach((link, index) => {
+    const item = link.closest(".main");
+    const sub = item.querySelector(".sub");
+    const icon = item.querySelector(".plus");
+    if (!sub) return;
+    sub.id ||= "godiva-submenu-" + index;
+    link.setAttribute("aria-controls", sub.id);
+    link.setAttribute("aria-expanded", String(sub.classList.contains("active")));
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      const expanded = sub.classList.toggle("active");
+      link.setAttribute("aria-expanded", String(expanded));
+      if (icon) {
+        icon.src = expanded ? "img/icon_minus_ham.png" : "img/icon_plus_ham.png";
+        icon.classList.toggle("on", expanded);
+      }
+    });
+  });
 
+  tabs?.querySelectorAll("a").forEach(link => {
+    const icon = link.querySelector("img");
+    if (icon) icon.alt = "";
+    if (link.getAttribute("href") !== "#") return;
+    link.setAttribute("aria-disabled", "true");
+    link.addEventListener("click", event => event.preventDefault());
+  });
 
-
-
-
-
-
-
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && panel.classList.contains("open")) closeMenu();
+  });
+  window.addEventListener("pageshow", event => {
+    if (event.persisted) closeMenu(false);
+  });
+  window.addEventListener("resize", () => {
+    if (panel.classList.contains("open") && !trigger?.getClientRects().length) closeMenu(false);
+  });
+});

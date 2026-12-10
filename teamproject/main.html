@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seoul Vinyl</title>
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/main.js"></script>
+    
+    
+    
+</head>
+<body>
+    <!-- ======================================================
+                Header  -> common.css  common.js 연결 /
+    =========================================================-->
+    <header class="site-header">
+        <div class="site-header-inner">
+            <h1 class="logo">
+                <a href="main.html"><img src="img/common/logo_white.png" alt="SEOUL VINYL 홈으로 가기"></a>
+            </h1>
+
+            <nav class="util-nav">
+                <ul>
+                    <li>
+                        <button type="button" class="btn-search">
+                        <img src="img/common/search.png" alt="검색 버튼">
+                        </button>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <img src="img/common/Group.png" alt="레코드 이미지">
+                        </a>
+                    </li>
+                    <li><a href="php/mypage.php"><img src="img/common/user.png" alt="내 정보"></a></li>
+                    <li>
+                        <button type="button" class="btn-hamburger" aria-label="메뉴 열기/닫기">
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                            <span class="bar"></span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ======================================================
+                MENU  -> common.css  common.js 연결 /
+    =========================================================-->
+
+    <div class="full-page-menu">
+
+        <div class="menu-container">
+            <div class="menu-inner">
+                <!-- <nav class="menu-util-nav" aria-label="사용자 유틸 메뉴">
+                    <ul>
+                        <li><a href="#">Wishlist</a></li>
+                        <li><a href="#">My page</a></li>
+                        <li><a href="#">Order</a></li>
+                    </ul>
+                </nav> -->
+
+                <nav class="main-menu-nav">
+                    <ul>
+                        <li>
+                            <span class="main-menu-num">01</span>
+                            <a href="./product.html" class="depth1">SHOP</a>
+                            <div class="depth2">
+                                <a href="./product.html">ALL RECOREDS</a>
+                                <a href="./product.html">NEW ARRIVAL</a>
+                                <a href="./product.html">DJ'S PICK</a>
+                                <a href="./product.html">GENRE</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="main-menu-num">02</span>
+                            <a href="./discovery.html" class="depth1">DISCOVER</a>
+                            <div class="depth2">
+                                <a href="./discovery.html">SEOUL DRIVE</a>
+                                <a href="./discovery.html">RAINY NIGHT</a>
+                                <a href="./discovery.html">SUNDAY MORNING</a>
+                                <a href="./discovery.html">SUMMER MOOD</a>
+                                <a href="./discovery.html">LATE COFFEE</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="main-menu-num">03</span>
+                            <a href="./about.html" class="depth1">ABOUT US</a>
+                            <div class="depth2">
+                                <a href="./about.html">BRAND STORY</a>
+                                <a href="./about.html">STORE INFO</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="main-menu-num">04</span>
+                            <a href="./magazine.html" class="depth1">MAGAZINE</a>
+                            <div class="depth2">
+                                <a href="./magazine.html">INTERVIEW</a>
+                                <a href="./magazine.html">TIMELINE</a>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="main-menu-num">05</span>
+                            <a href="./php/board.php" class="depth1">BOARD</a>
+                            <div class="depth2">
+                                <a href="./php/board.php">게시판</a>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="menu-footer">
+                    <h3>Seoul Vinyl</h3>
+                    <p>Contact Us</p>
+                    <a href="#">Instagram @seoulvinyl</a>
+                </div>
+            </div>
+
+            <div class="menu-log">
+                <a class="menu-log-in" href="php/seoulvinyl_login.php">
+                    <img src="img/common/login.png" alt="로그인 하기">
+                    <p>Login</p>
+                </a>
+                <a class="menu-log-out" href="php/logout.php">
+                    <img src="img/common/logout.png" alt="로그아웃 하기">
+                    <p>Logout</p>
+                </a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ======================================================
+                SEARCH  -> common.css  common.js 연결 /
+    =========================================================-->
+
+    <div class="full-page-search">
+        <button type="button" class="btn-close-search" aria-label="검색창 닫기">
+            <span class="bar-search"></span>
+            <span class="bar-search"></span>
+        </button>
+
+        <div class="search-container">
+            <img src="img/common/search.png" alt="검색 아이콘" class="search-icon-inner">
+            <input type="text" class="search-input" placeholder="검색어를 입력하세요..." autocomplete="off">
+        </div>
+    </div>
+    
+
+
+    <!-- ========================= 
+              Hero Section
+    ===========================-->
+
+    <main>
+        <section class="hero-section">
+            <span class="line01"></span>
+            <h4 class="text-seoul">SEOUL</h4>
+            <img class="L01" src="img/main/L01.png" alt="">
+            <img class="L02" src="img/main/L02.png" alt="">
+            <img class="L03" src="img/main/L03.png" alt="">
+            <span class="line02"></span>
+            <span class="Rtg01"></span>
+            <span class="Rtg02"><img src="img/main/Rectangle01.png" alt=""></span>
+            <span class="Rtg03"><video src="img/main/Video01.mp4" muted autoplay playsinline loop></video></span>
+            <h4 class="text-vinyl">VINYL</h4>
+            <span class="Rtg04"><video src="img/main/Video02.mp4" muted autoplay playsinline loop></video></span>
+            <span class="Rtg05"><img src="img/main/Rectangle02.png" alt=""></span>
+            <span class="Rtg06"><img src="img/main/Rectangle03.png" alt=""></span>
+            <h4 class="text-a">A</h4>
+            <h4 class="text-record">RECORD</h4>
+            <span class="line03"></span>
+            <span class="Rtg07"></span>
+            <h4 class="text-shop">SHOP</h4>
+            <span class="Rtg08"><video src="img/main/Video03.mp4" muted autoplay playsinline loop></video></span>
+            <span class="Rtg09"><video src="img/main/Video04.mp4" muted autoplay playsinline loop></video></span>
+            <span class="Rtg09"><img src="img/main/Rectangle04.png" alt=""></span>
+            <span class="line04"></span>
+        </section>
+        <section class="brand-intro">
+            <span class="line05"></span>
+            <span class="intro-logo"><img src="img/common/logo_white.png" alt=""></span>
+            <h4 class="intro-title01">Seoul's sound,<br>pressed in black.</h4>
+            <span class="intro-title02"><img src="img/main/intro01.png" alt=""></span>
+            <span class="intro-text">
+                소울, 펑크, 힙합, 디스코를 중심으로 국내외 희귀 레코드를 직접 큐레이션하여<br>온·오프라인으로
+                판매하고 있습니다. 흔히 접하기 어려운 빈티지 앨범부터 꾸준히 새로운<br>레코드를 입고하고 있으며,
+                찾으시는 음반이 있다면 편하게 문의해 주세요.<br>
+                <br>
+                1층 바이닐 바 운영 : 레코드를 들으며 편하게 머물 수 있는 바 공간 운영<br>
+                2층 레코드 판매 : 소울, 펑크, 힙합, 디스코 장르 중심의 국내외 빈티지 · 희귀 레코드 취급<br>
+                <br>
+                해방촌에 문을 연 이후, 음악을 진지하게 즐기는 분들께 꾸준히 사랑받아 온 공간입니다.<br> 
+                좋은 레코드를 발견하는 즐거움, 그리고 음악이 흐르는 공간에서 보내는 시간을 서울 바이닐에서<br>
+                경험하세요. 단순한 레코드샵을 넘어, 음악을 함께 나누는 곳을 만들어가고 있습니다.<br>
+            </span>
+            <span class="line06"></span>
+        </section>
+
+
+        <!-- ========================= 
+                DJ's PICK
+        ===========================-->
+
+        <section class="dj-pick">
+            <div class="dj-pick-header">
+                <h2>DJ's PICK</h2>
+                <div class="dj-pick__deco-line"></div>
+                <div class="dj-pick__title-image"><img src="img/common/underbar01.png" alt="이미지"></div>
+            </div>
+
+            <div class="custom-album-gallery">
+                <div class="album-card"><img src="img/main/pick01.png" alt="Live From the los angeles sports arena"></div>
+                <div class="album-card"><img src="img/main/pick02.png" alt="walking on a dream"></div>
+                <div class="album-card"><img src="img/main/pick03.png" alt="Mitsubishi Experience"></div>
+                <div class="album-card"><img src="img/main/pick04.png" alt="Changin' Times"></div>
+                <div class="album-card"><img src="img/main/pick05.png" alt="Voll.2"></div>
+                <div class="album-card"><img src="img/main/pick06.png" alt="IRIS OUT"></div>
+            </div>
+
+            <div class="custom-text-gallery">
+                <div class="text-item"><p>Live From The Los Angeles Sports Arena</p></div>
+                <div class="text-item"><p>Walking On A Dream</p></div>
+                <div class="text-item"><p>Mitsubishi Experience</p></div>
+                <div class="text-item"><p>Changin' Times</p></div>
+                <div class="text-item"><p>Voll.2</p></div>
+                <div class="text-item"><p>IRIS OUT</p></div>
+                <div class="title-underline"></div>
+            </div>
+        </section>
+
+
+
+        <!-- ========================= 
+                  New Arrival
+        ===========================-->
+
+        <section class="new-arrival">
+            <div class="new-arrival-head">
+                <h2>New Arrival</h2>
+                <a href="#"><img src="img/main/arrow_right_long.png" alt="arrow-right"></a>
+            </div>
+
+            <div class="new-arrival-background"><img src="img/common/underbar03.png" alt=""></div>
+
+            <div class="swiper arrival-swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide new-arrival-imgbox">
+                        <img src="img/main/new01.png" alt="cory wong 앨범">
+                        <h3>Lost in th Wonder</h3>
+                        <p>Cory Wong</p>
+                        <img class="arrival__play" src="img/main/play_button.png" alt="시작 버튼">
+                    </div>
+
+                    <div class="swiper-slide new-arrival-imgbox">
+                        <img src="img/main/new02.png" alt="cory wong 앨범">
+                        <h3>Matahari</h3>
+                        <p>L'imperatrice</p>
+                        <img class="arrival__play" src="img/main/play_button.png" alt="시작 버튼">
+                    </div>
+
+                    <div class="swiper-slide new-arrival-imgbox">
+                        <img src="img/main/new03.png" alt="cory wong 앨범">
+                        <h3>Original Soundtrack</h3>
+                        <p>Twilight</p>
+                        <img class="arrival__play" src="img/main/play_button.png" alt="시작 버튼">
+                    </div>
+
+                    <div class="swiper-slide new-arrival-imgbox">
+                        <img src="img/main/new04.png" alt="cory wong 앨범">
+                        <h3>Far Beyond Driven</h3>
+                        <p>Pantera</p>
+                        <img class="arrival__play" src="img/main/play_button.png" alt="시작 버튼">
+                    </div>
+
+                    <div class="swiper-slide new-arrival-imgbox">
+                        <img src="img/main/new05.png" alt="cory wong 앨범">
+                        <h3>Hot Fuss</h3>
+                        <p>The Killers</p>
+                        <img class="arrival__play" src="img/main/play_button.png" alt="시작 버튼">
+                    </div>
+                    
+                    <div class="swiper-slide new-arrival-imgbox">
+                        <img src="img/main/new06.png" alt="cory wong 앨범">
+                        <h3>Choke Enough</h3>
+                        <p>Oklou</p>
+                        <img class="arrival__play" src="img/main/play_button.png" alt="시작 버튼">
+                    </div>
+
+                </div>
+
+                <div class="new-arrival-arrow">
+                    <button class="arrival-left"><img src="img/main/arrow-left-circle.png" alt="왼쪽 버튼"></button>
+                    <button class="arrival-right"><img src="img/main/arrow-right-circle.png" alt="오른쪽 버튼"></button>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ========================= 
+                  Magazine
+        ===========================-->
+
+
+        <section class="magazine-section">
+            <div class="magazine-container">
+                <div class="magazine-header">
+                    <h2>Magazine</h2>
+                    <div class="magazine-deco-lines">
+                        <div class="magazine-deco-line1"></div>
+                        <div class="magazine-deco-line2"></div>
+                    </div>
+                    <img src="img/common/underbar01.png" alt="타이틀 이미지">
+                </div>
+
+                <div class="magazine-inner-underline"></div>
+
+                <div class="magazine-inner-wrap">
+                    <div class="magazine-inner-top"><img src="img/main/maga01.png" alt="magazine-img"></div>
+
+                    <div class="magazine-inner-middle">
+                        <div class="magazine-inner-left">
+                            <span class="magazine-inner-left-b">Grooves of Time:</span><br>
+                            <span class="magazine-inner-left-s">The Living History of</span>
+                            <p>SEOUL VINYL</p>
+                            <div class="magazine-inner-left-deco-line1"></div>
+                            <div class="magazine-inner-left-deco-line2"></div>
+                            <div class="magazine-inner-left-deco-line3"></div>
+                            <div class="magazine-inner-image">
+                                <img src="img/main/maga02_black.png" alt="magazine-img">
+                            </div>
+                        </div>
+
+                        <div class="magazine-inner-center">
+                            <div class="magazine-inner-center-deco-line"></div>
+                            <span>스트리밍의 파도 속에서 검은색 플라스틱 원판이 다시 각광받는 이유는 명확합니다. 형태가 없는 디지털 데이터와 달리, 바이닐은 시각과 촉각, 그리고 청각을 모두 아우르는 총체적인 예술 작품이기 때문입니다. 서울 바이닐은 한국 대중음악의 발자취부터 바다 건너온 희귀한 오리지널 프레싱까지, 음악의 역사가 물리적인 형태로 보존된 공간입니다.</span>
+                            <img src="img/main/maga03.png" alt="magazine-img">
+                        </div>
+
+                        <div class="magazine-inner-right">
+                            <img src="img/main/maga04.png" alt="magazine-img">
+                        </div>
+                    </div>
+
+                    <div class="magazine-inner-bottom">
+                        <p>1970년대 명동의 음악 다방을 가득 채웠던 사이키델릭 록부터, 2020년대 을지로와 이태원의 뒷골목을 울리는 언더그라운드 일렉트로닉까지. 서울의 바이닐 문화는 세대와 장르를 초월하여 고유한 생명력을 지닌 채 진화해 왔습니다. 서울 바이닐은 이러한 거대한 문화적 흐름의 한가운데 서서, 잊혀져 가는 명반들의 가치를 재조명하고 새로운 세대에게 바이닐 포맷이 가진 오리지널리티를 전달합니다. 마스터 테이프의 숨결을 그대로 머금은 아날로그 사운드는 차가운 디지털 음원이 흉내 낼 수 없는 입체적인 공간감과 따뜻한 해상도를 자랑합니다. 유행은 빠르게 변하지만, 바늘과 홈이 만나는 물리적 마찰이 만들어내는 정직한 소리는 변하지 않습니다.</p>
+                    </div>
+
+                    <div class="magazine-inner-view">
+                        <div class="magazine-ineer-view-deco-line"></div>
+                        <div class="magazine-inner-view-box">
+                            <a href="#">
+                                <span>VIEW ALL</span>
+                                <img src="img/main/arrow-right.png" alt="arrow-right">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================= 
+                  Category
+        ===========================-->
+
+        <section class="category-section">
+            <div class="category-background">
+                <img src="img/common/underbar03.png" alt="category-background-img">
+            </div>
+
+            <div class="category-container">
+                
+
+                <div class="category-header">
+                    <h2>Category</h2>
+                    <a href="#"><img src="img/main/arrow_right_long.png" alt="arrow-right"></a>
+                </div>
+
+                <div class="category-list-box">
+                    <button type="button" data-filter="all" class="c-active">전체</button>
+                    <button type="button" data-filter="only">ONLY SEOUL VINYL</button>
+                    <button type="button" data-filter="korean">KOREAN</button>
+                    <button type="button" data-filter="hiphop">HIPHOP / SOUL / R&B</button>
+                    <button type="button" data-filter="rock">ROCK / POP / ELECTRONICA</button>
+                    <button type="button" data-filter="jazz">JAZZ</button>
+                    <button type="button" data-filter="ost">OST</button>
+                    <button type="button" data-filter="japanese">JAPANESE</button>
+                    <!-- <button type="button" data-filter="cassette">CASSETTE</button> -->
+                    <button type="button" data-filter="etc">etc</button>
+                    <!-- <button type="button" data-filter="discount">discount</button> -->
+                </div>
+
+
+                <!-- ========================= 
+                            hiphop
+                ===========================-->
+
+                <div class="swiper category-swiper">
+                    <div class="swiper-wrapper category-wrapper">
+                        <div class="swiper-slide category-card" data-filter="hiphop">
+                            <div class="card-info">
+                                <h3>Don Toliver 돈 톨리버</h3>
+                                <p>OCTANE clear smoke vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/dont_toliver-OCTANE_clear_smoke_vinyl.png" alt="Don Toliver Cover">
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide category-card" data-filter="hiphop">
+                            <div class="card-info">
+                                <h3>Aailyah 알리야</h3>
+                                <p>Age ain't Nothing But A Number vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/aaliyah-age_aint_nothing_but_a_number_vinyl.png" alt="age ain't nothing but a number">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="hiphop">
+                            <div class="card-info">
+                                <h3>Leon Thomas 리온 토마스</h3>
+                                <p>Mutt Deluxe:Heel vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/leon_thomas-mutt_Deluxe__Heel_vinyl.png" alt="Mutt Deluxe:Heel">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="hiphop">
+                            <div class="card-info">
+                                <h3>Playboi Carti 플레이보이 카티</h3>
+                                <p>Playboi Carti vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/playboi_carti-playboi_carti_vinyl.png" alt="Playboi Carti">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="hiphop,etc">
+                            <div class="card-info">
+                                <h3>Don Toliver 돈 톨리버</h3>
+                                <p>Heaven Or Hell clear colored vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/Don_toliver-Heaven_Or_Hell_clear_colored_vinyl.png" alt="Heaven Or Hell">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="hiphop">
+                            <div class="card-info">
+                                <h3>Pharrell Williams 퍼렐 윌리암스</h3>
+                                <p>In My Mind vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/pharrell_williams-in_my_mind_vinyl.png" alt="In My Mind">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="hiphop,etc">
+                            <div class="card-info">
+                                <h3>Michael Jackson 마이클 잭슨</h3>
+                                <p>Numbers Ones red colored vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/michael_jackson-number_ones_black_vinyl.png" alt="Numbers Ones red colored">
+                            </div>
+                        </div>
+
+
+
+                        <!-- ========================= 
+                                    only
+                        ===========================-->
+
+
+                        <div class="swiper-slide category-card" data-filter="only">
+                            <div class="card-info">
+                                <h3>최유리</h3>
+                                <p>머무름, 하나 10inch vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/only01.png" alt="머무름, 하나">
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide category-card" data-filter="only">
+                            <div class="card-info">
+                                <h3>박주원</h3>
+                                <p>5집 동방의 춤 CD</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/only02.png" alt="동방의 춤">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="only,korean">
+                            <div class="card-info">
+                                <h3>Colde 콜드</h3>
+                                <p>Love part 2 vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/colde-love_part2.png" alt="Love part 2">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="only">
+                            <div class="card-info">
+                                <h3>홍다빈</h3>
+                                <p>GiGgles LP</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/hong-GiGgles.png" alt="GiGgles">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="only">
+                            <div class="card-info">
+                                <h3>babylon 베이빌론</h3>
+                                <p>6집 MOOD LP</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/babylon-mood.png" alt="6집 MOOD">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="only,korean">
+                            <div class="card-info">
+                                <h3>Colde 콜드</h3>
+                                <p>이상주의 LP</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/only03.png" alt="이상주의">
+                            </div>
+                        </div>
+
+
+
+                        <!-- ========================= 
+                                    korean
+                        ===========================-->
+
+
+                        <div class="swiper-slide category-card" data-filter="korean">
+                            <div class="card-info">
+                                <h3>Panic 패닉</h3>
+                                <p>정규 4집 vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/korean01.png" alt="패닉 정규 4집">
+                            </div>
+                        </div>
+
+                        <div class="swiper-slide category-card" data-filter="korean,etc">
+                            <div class="card-info">
+                                <h3>Akmu 악뮤</h3>
+                                <p>정규 4집 개화 vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/korean02.png" alt="악뮤 정규 4집 개화">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="korean">
+                            <div class="card-info">
+                                <h3>최유리</h3>
+                                <p>초봄 카세트 테이프 version</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/korean03.png" alt="최유리 초봄 카세트 테이프 버전">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="korean">
+                            <div class="card-info">
+                                <h3>CORTIS 코르티스</h3>
+                                <p>The 2nd EP GREENGREEN vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/CORTIS-the_2nd_EP_GREENGREEN_vinyl.png" alt="The 2nd EP GREENGREEN vinyl">
+                            </div>
+                        </div>
+
+                        <!-- ========================= 
+                                    rock
+                        ===========================-->
+
+                        <div class="swiper-slide category-card" data-filter="rock,jazz">
+                            <div class="card-info">
+                                <h3>Cory wong 코리웡</h3>
+                                <p>Lost in the Wonder vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/new01.png" alt="Lost in the Wonder vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="rock">
+                            <div class="card-info">
+                                <h3>L'imperatrice 랑페라트리스</h3>
+                                <p>Matahari vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/new02.png" alt="Matahari vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="rock,etc">
+                            <div class="card-info">
+                                <h3>L'imperatrice 랑페라트리스</h3>
+                                <p>Odyssee vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/Limperatrice-odyssee_vinyl.png" alt="Odyssee vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="rock">
+                            <div class="card-info">
+                                <h3>Pantera 판테라</h3>
+                                <p>Far Beyound Driven vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/new04.png" alt="Far Beyound Driven vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="rock">
+                            <div class="card-info">
+                                <h3>Pantera 판테라</h3>
+                                <p>coeboys from hell vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/pantera-coeboys_from_hell_nivyl.png" alt="coeboys from hell vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="rock">
+                            <div class="card-info">
+                                <h3>The Killers 킬러스</h3>
+                                <p>Hot Fuss vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/new05.png" alt="Hot Fuss vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="rock">
+                            <div class="card-info">
+                                <h3>Oklou 오케이루</h3>
+                                <p>choke enough vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/new06.png" alt="choke enough vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="rock">
+                            <div class="card-info">
+                                <h3>Gorillaz 고릴라즈</h3>
+                                <p>demon days vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/gorillaz-demon_days_vinyl.png" alt="demon days vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="rock">
+                            <div class="card-info">
+                                <h3>Michael Jackson 마이클잭슨</h3>
+                                <p>영화 마이클 OST vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/michael_jackson-michael_OST_vinyl.png" alt="영화 마이클 OST vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="rock,etc">
+                            <div class="card-info">
+                                <h3>Djo 조</h3>
+                                <p>The Crux vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/Djo-the_crux_vinyl.png" alt="The Crux vinyl">
+                            </div>
+                        </div>
+
+                        <!-- ========================= 
+                                    jazz
+                        ===========================-->
+
+                        <div class="swiper-slide category-card" data-filter="jazz">
+                            <div class="card-info">
+                                <h3>Bill Evans 빌 에반스</h3>
+                                <p>Everybody Digs Bill Evans vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/bill_evans-everybody_digs_bill_evans.png" alt="Everybody Digs Bill Evans">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="jazz">
+                            <div class="card-info">
+                                <h3>Bill Evans trio 빌 에반스 트리오</h3>
+                                <p>Moon Beams vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/bill_evans_trio-moon_beams_vinyl.png" alt="Moon Beams vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="jazz">
+                            <div class="card-info">
+                                <h3>Ella Fitzgerald 엘라 피츠제럴드</h3>
+                                <p>Ella & Louis vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/ella_fitzgerald-ella&louis_vinyl.png" alt="Ella & Louis vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="jazz">
+                            <div class="card-info">
+                                <h3>Bill Evans Trio 빌 에반스 트리오</h3>
+                                <p>Sunday At The Village Vanguard vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/bill_evans_trio-sunday_at_the_village_vanguard_vinyl.png" alt="Sunday At The Village Vanguard vinyl">
+                            </div>
+                        </div>
+
+
+                        <!-- ========================= 
+                                    jazz
+                        ===========================-->
+
+
+                        <div class="swiper-slide category-card" data-filter="ost,etc">
+                            <div class="card-info">
+                                <h3>Twilight 트와일라잇</h3>
+                                <p>Original Soundtrack vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/new03.png" alt="Twilight Original soundtrack vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="ost">
+                            <div class="card-info">
+                                <h3>스폰지밥</h3>
+                                <p>The SpongeBob Movie Original Soundtrack vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/The_SpongeBob_SquarePants_Movie_Original_Soundtrack.png" alt="The SpongeBob Movie Original Soundtrack vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="ost">
+                            <div class="card-info">
+                                <h3>Kenshi Yonezu 요네즈 켄시</h3>
+                                <p>IRIS OUT / JANE DOE vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/pick06.png" alt="IRIS OUT / JANE DOE  vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="ost">
+                            <div class="card-info">
+                                <h3>C418 마인크래프트</h3>
+                                <p>Minecraft Nolume Alpha vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/c418-minecraft_volume_alpha_lp.png" alt="Minecraft Nolume Alpha vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="ost">
+                            <div class="card-info">
+                                <h3>영화 F1</h3>
+                                <p>Soundtrack gold color lp</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/F1-soundtrack_gold_color.png" alt="영화 F1 soundtrack lp">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="ost">
+                            <div class="card-info">
+                                <h3>Vince guaraldi 빈스 구왈디</h3>
+                                <p>oh good grief lp</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/vince_guaraldi-oh_good_grief.png" alt="oh good grief lp">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="ost">
+                            <div class="card-info">
+                                <h3>John Williams 존 윌리엄스</h3>
+                                <p>Hollywood Story lp</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/john_williams-hollywood_story.png" alt="Hollywood Story lp">
+                            </div>
+                        </div>
+
+
+                        <!-- ========================= 
+                                    japanese
+                        ===========================-->
+
+                        <div class="swiper-slide category-card" data-filter="japanese,etc">
+                            <div class="card-info">
+                                <h3>Hoshino gen 호시노겐</h3>
+                                <p>Gen clear colored vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/hoshino_gen-gen_clear_colored_vinyl.png" alt="gen clear colored vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="japanese">
+                            <div class="card-info">
+                                <h3>Ryuichi sakamoto 사카모토 류이치</h3>
+                                <p>1996 30th Anniversary Edition 리마스터 한정판 vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/ryuichi_sakamoto-1996_30th_anniversary_edition_vinyl.png" alt="1996 30th Anniversary Edition 리마스터 한정판 vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="japanese">
+                            <div class="card-info">
+                                <h3>kirinji 키린지</h3>
+                                <p>3 orange colored vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/kirinji-3orange_colored_vinyl.png" alt="3 orange colored vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="japanese">
+                            <div class="card-info">
+                                <h3>Aimyo 아이묘</h3>
+                                <p>5집 고양이에게 질투 vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/aimyo01.png" alt="5집 고양이에게 질투 vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="japanese">
+                            <div class="card-info">
+                                <h3>Aimyo 아이묘</h3>
+                                <p>4집 눈에 떨어지는 레코드 vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/aimyo02.png" alt="눈에 떨어지는 레코드 vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="japanese">
+                            <div class="card-info">
+                                <h3>Aimyo 아이묘</h3>
+                                <p>3집 맛있는 파스타가 있다고 들어서요 vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/aimyo03.png" alt="3집 맛있는 파스타가 있다고 들어서요 vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="japanese">
+                            <div class="card-info">
+                                <h3>Aimyo 아이묘</h3>
+                                <p>2집 순간적 식스 센스 vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/aimyo04.png" alt="2집 순간적 식스 센스 vinyl">
+                            </div>
+                        </div>
+                        <div class="swiper-slide category-card" data-filter="japanese,etc">
+                            <div class="card-info">
+                                <h3>Cymbals 심벌즈</h3>
+                                <p>Love You vinyl</p>
+                            </div>
+                            <div class="vinyl-record">
+                                <img src="img/main/lp.png" alt="LP record">
+                            </div>
+                            <div class="album-cover">
+                                <img src="img/main/Cymbals-love_you_vinyl.png" alt="Love You vinyl">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-buttons">
+                        <button class="category-button-prev">
+                            <img src="img/main/arrow-left-circle.png" alt="right-button">
+                        </button>
+
+                        <button class="category-button-next">
+                            <img src="img/main/arrow-right-circle.png" alt="left-button">
+                        </button>
+                    </div>
+            </div>
+        </section>
+
+
+
+        <!-- ========================= 
+                    MOOD
+        ===========================-->
+
+
+        <section class="mood-section">
+            <div class="mood-container">
+                <div class="mood-header">
+                    <p>FOR YOUR MOOD</p>
+                    <h2>Mood x Genre</h2>
+                    <div class="mood-header__underbar"></div>
+                    <div class="mood-header__background">
+                        <img src="img/common/underbar01.png" alt="header background">
+                    </div>
+                </div>
+
+                <div class="mood-content">
+                    <div class="mood-playlist">
+                        <ul>
+                            <li>
+                                <button class="btn-playlist m-active">
+                                    <span class="mood-num">01</span>
+                                    <span class="mood-txt">SEOUL DRIVE</span>
+                                    <span class="icon-play"></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="btn-playlist">
+                                    <span class="mood-num">02</span>
+                                    <span class="mood-txt">RAINY NIGHT</span>
+                                    <span class="icon-play"></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="btn-playlist">
+                                    <span class="mood-num">03</span>
+                                    <span class="mood-txt">SUNDAY MORNING</span>
+                                    <span class="icon-play"></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="btn-playlist">
+                                    <span class="mood-num">04</span>
+                                    <span class="mood-txt">SUMMER MOOD</span>
+                                    <span class="icon-play"></span>
+                                </button>
+                            </li>
+                            <li>
+                                <button class="btn-playlist">
+                                    <span class="mood-num">05</span>
+                                    <span class="mood-txt">LATE COFFEE</span>
+                                    <span class="icon-play"></span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mood-playlist__item track-active">
+                        <div class="playlist__item-info">
+                            <img src="img/main/spotlight.png" alt="서브타이틀 이미지">
+                            <p class="playlist__item-subtitle">BEST MATCH</p>
+                            <h3>SEOUL DRIVE x CITY POP</h3>
+                            <span>도심의 네온과 부드러운 그루브가 만나는 순간적<br>
+                                밤의 드라이브를 위한 시티팝 플레이리스트
+                            </span> 
+                        </div>
+
+                        <div class="playlist-album">
+                            <img src="img/main/mood01.png" alt="Mutt Deluxe:Heel vinyl">
+                        </div>
+                        
+                        <a href="./discovery.html" class="album-discover">
+                            <img class="spotlight" src="img/main/spotlight_white.png" alt="discover the mood img">
+                            <span>DISCOVER THE MOOD</span>
+                            <img src="img/main/arrow_right_long.png" alt="취향 탐색 페이지로 이동">
+                            <img class="album-discover-background" src="img/main/discover_the_mood_background.png" alt="album-discover-background">
+                        </a>
+
+                        <ul class="album-tracklist">
+                            <li>
+                                <span class="playlist-album__num">01</span>
+                                <span class="playlist-album__title">MUTT</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">02</span>
+                                <span class="playlist-album__title">HOW FAST</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">03</span>
+                                <span class="playlist-album__title">SAFE PLACE</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">04</span>
+                                <span class="playlist-album__title">HEEL</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mood-playlist__item">
+                        <div class="playlist__item-info">
+                            <img src="img/main/spotlight.png" alt="서브타이틀 이미지">
+                            <p class="playlist__item-subtitle">BEST MATCH</p>
+                            <h3>RAINY NIGHT</h3>
+                            <span>창가를 두드리는 빗소리와 어우러지는 잔잔한 멜로디.<br>
+                                차분하게 하루를 정리하는 시간을 선물합니다.
+                            </span> 
+                        </div>
+
+                        <div class="playlist-album">
+                            <img src="img/main/mood05.png" alt="Mutt Deluxe:Heel vinyl">
+                        </div>
+                        
+                        <a href="./discovery.html" class="album-discover">
+                            <img class="spotlight" src="img/main/spotlight_white.png" alt="discover the mood img">
+                            <span>DISCOVER THE MOOD</span>
+                            <img src="img/main/arrow_right_long.png" alt="취향 탐색 페이지로 이동">
+                            <img class="album-discover-background" src="img/main/discover_the_mood_background.png" alt="album-discover-background">
+                        </a>
+
+                        <ul class="album-tracklist">
+                            <li>
+                                <span class="playlist-album__num">01</span>
+                                <span class="playlist-album__title">Drizzle</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">02</span>
+                                <span class="playlist-album__title">Midnight Snack</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">03</span>
+                                <span class="playlist-album__title">Old Coffee</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">04</span>
+                                <span class="playlist-album__title">Dream State</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mood-playlist__item">
+                        <div class="playlist__item-info">
+                            <img src="img/main/spotlight.png" alt="서브타이틀 이미지">
+                            <p class="playlist__item-subtitle">BEST MATCH</p>
+                            <h3>SUNDAY MORNING</h3>
+                            <span>눈부신 아침 햇살과 침대 속의 기분 좋은 나른함.<br>
+                                향긋한 커피 한 잔의 여유를 더해주는 따스한 멜로우 그루브.
+                            </span> 
+                        </div>
+
+                        <div class="playlist-album">
+                            <img src="img/main/mood03.png" alt="Mutt Deluxe:Heel vinyl">
+                        </div>
+                        
+                        <a href="./discovery.html" class="album-discover">
+                            <img class="spotlight" src="img/main/spotlight_white.png" alt="discover the mood img">
+                            <span>DISCOVER THE MOOD</span>
+                            <img src="img/main/arrow_right_long.png" alt="취향 탐색 페이지로 이동">
+                            <img class="album-discover-background" src="img/main/discover_the_mood_background.png" alt="album-discover-background">
+                        </a>
+
+                        <ul class="album-tracklist">
+                            <li>
+                                <span class="playlist-album__num">01</span>
+                                <span class="playlist-album__title">오랜만에</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">02</span>
+                                <span class="playlist-album__title">춘천가는 기차</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">03</span>
+                                <span class="playlist-album__title">아침 향기</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">04</span>
+                                <span class="playlist-album__title">동네</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mood-playlist__item">
+                        <div class="playlist__item-info">
+                            <img src="img/main/spotlight.png" alt="서브타이틀 이미지">
+                            <p class="playlist__item-subtitle">BEST MATCH</p>
+                            <h3>SUMMER MOOD</h3>
+                            <span>눈부신 여름 햇살 아래,<br> 찰랑이는 파도처럼 기분 좋게 밀려오는 긍정의 바이브.
+                            </span> 
+                        </div>
+
+                        <div class="playlist-album">
+                            <img src="img/main/mood04.png" alt="Mutt Deluxe:Heel vinyl">
+                        </div>
+                        
+                        <a href="./discovery.html" class="album-discover">
+                            <img class="spotlight" src="img/main/spotlight_white.png" alt="discover the mood img">
+                            <span>DISCOVER THE MOOD</span>
+                            <img src="img/main/arrow_right_long.png" alt="취향 탐색 페이지로 이동">
+                            <img class="album-discover-background" src="img/main/discover_the_mood_background.png" alt="album-discover-background">
+                        </a>
+
+                        <ul class="album-tracklist">
+                            <li>
+                                <span class="playlist-album__num">01</span>
+                                <span class="playlist-album__title">Dive</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">02</span>
+                                <span class="playlist-album__title">Danger</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">03</span>
+                                <span class="playlist-album__title">The Hardest Part</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">04</span>
+                                <span class="playlist-album__title">Messy</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mood-playlist__item">
+                        <div class="playlist__item-info">
+                            <img src="img/main/spotlight.png" alt="서브타이틀 이미지">
+                            <p class="playlist__item-subtitle">BEST MATCH</p>
+                            <h3>LATE COFFEE</h3>
+                            <span>늦은 밤, 깊어지는 생각과 함께하는 진한 커피 한 잔.<br>
+                                밤의 끝자락을 몽환적으로 채워주는 레트로 플레이리스트.
+                            </span> 
+                        </div>
+
+                        <div class="playlist-album">
+                            <img src="img/main/mood05.png" alt="Mutt Deluxe:Heel vinyl">
+                        </div>
+                        
+                        <a href="./discovery.html" class="album-discover">
+                            <img class="spotlight" src="img/main/spotlight_white.png" alt="discover the mood img">
+                            <span>DISCOVER THE MOOD</span>
+                            <img src="img/main/arrow_right_long.png" alt="취향 탐색 페이지로 이동">
+                            <img class="album-discover-background" src="img/main/discover_the_mood_background.png" alt="album-discover-background">
+                        </a>
+
+                        <ul class="album-tracklist">
+                            <li>
+                                <span class="playlist-album__num">01</span>
+                                <span class="playlist-album__title">Around the World in a Day</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">02</span>
+                                <span class="playlist-album__title">Paisley Park</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">03</span>
+                                <span class="playlist-album__title">Raspberry Beret</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                            <li>
+                                <span class="playlist-album__num">04</span>
+                                <span class="playlist-album__title">Pop Life</span>
+                                <span class="playlist-album__time">1:00</span>
+                                <span class="playlist-album__img"></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ======================================================
+                            SEOUL VINYL
+        =========================================================-->
+
+        <section class="seoul-vinyl-section">
+            <div class="sv-grid-item sv-title-box">
+                <h2>SEOUL <br>VINYL</h2>
+                <a href="./about.html"><img src="img/main/go_seoul_vinyl.png" alt="서울 바이닐 소개 페이지 바로가기"></a>
+            </div>
+
+            <div class="sv-grid-item sv-main-img-box">
+                <img src="img/main/seoul_vinyl04.png" alt="매장 내부 이미지">
+            </div>
+            
+            <div class="sv-grid-item pattern1">
+                <div class="sv-grid-line"></div>
+                <div class="sv-grid-pattern"></div>
+            </div>
+
+            <div class="sv-grid-item pattern2"></div>
+
+            <div class="sv-grid-item sv-line">
+                <div class="sv-grid-pattern2"></div>
+                <div class="sv-grid-line2"></div>
+            </div>
+
+            <div class="sv-grid-item sv-desc-box">
+                <strong class="sv-desc-title">대한민국 최고의 vinyl collector가 선정한 LP 음반. 서울바이닐</strong>
+                <p class="sv-desc-text">대한민국 최초로 흑인음악과 씨티팝 등을 LP로만 틀어주는 LP BAR & SHOP 입니다.서울바이닐은 용산구 해방촌에 위치해 있으며 해방촌 특유의 자유롭고 다양한 문화가 공존하는 가운데 그와 잘 어울리는 곳입니다. 음악을, LP를 사랑하시는 분들에겐 천국과 같은 곳입니다. 디제이의 음악을 들으면서 술과 음식을 즐길 수 있는 한국의 유일한 곳입니다.</p>
+            </div>
+
+            <div class="sv-grid-item sv-sub-img-box">
+                <img src="img/main/seoul_vinyl03.png" alt="서울 바이닐 바 테이블 전경">
+            </div>
+
+            <address class="sv-grid-item info-box">
+                <div class="info-box-inner">
+                    <p class="addr-new">서울특별시 용산구 신흥로 30</p>
+                    <p class="addr-old">서울특별시 용산동2가 45-12</p>
+                    <ul class="hours-list">
+                        <li>1층 vinyl bar 7pm - 2am</li>
+                        <li>2층 vinyl shop 1pm - 8pm (매주 일요일 휴무)</li>
+                    </ul>
+                </div>
+                <div class="info-box-deco"></div>
+            </address>
+
+            <div class="sv-grid-item pattern-wave"></div>
+
+            <div class="sv-grid-item contact-box">
+                <span class="cs-phone">고객센터 : 02 - 792 - 3110</span>
+                <span class="cs-dm">음반문의는 dm주세요</span>
+                <a href="https://www.instagram.com/seoulvinyl/" target="_blank" class="link-insta">@seoulvinyl</a>
+            </div>
+        </section>
+
+
+
+
+
+    </main>
+
+
+    <!-- ======================================================
+                Footer  -> common.css 연결 
+    =========================================================-->
+
+    <footer>
+        <div class="footer-top-section">
+            <div class="footer-top-container">
+                <ul class="footer-top__left">
+                    <li><a href="#"><strong>문의</strong></a></li>
+                    <li><a href="#"><strong>이용약관</strong></a></li>
+                    <li><a href="#"><strong>개인정보처리방침</strong></a></li>
+                    <li><a href="#"><strong>사업자정보확인</strong></a></li>
+                </ul>
+                
+                <ul class="footer-top__right">
+                    <li><a href="#"><img src="img/common/phone_icon_v2.png" alt="전화 아이콘"></a></li>
+                    <li><a href="#"><img src="img/common/mail_icon_v2.png" alt="메일 아이콘"></a></li>
+                    <li><a href="#"><img src="img/common/instagram_icon_v2.png" alt="인스타그램 아이콘"></a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom-section">
+                <ul class="footer-bottom__txt">
+                    <li>상호 : 주식회사 서울바이닐(SEOUL VINYL Co.,Ltd)</li>
+                    <li>대표 : 이진욱</li>
+                    <li>개인정보관리책임자 : 이진욱</li>
+                    <li>전화 : 02-792-3110</li>
+                    <li>이메일 : whatsupjin@hanmail.net</li>
+                    <li>주소 : 서울특별시 용산구 신흥로 30, 1층/2층</li>
+                    <li>사업자등록번호 : 713-81-02189</li>
+                    <li>통신판매 : 제 2020-서울용산-2144호</li>
+                </ul>
+
+
+            <div class="footer-bottom__escrow">
+                <img src="img/common/escrow_inicisPay.png" alt="안전구매 에스크로 이미지">
+                <span>안전구매(에스크로) 서비스 가맹점</span>
+            </div>
+
+        </div>
+    </footer>
+
+
+
+
+    <script>
+        fetch('./php/check_session.php', { cache: 'no-store' })
+            .then(response => response.text())
+            .then(data => {
+                const loginBtn = document.querySelector('.menu-log-in');
+                const logoutBtn = document.querySelector('.menu-log-out');
+
+                if(data.trim() === "true") {
+                    if (loginBtn) { loginBtn.style.display = 'none'; }
+                    if (logoutBtn) { logoutBtn.style.display = 'flex'; }
+                } 
+                else {
+                    if (loginBtn) { loginBtn.style.display = 'flex'; }
+                    if (logoutBtn) { logoutBtn.style.display = 'none'; }
+                }
+            })
+            .catch(error => console.error('세션 체크 에러:', error));
+
+        /* =========================
+          Hero & Brand Intro CSS 동적 주입
+    ===========================*/
+    const style = document.createElement('style');
+    style.textContent = `
+      .hero-section h4,
+      .hero-section img,
+      .hero-section span.Rtg01,
+      .hero-section span.Rtg02,
+      .hero-section span.Rtg03,
+      .hero-section span.Rtg04,
+      .hero-section span.Rtg05,
+      .hero-section span.Rtg06,
+      .hero-section span.Rtg07,
+      .hero-section span.Rtg08,
+      .hero-section span.Rtg09 {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .hero-section span.line01,
+      .hero-section span.line02,
+      .hero-section span.line03,
+      .hero-section span.line04 {
+        opacity: 0;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .hero-section span.line01 {
+        transform-origin: right;
+      }
+      .hero-section.ready h4,
+      .hero-section.ready img,
+      .hero-section.ready span.Rtg01,
+      .hero-section.ready span.Rtg02,
+      .hero-section.ready span.Rtg03,
+      .hero-section.ready span.Rtg04,
+      .hero-section.ready span.Rtg05,
+      .hero-section.ready span.Rtg06,
+      .hero-section.ready span.Rtg07,
+      .hero-section.ready span.Rtg08,
+      .hero-section.ready span.Rtg09 {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .hero-section.ready span.line01,
+      .hero-section.ready span.line02,
+      .hero-section.ready span.line03,
+      .hero-section.ready span.line04 {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+      .brand-intro span.line05,
+      .brand-intro span.line06 {
+        opacity: 0;
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .brand-intro .intro-logo,
+      .brand-intro .intro-title01,
+      .brand-intro .intro-title02,
+      .brand-intro .intro-text {
+        opacity: 0;
+        transform: translate(-50%, 18px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .brand-intro.show-line05 span.line05 {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+      .brand-intro.show-content .intro-logo,
+      .brand-intro.show-content .intro-title01,
+      .brand-intro.show-content .intro-title02,
+      .brand-intro.show-content .intro-text {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+      .brand-intro.show-line06 span.line06 {
+        opacity: 1;
+        transform: scaleY(1);
+      }
+    `;
+    document.head.appendChild(style);
+
+    /* =========================
+          Hero Section 애니메이션 동작
+    ===========================*/
+    const hero = document.querySelector('.hero-section');
+    if (hero) {
+        hero.classList.remove('ready');
+
+        const delay = (el, ms) => {
+            if (el) el.style.transitionDelay = ms + 'ms';
+        };
+
+        delay(hero.querySelector('.line01'), 0);
+        delay(hero.querySelector('.text-seoul'), 80);
+        delay(hero.querySelector('.L01'), 160);
+        delay(hero.querySelector('.L02'), 200);
+        delay(hero.querySelector('.L03'), 240);
+        delay(hero.querySelector('.line02'), 300);
+
+        delay(hero.querySelector('.Rtg01'), 380);
+        delay(hero.querySelector('.Rtg02'), 420);
+        delay(hero.querySelector('.Rtg03'), 460);
+        delay(hero.querySelector('.text-vinyl'), 400);
+        delay(hero.querySelector('.Rtg08'), 440);
+
+        delay(hero.querySelector('.Rtg04'), 540);
+        delay(hero.querySelector('.Rtg05'), 580);
+        delay(hero.querySelector('.Rtg06'), 560);
+
+        delay(hero.querySelector('.text-a'), 640);
+        delay(hero.querySelector('.text-record'), 680);
+        delay(hero.querySelector('.line03'), 700);
+
+        delay(hero.querySelector('.Rtg07'), 760);
+        delay(hero.querySelector('.text-shop'), 780);
+
+        const rtg09Els = hero.querySelectorAll('.Rtg09');
+        rtg09Els.forEach((el, i) => delay(el, 820 + i * 40));
+
+        delay(hero.querySelector('.line04'), 880);
+
+        setTimeout(() => {
+            hero.classList.add('ready');
+        }, 50);
+    }
+
+    /* =========================
+          Brand Intro 스크롤 애니메이션 동작
+    ===========================*/
+    const intro = document.querySelector('.brand-intro');
+    if (intro) {
+        const delay = (el, ms) => { if (el) el.style.transitionDelay = ms + 'ms'; };
+
+        delay(intro.querySelector('.intro-logo'),    100);
+        delay(intro.querySelector('.intro-title01'), 200);
+        delay(intro.querySelector('.intro-title02'), 320);
+        delay(intro.querySelector('.intro-text'),    440);
+
+        const observer1 = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                intro.classList.add('show-line05');
+                setTimeout(() => intro.classList.add('show-content'), 500);
+                observer1.unobserve(entry.target);
+            });
+        }, { threshold: 0.1 });
+
+        observer1.observe(intro);
+
+        const observer2 = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                intro.classList.add('show-line06');
+                observer2.unobserve(entry.target);
+            });
+        }, { threshold: 0.3 }); 
+
+        observer2.observe(intro);
+    }
+    </script>
+</body>
+</html>

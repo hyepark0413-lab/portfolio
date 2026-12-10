@@ -1,9 +1,11 @@
 @charset "utf-8";
+/* 카페 크레페 페이지 */
 
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
 a {text-decoration: none; color: #000 }
 
+/* 카페 메뉴 바로가기 */
 .scroll_categ.mb ul {
   width: 95%;
   display: flex;
@@ -17,7 +19,7 @@ a {text-decoration: none; color: #000 }
   padding-right: 15px;}
 
 
-/* #############################메뉴 리스트############################### */
+/* 메뉴 리스트 */
 
 /* 줌 모달 */
 .zoom-modal {display: none;}
@@ -126,27 +128,28 @@ a {text-decoration: none; color: #000 }
 
 #Waffle .small-pic img {transform: translateX(50%);}
 
+/* 카페 상품 설명 */
 .menu_list .list_txt {
-  text-align: center;
-  font-family: "Pretendard",serif;
   width: 80%;
   margin: 0 auto;
 }
  
  
-/* ######텍스트 전환 애니메이션####### */
+/* 텍스트 전환 애니메이션 */
 .menu_list .list_txt {
   animation: fadeIn 0.3s ease;
 }
  
+/* 애니메이션 · fadeIn */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@media screen and (min-width:768px) {
+/* ===== 768px 이상 (태블릿) ===== */
+@media screen and (min-width: 768px) {
 
 
-/* #################메뉴리스트 ####################*/
+/* 메뉴리스트 */
 /* 플러스 아이콘 이미지 */
 .menu_list .zoom-point {
   width: 25px;
@@ -160,9 +163,11 @@ a {text-decoration: none; color: #000 }
 
 }
 
-@media screen and (min-width:1440px) {
+/* ===== 1440px 이상 (PC) ===== */
+@media screen and (min-width: 1440px) {
 
 
+/* 카페 상품 목록 */
 .menu_list .pic-wrap {width: 45%;}
 
 /* 큰 이미지 */
@@ -179,7 +184,7 @@ a {text-decoration: none; color: #000 }
 /* zoom 팝업 이미지 */
 .menu_list .zoom-popup {width: 500px;}
 
-/* #####################텍스트##################### */
+/* 텍스트 */
 
 .menu_list .list_txt {width: 45%;}
 

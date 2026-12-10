@@ -1,0 +1,694 @@
+/* 기획서 지정 서체 */
+@font-face {
+  font-family:"EB Garamond";
+  src:url("EBGaramond.woff2") format("woff2");
+  font-weight:400 800;
+  font-display:swap;
+}
+
+@font-face {
+  font-family:"Noto Sans KR";
+  src:url("NotoSansKR.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+
+:root {--navy:#030066;--paper:#e9e3da;--cream:#faf7f0;--brown:#5d4313;--rule:#c9bfb0;--ink:#26242c;--serif:"EB Garamond",Georgia,serif}
+*,*::before,*::after {box-sizing:border-box}
+html {background:#d8d0c4;overflow-wrap:break-word}
+body.renew-page,body.renew-home,body.renew-legacy {width:min(100%,480px);margin:0 auto;min-height:100vh;background:var(--paper);color:var(--ink);font-family:"Noto Sans KR",sans-serif}
+[hidden] {display:none!important}
+.page-top-button {
+  position:fixed;
+  right:max(calc(6px + env(safe-area-inset-right)),calc((100% - 480px) / 2 + 6px));
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  z-index:14;
+  display:grid;
+  justify-items:center;
+  align-content:center;
+  gap:1px;
+  min-width:54px;
+  min-height:48px;
+  padding:4px 9px;
+  border:0;
+  background:none;
+  color:#333;
+  font:600 .8rem/1 var(--serif);
+  letter-spacing:.08em;
+  cursor:pointer;
+}
+.page-top-button img {display:block;width:18px;height:18px}
+@media (min-width:620px) {
+  .page-top-button {
+    left:calc(50% + 252px);
+    right:auto;
+  }
+}
+a,button {touch-action:manipulation}
+button,input,select {font:inherit}
+:focus-visible {outline:2px solid #0073cf;outline-offset:3px}
+:is(a,button,input,select,textarea,summary) {-webkit-tap-highlight-color:transparent}
+.pointer-focus :is(a,button,input,select,textarea,summary):focus {outline:none;box-shadow:var(--pointer-shadow,none)}
+.renew-header {position:sticky;top:0;z-index:15;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#e9e3daf7;border-bottom:1px solid var(--rule)}
+.menu-toggle,.renew-login {border:0;background:none;cursor:pointer;display:grid;place-items:center;width:44px;height:44px}
+.menu-toggle img,.renew-login img {max-width:23px;max-height:23px}
+.renew-header > a:nth-child(2) img {display:block;width:auto;max-width:112px;height:34px;object-fit:contain}
+.renew-header .header-home {
+  display:grid;
+  place-items:center;
+  min-width:44px;
+  min-height:44px;
+  padding-inline:6px;
+  color:#17184d;
+  text-decoration:none;
+}
+.header-monogram {
+  display:grid;
+  justify-items:center;
+  gap:2px;
+  font:500 27px/.88 var(--serif);
+}
+.header-monogram::after {
+  content:"WORLD OF HYATT";
+  color:var(--brown);
+  font:450 9.5px/1.05 var(--serif);
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+.renew-menu {position:fixed;inset:0 auto 0 max(0px,calc((100vw - 480px)/2));margin:0;border:0;width:min(85vw,380px);height:100dvh;max-height:none;overflow:auto;background:#e5ded4;padding:22px;color:#302c30}
+.renew-menu::backdrop {background:#1e23374d}
+.renew-menu[open] {animation:menu-enter .23s ease-out}
+@keyframes menu-enter {from {transform:translateX(-100%)}to {transform:none}}
+body:has(.renew-menu[open]) {overflow:hidden}
+.menu-heading {display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.menu-heading strong {font:500 clamp(22px,6.25vw,24px)/1.1 var(--serif);letter-spacing:.02em;white-space:nowrap;color:var(--navy)}
+.menu-heading button {width:44px;height:44px;border:0;background:none;cursor:pointer}
+.menu-actions {display:flex;gap:22px;margin-bottom:24px}
+.action {min-height:44px;padding:9px 13px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--navy);color:white;background:var(--navy);text-decoration:none;font-weight:600;font-size:.9rem;cursor:pointer}
+.menu-actions a {display:inline-flex;align-items:center;min-height:44px;padding-right:6px;color:var(--navy);font-weight:500;font-size:.94rem;text-decoration:none}
+.action.secondary {background:transparent;color:var(--navy)}
+.renew-menu details {border-top:1px solid #baad9e}
+.renew-menu summary {list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:11px 0;color:var(--ink);font-size:14px;font-weight:500;cursor:pointer}
+.renew-menu summary::-webkit-details-marker {display:none}
+.renew-menu summary img {width:16px;height:16px}
+.renew-menu .menu-minus,.renew-menu details[open] .menu-plus {display:none}
+.renew-menu details[open] .menu-minus {display:block}
+.renew-menu details a,.menu-help {display:block;padding:10px;min-height:44px;text-decoration:none;color:var(--ink);font-size:.92rem}
+.renew-menu details a {padding-inline:11px;font-weight:400}
+.menu-help {border-top:1px solid var(--rule);padding-inline:0;color:var(--navy);font-weight:700}
+.renew-content {padding:24px 17px 45px;line-height:1.65}
+.renew-content h1,.account-original h1 {
+  margin:0 0 16px;color:var(--navy);
+  font-size:clamp(1.25rem,5vw,1.5rem);font-weight:600;line-height:1.4;letter-spacing:-.02em;
+}
+.renew-content:not(.editorial-page,.wellbeing-editorial,.hotel-intro,.room-page,.reservation-page) > h1,
+.account-original h1 {
+  padding-bottom:10px;border-bottom:1px solid var(--rule);
+}
+.room-page > h1 {margin-bottom:4px}
+.room-page #room-hotel,.hotel-intro #detail-area {color:#65523d;font-size:.85rem}
+.hotel-intro h1 {margin:0 0 12px}
+.renew-content h2 {font-size:1.13rem;color:var(--navy);margin:.45rem 0}
+.renew-content article {border-bottom:1px solid var(--rule);padding:1rem 0}
+.renew-content [id] {scroll-margin-top:68px}
+.renew-content p {margin:.35rem 0}
+.renew-form {display:grid;gap:.8rem;margin:1rem 0;padding:1rem;background:#fffefa98;border:1px solid var(--rule)}
+.renew-form label {display:grid;gap:.24rem;font-size:.9rem;font-weight:600;color:var(--navy)}
+.renew-form input:not([type=checkbox]),.renew-form select {width:100%;min-width:0;min-height:36px;border:1px solid #918777;border-radius:2px;background-color:var(--cream);padding:4px 8px;color:var(--ink)}
+.renew-fields {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.renew-form .check-line {display:flex;align-items:center;gap:.5rem}
+.renew-form [data-form-error] {color:#971830;margin:0}
+.renew-form [data-form-error]:empty {display:none}
+.booking-search-form {
+  gap:12px;margin:16px 0 26px;padding:12px 0;
+  border:0;border-block:1px solid #d9cfc0;background:transparent;
+}
+.booking-search-form label {min-width:0;color:#65523d;font-size:.82rem}
+.booking-search-form :is(input:not([type=checkbox]),select) {
+  padding:4px 8px;border:1px solid #d9cfc0;border-radius:2px;background-color:#fffdfa;font:inherit;
+}
+.booking-search-form .action {
+  margin:0;min-height:44px;border-radius:3px;background:#30294c;color:#fff;
+}
+.demo-note {font-size:.86rem;color:var(--brown);background:#eee5d5;padding:.65rem}
+.text-link {display:inline-flex;align-items:center;min-height:40px;color:var(--navy);font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.renew-eyebrow {color:var(--brown);font-size:.82rem;font-weight:600}
+.hotel-results li {padding:16px 0;border-bottom:1px solid var(--rule)}
+.hotel-results img,.hotel-intro img {display:block;width:100%;aspect-ratio:1.7;object-fit:cover;margin:0 0 8px}
+.stay-summary {display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:12px 0}
+.stay-summary dt {color:var(--brown)}
+.stay-summary dd {margin:0}
+.account-links {display:grid;gap:.45rem;margin:1rem 0}
+.account-links a {padding:.75rem;border-bottom:1px solid var(--rule);color:var(--navy);font-weight:600}
+#cancel-booking {
+  width:min(calc(100% - 40px),350px);
+  padding:22px;
+  border:1px solid #dce5ec;
+  border-radius:8px;
+  background:#f6fcff;
+  color:var(--ink);
+  box-shadow:0 12px 36px #101b3329;
+}
+#cancel-booking::backdrop {background:#17233e66}
+#cancel-booking h2 {margin:0;font-size:1.09rem}
+.cancel-booking-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-top:18px;
+}
+.cancel-booking-actions button {
+  min-height:44px;
+  padding:7px 8px;
+  border:1px solid #a7b3c1;
+  border-radius:4px;
+  background:#fff;
+  color:var(--navy);
+  font-weight:600;
+  cursor:pointer;
+}
+.cancel-booking-actions button[value="cancel"] {
+  border-color:var(--navy);
+  background:var(--navy);
+  color:white;
+}
+.site-notice {
+  margin:auto;
+  width:min(calc(100% - 40px),350px);
+  max-height:calc(100% - 40px);
+  padding:22px;
+  border:1px solid #d8d1c7;
+  border-radius:10px;
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 12px 36px #101b3329;
+}
+.site-notice::backdrop {background:#17233e66}
+.site-notice h2 {margin:0;color:var(--navy);font-size:1.1rem;line-height:1.4}
+.site-notice p {margin:9px 0 18px;font-size:.91rem;line-height:1.55;overflow-wrap:anywhere}
+.site-notice form {display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.site-notice button {
+  min-height:44px;
+  padding:7px 18px;
+  border:1px solid var(--navy);
+  border-radius:6px;
+  background:var(--navy);
+  color:white;
+  font:inherit;
+  cursor:pointer;
+}
+.wellness-cta {margin:18px;text-align:center}
+.renew-legacy img {max-width:100%}
+.renew-legacy .side_arrow img {object-fit:contain}
+.renew-legacy .renew-header {margin-bottom:8px}
+
+/* 메인 배너와 추천 호텔 */
+.renew-home .first {min-height:100svh}
+.renew-home .banner {min-height:100svh;background:linear-gradient(#111d3266,transparent 29%,transparent 75%,#07121e55),url('../img/hero-night-clean.png') center 38%/cover no-repeat}
+.renew-home .first .top {min-height:62px;align-items:center;z-index:1}
+.renew-home .first .top .menu-toggle {position:absolute;left:10px}
+.renew-home .first .top h1 {margin:0 44px}
+.renew-home .first .top h1 a {font-size:clamp(1.4rem,6.7vw,1.9rem);white-space:nowrap}
+.hero-next {position:absolute;bottom:20px;left:50%;transform:translateX(-50%);min-height:44px;display:grid;place-items:center;color:white;background:transparent;padding:3px 15px;font-size:.8rem}
+.hero-next img {transform:rotate(90deg);filter:brightness(0) invert(1)}
+.purpose-section {margin:0 5% 42px;padding:18px 0 0;border-top:1px solid var(--rule);text-align:center}
+.purpose-section h2 {font:500 1.75rem var(--serif);color:var(--navy);margin:0 0 4px}
+.purpose-section > p {margin:0 0 12px;color:var(--brown);font-size:.86rem}
+.purpose-tabs {display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-bottom:14px}
+.purpose-tabs button {min-height:44px;border:1px solid var(--rule);background:#fff7;color:var(--navy);font-size:.84rem;padding:6px 9px;cursor:pointer}
+.purpose-tabs button[aria-pressed=true] {background:var(--navy);border-color:var(--navy);color:white}
+.purpose-hotel {text-align:left;background:#fff8}
+.purpose-hotel img {width:100%;aspect-ratio:1.68;object-fit:cover;display:block}
+.purpose-hotel div {padding:12px}
+.purpose-hotel h3 {font-size:1.12rem;color:var(--navy);margin:.3rem 0}
+.purpose-reason {font-size:.87rem;line-height:1.5}
+.renew-home .membership ul li {width:min(160px,calc((100% - 28px)/2))}
+.renew-home .review ul li {background:transparent;box-shadow:none;border-radius:0;padding:12px 0 15px;border-bottom:1px solid var(--rule)}
+.renew-home .review ul li p {font-size:.88rem;line-height:1.55;margin-top:4px}
+.renew-home .review ul li span {color:var(--navy);margin-top:4px;font-size:.96rem}
+@media(prefers-reduced-motion:reduce) {.renew-menu {animation:none}}
+
+#spa-matches {padding:5px 18px;font-size:.86rem;color:var(--brown)}
+.renew-home .banner {background-position:center,86% 38%}
+.renew-legacy .popular ul {display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+.renew-legacy .popular ul li {flex:0 0 32%;min-width:0;scroll-snap-align:start}
+.renew-legacy .spa_list ul {padding-top:12px}
+
+/* 추천 탭 */
+.purpose-tabs {justify-content:space-between;flex-wrap:nowrap;border-bottom:1px solid var(--rule);gap:4px;margin-bottom:16px}
+.purpose-tabs button {flex:1;min-width:0;padding:5px 2px;background:none;border:0;border-bottom:2px solid transparent;white-space:nowrap;color:#57515a;font-size:.83rem}
+.purpose-tabs button[aria-pressed=true] {background:none;border-color:var(--navy);color:var(--navy);font-weight:600}
+.purpose-hotel {background:none}
+.purpose-hotel div {padding:12px 0 0}
+.purpose-hotel h3 {font-weight:600}
+.purpose-hotel .text-link {
+  min-height:32px;margin-top:8px;padding:3px 10px;border:1px solid var(--rule);
+  border-radius:2px;font-size:.82rem;font-weight:600;text-decoration:none;
+}
+.popular-destinations {margin:20px 0}
+.popular-heading {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.popular-heading button {min-width:40px;min-height:44px;background:none;border:0;color:var(--navy);font-size:1.4rem;cursor:pointer}
+#destination-strip {display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 8px;margin:0;scrollbar-width:none}
+#destination-strip li {flex:0 0 66%;min-width:0;scroll-snap-align:start}
+#destination-strip a {color:var(--navy);text-decoration:none}
+#destination-strip img {display:block;width:100%;aspect-ratio:1.55;object-fit:cover;background:var(--rule)}
+#destination-strip strong {display:block;font-size:.94rem;font-weight:600;margin-top:6px}
+.hotel-results img,.hotel-intro img,.wellbeing-editorial img,.editorial-lead img {display:block;max-width:100%;height:auto;vertical-align:middle}
+.hotel-results img,.hotel-intro img {aspect-ratio:1.65;object-fit:cover}
+.renew-legacy .park_main img {width:100%;display:block}
+.editorial-page h1,.wellbeing-editorial h1 {font:500 clamp(2rem,9vw,2.45rem)/1.08 var(--serif);margin:0 0 14px}
+.editorial-lead img {width:100%;aspect-ratio:1.55;object-fit:cover}
+.editorial-page .promotion {margin:16px 0 24px;width:100%}
+.editorial-page .promotion img {display:block}
+.editorial-page article {padding:16px 0}
+.wellbeing-editorial > h1 {margin:0 0 8px;font-weight:500;line-height:1.12;text-align:center}
+.wellbeing-editorial > .wellbeing-intro {margin:0;text-align:center;color:#65523d;font-size:.9rem}
+.wellbeing-editorial > nav {display:flex;justify-content:center;margin:12px 0 24px}
+.wellbeing-editorial > nav a {
+  position:relative;flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;
+  padding:0 4px;white-space:nowrap;color:#82603f;font-size:.82rem;font-weight:600;text-decoration:none;
+}
+.wellbeing-editorial > nav a + a::before {
+  content:"";position:absolute;left:0;top:32%;bottom:32%;border-left:1px solid #cbbba6;pointer-events:none;
+}
+.wellbeing-editorial section {margin:0 0 24px}
+.wellbeing-editorial article a {display:grid;grid-template-columns:31% 1fr;gap:12px;text-decoration:none;color:inherit;align-items:start}
+.wellbeing-editorial article img {width:100%;aspect-ratio:1.15;object-fit:cover}
+.wellbeing-editorial h3 {font:500 1.3rem/1.15 var(--serif);color:var(--navy);margin:.2rem 0}
+.wellbeing-editorial article p:not(.renew-eyebrow) {font-size:.87rem}
+.original-member fieldset {padding:0;margin:0;border:0;min-width:0}
+.original-member legend {color:var(--navy);font-weight:600;margin-bottom:10px}
+.original-member .joinform {display:grid;gap:9px}
+.original-member .joinlist {display:grid;align-items:center;grid-template-columns:minmax(78px,1fr) 2fr;gap:8px}
+.original-member .joinlist label,.member-login label {font-weight:500;font-size:.89rem}
+.original-member input:not([type=checkbox],[type=submit],[type=reset]),.original-member select,.member-login input {width:100%;min-height:36px;min-width:0;border:1px solid #a59989;background-color:#fffcf5;padding:4px 7px}
+.original-member .checklist li {padding:10px 0;border-top:1px solid var(--rule);font-size:.85rem}
+.original-member .checklist {margin-top:20px}
+.original-member .check1 {font-weight:600;color:var(--navy)}
+.original-member .button {display:flex;gap:8px;margin:12px 0}
+.original-member .button input {min-height:44px;padding:8px 14px;border:1px solid var(--navy);color:var(--navy);background:none;cursor:pointer}
+.original-member .button .joinbtn {color:white;background:var(--navy)}
+/* 로그인 제목과 입력 영역 */
+body.renew-page.login-page {background:#e5edf2}
+.login-page .renew-header {background:transparent}
+.login-page .renew-content {
+  width:100%;
+  margin:0 auto;
+  padding:0;
+}
+.login-page .login-panel {
+  width:100%;
+  max-width:400px;
+  margin:0 auto;
+  padding:clamp(44px, 9svh, 74px) clamp(20px, 7vw, 32px) 32px;
+}
+.login-page .login-intro {
+  margin-bottom:24px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--rule);
+}
+.login-page .login-brand {
+  margin:0 0 8px;
+  color:var(--brown);
+  font:600 1.3rem/1.2 var(--serif);
+}
+.login-page .login-intro h1 {
+  margin:0;
+  padding:0;
+  border:0;
+  color:var(--navy);
+  font-size:clamp(2.1rem, 9vw, 2.65rem);
+  font-weight:600;
+  line-height:1.12;
+  letter-spacing:-.05em;
+}
+.member-page .renew-content > h1 {
+  margin:0 0 20px;padding-bottom:0;border:0;text-align:center;
+}
+.login-page .member-login {display:grid;gap:14px;margin:0}
+.login-page .login-field {display:grid;gap:6px}
+.login-page .member-login label {color:var(--ink);font-weight:600}
+.login-page .member-login input {
+  min-height:48px;
+  padding:10px 12px;
+  background:#fff;
+  font-size:1rem;
+}
+.login-page .member-login input:focus {border-color:var(--navy)}
+.login-page .member-login button {min-height:48px;margin-top:4px}
+.login-page .form-feedback {margin:0;font-size:.875rem;line-height:1.5}
+.login-recovery {display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px 16px}
+.login-recovery a {display:inline-flex;align-items:center;min-height:32px;color:#0073cf;font-size:12px;font-weight:400;text-decoration:none}
+.login-page .login-links {margin-top:16px}
+.login-page .login-signup {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0 12px;
+}
+.login-page .login-signup p {margin:0;font-size:.875rem}
+.login-page .login-links .text-link {min-height:44px}
+.login-page .login-links > .text-link {color:var(--brown);font-weight:500}
+.login-page .login-recovery {justify-content:flex-start;margin-top:8px}
+.login-page .login-recovery a {min-height:44px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.recovery-page fieldset {border:0;margin:0;padding:0;min-width:0}
+.recovery-page legend {margin-bottom:8px;font-size:.9rem;font-weight:600}
+.recovery-page fieldset label {display:flex;align-items:center;gap:9px;min-height:44px}
+.recovery-page .member-login input[type=radio] {width:18px;min-height:0;padding:0;accent-color:var(--navy)}
+.recovery-page .recovery-method-step {display:grid;gap:14px}
+.recovery-page .recovery-links {
+  display:grid;
+  justify-items:start;
+  gap:0;
+  padding-top:8px;
+  border-top:1px solid var(--rule);
+}
+.recovery-page .recovery-links > .recovery-login-link {color:var(--navy);font-weight:700}
+.recovery-page .recovery-intro {margin:12px 0 0;font-size:.9rem;line-height:1.55}
+.recovery-page [hidden] {display:none}
+.recovery-page dialog {
+  width:min(calc(100% - 40px), 360px);
+  margin:auto;
+  padding:24px;
+  border:1px solid var(--rule);
+  background:var(--cream);
+  color:var(--ink);
+}
+.recovery-page dialog::backdrop {background:#26242c80}
+.recovery-page dialog h2 {margin:0 0 8px;color:var(--navy);font-size:1.3rem;line-height:1.35}
+.recovery-page dialog p {margin:0 0 20px;font-size:.87rem;line-height:1.5}
+.recovery-page dialog .recovery-example {padding:12px;background:var(--paper);color:var(--navy)}
+.recovery-page .recovery-example strong {display:block;margin-top:4px;font-size:1.1rem}
+.recovery-page dialog .action {width:100%}
+.form-feedback {color:#971830}
+.form-feedback:empty {display:none}
+.renew-legacy .spa_list img {display:block}
+
+.brand-controls > button {min-width:44px;min-height:44px;border:0;background:none;color:var(--navy);font-size:1.5rem;line-height:1;cursor:pointer}
+.editorial-page .promotion .pro {position:relative}
+.editorial-page .promotion img {display:block;width:100%}
+.editorial-page .promotion .txt1,.editorial-page .promotion .txt2,.editorial-page .promotion a {display:block;margin-top:7px}
+.editorial-page .promotion .txt1 {font-weight:600;color:var(--navy)}
+.editorial-page .promotion .txt2 {font-size:.83rem;color:var(--brown)}
+.editorial-page .promotion a {min-height:44px;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+
+.renew-menu [aria-current="page"] {color:var(--navy);text-decoration:underline;text-underline-offset:4px}
+
+/* 회원가입 배경과 반투명 입력 영역 */
+body.member-page {
+  background:var(--paper) url('../img/background60.png') center top / cover no-repeat fixed;
+}
+.member-page .renew-header,.account-home .renew-header {background:transparent;border-bottom:0;transition:transform 180ms,visibility 180ms}
+:is(.member-page,.account-home) .renew-header.is-scroll-hidden {transform:translateY(-100%);visibility:hidden}
+@media(prefers-reduced-motion:reduce) {:is(.member-page,.account-home) .renew-header {transition:none}}
+.member-page .renew-menu {background:#eeece8}
+.member-page .renew-content {width:min(100% - 24px,380px);margin:auto;padding:30px 0 36px}
+.member-form-label {position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.member-page .original-member :is(.joinform,.checklist) {width:100%;margin-inline:auto}
+.member-page .original-member .joinform {
+  padding:24px clamp(20px,6vw,26px);
+  background:rgba(255,255,255,.5);
+  box-shadow:2px 2px 4px rgba(0,0,0,.2);
+  gap:22px;
+}
+.member-page .original-member .joinlist {
+  grid-template-columns:70px minmax(0,1fr);
+  justify-content:center;
+}
+.member-page .original-member .joinlist label {font-size:.8rem;font-weight:400;color:#000}
+.member-page .original-member .joinlist input,.member-page .original-member .joinlist select {
+  min-height:0;height:28px;padding:0 5px;background-color:#fff;border:1px solid #b3b3b3;
+  color:#000;font:10pt "Noto Sans KR",sans-serif;
+  --pointer-shadow:inset 1px 1px 3px rgba(0,0,0,.15);
+  box-shadow:var(--pointer-shadow);
+}
+.member-page .joinlist input::placeholder {color:#999;font-size:13px}
+.member-page .original-member .button {justify-content:center;gap:12px;margin:28px 0 5px}
+.member-page .original-member .button :is(input,a) {
+  display:inline-flex;align-items:center;justify-content:center;
+  flex:0 1 126px;min-width:0;min-height:0;height:34px;padding:0;border:0;
+  color:#fff;font-size:.9rem;text-decoration:none;
+}
+.member-page .original-member .button .joinbtn {background:#0073cf}
+.member-page .original-member .button .backbtn {background:#8e8e8e}
+
+/* 웰빙 가로 목록 */
+.swipe-strip {display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;overscroll-behavior-inline:contain;padding:0 0 9px;list-style:none;scrollbar-width:none}
+.swipe-strip > li {flex:0 0 74%;min-width:0;scroll-snap-align:start}
+.well-slide-controls {display:flex;justify-content:flex-end;gap:4px}
+.well-slide-controls button,.popular-heading button {display:inline-grid;place-items:center;width:44px;height:44px;padding:0;background:none;border:0;cursor:pointer}
+.well-slide-controls button:disabled,.popular-heading button:disabled {opacity:.38;cursor:default}
+.well-slide-controls img,.popular-heading button img {width:22px;height:22px}
+.wellbeing-editorial .well-slide article {padding:0;border:0}
+.wellbeing-editorial .well-slide article a {display:block}
+.wellbeing-editorial .well-slide article img {aspect-ratio:1.55;margin:0 0 8px}
+.wellbeing-editorial .well-slide article h3 {font-size:1.25rem}
+/* 가입 약관과 메뉴 */
+.member-page .original-member .checklist {margin-top:30px;padding:20px clamp(14px,5vw,20px);background:rgba(252,250,242,.58);color:#29222b;line-height:1.65}
+.member-page .original-member .checklist li {padding:13px 0;border-color:#a1958855;font-size:.7rem}
+.member-page .original-member .checklist .check1 {font-size:.8rem;font-weight:700}
+.member-page .original-member .checklist input[type=checkbox] {width:13px;height:13px;accent-color:var(--navy);margin-bottom:2px}
+.member-page .original-member .checklist label {display:flex;align-items:flex-start;gap:7px;cursor:pointer}
+.member-page .original-member .checklist label input {flex-shrink:0;margin:2px 0 0}
+.menu-heading button img {width:22px;height:22px;display:block;margin:auto}
+.menu-group-label {margin:0 0 4px;color:#65584b;font-size:.73rem;font-weight:600;letter-spacing:.07em}
+.renew-menu .category-label {margin-bottom:7px}
+/* 마이페이지 */
+body.restored-account {background:#f6fcff}
+body.account-home {background:#e9e3da url('../img/background50.png') center / cover no-repeat fixed}
+.restored-account:not(.account-home) .renew-header {background:#f6fcfff2}
+.account-original {width:min(90%,410px);margin:0 auto;padding:23px 0 30px;font-size:.9rem;line-height:1.55}
+.account-original h2 {font-size:1.04rem;color:var(--navy);margin:0 0 7px}
+.account-original h3 {font-size:.92rem;color:#363247;margin:0 0 7px}
+.account-original .mypage > section {margin:20px 0 25px;width:100%}
+.account-original .mypage > section > p {display:flex;align-items:center;gap:6px;font:600 1.18rem var(--serif);color:var(--navy);margin-bottom:6px}
+.account-original .mypage > section > p a {display:inline-grid;place-items:center;min-height:40px;min-width:34px}
+.account-original .mypage > section > p img {width:20px;height:20px}
+.account-original .mypage ul {display:grid;overflow-wrap:anywhere;gap:1px;border-radius:8px}
+.account-original .mypage li {display:flex;align-items:center;justify-content:center;padding:9px 7px;text-align:center;background:#ffffffca;min-width:0}
+.account-original .profile ul {grid-template-columns:minmax(58px,1fr) minmax(0,3fr)}
+.account-original .profile li:nth-child(odd),.account-original .reservation li:nth-child(-n+3),.account-original .member li:nth-child(-n+3) {background:#030066;color:white}
+.account-original .reservation ul,.account-original .member ul {grid-template-columns:repeat(3,minmax(0,1fr))}
+.account-original .member li img {width:18px;height:18px;display:block;margin:0 auto 4px}
+.account-original .btn ul {display:flex;justify-content:space-around;text-align:center;border-bottom:1px solid #c4cbd2;padding-bottom:12px;margin-bottom:20px}
+.account-original .btn a,.account-membership .btn a {display:grid;justify-items:center;gap:3px;min-height:44px;color:var(--navy);text-decoration:none}
+.restored-account .btn a[aria-current="page"] p {
+  font-weight:700;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.account-original .btn img,.account-membership .btn img {width:21px;height:21px;object-fit:contain}
+.account-sub section:not(.btn) {margin-bottom:18px}
+.account-section-body {border:1px solid #62638d;padding:10px 12px}
+.account-section-body li + li {margin-top:8px}
+.account-sub .txt_box,.account-sub .txt_box2,.account-sub .txt_box3 {display:block;width:100%;min-height:36px;border:0;background-color:#e8e8e8;margin-top:4px;padding:6px}
+.account-sub input.txt_box,.account-sub select.txt_box3 {min-height:36px}
+.account-sub :is(.txt_box,.txt_box2,.txt_box3,.action) {border-radius:6px}
+.account-profile .account-sub :is(.txt_box,.txt_box2,.txt_box3) {border-radius:0}
+.account-bookings .bookmark .card {display:inline-block;width:min(170px,100%);border-radius:8px;text-decoration:none;background:#fff;color:var(--navy)}
+.account-bookings .bookmark img {display:block;border-radius:8px 8px 0 0;width:100%;aspect-ratio:1.55;object-fit:cover}
+.account-bookings .bookmark span {display:block;padding:6px 8px}
+.account-bookings .stay,.account-bookings .activity,.account-bookings .event {border-top:1px solid #c4cbd2;padding-top:11px}
+.account-bookings :is(#booking-list,#past-bookings,#cancelled-bookings,#well-bookings) {display:grid;gap:10px}
+.account-bookings #booking-status {margin-bottom:8px;color:#615c58}
+.account-booking {
+  min-width:0;
+  padding:clamp(12px,4vw,17px);
+  border:1px solid #d8d1c7;
+  border-radius:10px;
+  background:#fff;
+  color:#302c30;
+}
+.booking-heading {display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.account-booking .booking-heading :is(h3,h4) {
+  margin:0;
+  color:var(--navy);
+  font-size:1.03rem;
+  font-weight:700;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.booking-room {margin:5px 0 0;color:#615c58;font-size:.87rem;overflow-wrap:anywhere}
+.booking-cancelled {
+  flex-shrink:0;
+  padding:3px 7px;
+  border-radius:5px;
+  background:#f0ece8;
+  color:#62574f;
+  font-size:.75rem;
+}
+.booking-facts {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr)) minmax(2.5rem,.55fr);
+  gap:8px;
+  margin:12px 0 0;
+  padding:10px;
+  border-radius:6px;
+  background:#f6f3ef;
+}
+.booking-facts dt {color:#615c58;font-size:.75rem}
+.booking-facts dd {margin:3px 0 0;font-size:.82rem;font-weight:700;overflow-wrap:anywhere}
+.booking-details {margin-top:8px}
+.booking-details summary {padding:8px 0;color:var(--navy);cursor:pointer;font-size:.83rem}
+.booking-details .stay-summary {
+  grid-template-columns:minmax(4.5rem,auto) minmax(0,1fr);
+  gap:6px 12px;
+  margin:2px 0 4px;
+  font-size:.82rem;
+}
+.booking-details dd {overflow-wrap:anywhere}
+.booking-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.booking-actions :is(a,button) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:7rem;
+  min-height:44px;
+  padding:8px 14px;
+  border:1px solid var(--navy);
+  border-radius:6px;
+  background:transparent;
+  color:var(--navy);
+  font:inherit;
+  font-size:.88rem;
+  font-weight:600;
+  line-height:1.25;
+  text-align:center;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+}
+.booking-actions a {background:var(--navy);color:#fff}
+.booking-actions button {appearance:none}
+.booking-actions :is(a,button):focus-visible {
+  outline:2px solid var(--navy);
+  outline-offset:2px;
+}
+.account-bookings .past {margin-top:15px}
+.account-membership .benefit ul li {min-width:0;align-items:center;padding-right:4px}
+.account-membership .benefit ul li span {width:auto;min-width:0;height:auto}
+.account-membership .benefit ul li div {width:28px;min-width:28px;height:auto}
+.account-membership .benefit ul li div img {width:21px;height:21px;object-fit:contain}
+.account-membership .pbox {border-radius:6px}
+.account-membership .ibox {border-radius:3px}
+.account-membership .btn2 {width:max-content;min-height:44px;height:auto;padding:10px 14px}
+/* 검색 입력과 공통 아이콘 */
+.renew-home .first .menu-toggle img {filter:brightness(0) invert(1)}
+.renew-header .menu-toggle img,.renew-header .renew-login img,.renew-home .first .menu-toggle img {width:23px;height:23px;display:block}
+.search-actions {display:flex;gap:12px;align-items:center}
+.search-actions .action {min-width:88px}
+.search-actions button.text-link {border:0;background:none;cursor:pointer}
+.booking-search-form .search-actions button[type=reset] {
+  min-height:44px;padding:5px 12px;border:1px solid var(--rule);border-radius:3px;
+  background:transparent;text-decoration:none;
+}
+.search-page .popular-destinations {margin:8px 0 22px}
+.search-page .search-results {margin-top:20px}
+.search-page .hotel-results img {display:block;object-fit:cover}
+
+
+
+/* 메인과 서브페이지 공통 푸터 */
+.site-footer {
+  width:100%;
+  color:#fff;
+  background:#51483f;
+  font:300 0.65rem/normal "Noto Sans KR",sans-serif;
+}
+.site-footer a {color:inherit;text-decoration:none}
+.site-footer .footer-menu,
+.site-footer .footer-download,
+.site-footer .footer-social {
+  width:calc(100% - 32px);
+  max-width:416px;
+  margin:0 auto;
+  padding:0;
+}
+.site-footer .footer-menu {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  padding-top:16px;
+}
+.site-footer .footer-menu ul {min-width:0}
+.site-footer .footer-menu ul + ul {padding-inline-start:clamp(22px,7vw,30px)}
+.site-footer .footer-menu li a {margin-left:2px}
+.site-footer .footer-menu li:first-child {margin-bottom:10px;font-weight:500}
+.site-footer .footer-download > span,
+.site-footer .footer-social > span {display:block;margin:20px 0 10px;font-weight:500}
+.site-footer .footer-download ul,
+.site-footer .footer-social ul {display:flex;flex-wrap:wrap;gap:8px}
+.site-footer .footer-download li {border:1px solid #fff;border-radius:4px;padding:5px}
+.site-footer .footer-download img {vertical-align:middle}
+.site-footer .footer-social {padding-bottom:14px}
+.site-footer .footer-social ul {gap:2px}
+.site-footer .footer-social a {display:grid;place-items:center;width:36px;height:36px}
+.site-footer .footer-social img {display:block;width:19px;height:19px;object-fit:contain}
+.site-footer .footer-legal {width:100%;padding:10px 30px;background:#413a34;text-align:center}
+.site-footer .footer-policies {display:flex;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.site-footer .footer-policies li::after {content:"|";margin:0 5px}
+.site-footer .footer-policies li:last-child::after {content:"";margin:0}
+
+/* 호텔 찾기 입력과 스와이프 영역 */
+.hotel-search-page #hotel-filter .search-actions {margin-top:2px}
+.hotel-search-page #hotel-filter .action {flex:2}
+.hotel-search-page #hotel-filter button[type=reset] {
+  flex:1;justify-content:center;min-height:44px;color:#65523d;text-decoration:none;
+}
+.hotel-search-page #destination-strip {touch-action:pan-x pan-y pinch-zoom}
+.mouse-swipe.is-dragging {cursor:grabbing;scroll-snap-type:none;user-select:none}
+.mouse-swipe.is-dragging a {cursor:grabbing}
+@media (pointer:fine) {
+  .mouse-swipe {cursor:grab}
+}
+.hotel-search-page #destination-strip img {-webkit-user-drag:none}
+.hotel-search-page #destination-strip strong {font-size:1.03rem;font-weight:700;line-height:1.35}
+.hotel-search-page #destination-strip a > span {
+  display:block;margin-top:3px;color:#655e56;font-size:.82rem;line-height:1.45;
+}
+
+/* 검색 버튼을 누른 뒤 표시하는 원본 호텔 카드 */
+.hotel-search-page .hotel-results .hotel-card {
+  width:min(100%,90vw);
+  margin:0 auto 20px;
+  padding:0 0 10px;
+  border:0;
+  background:#fff;
+  box-shadow:2px 2px 2px rgba(0,0,0,.2);
+}
+.hotel-search-page .hotel-card-photo {display:block}
+.hotel-search-page .hotel-card-photo img {aspect-ratio:402 / 285;margin:0}
+.hotel-search-page .hotel-card-info {padding:0 10px;color:#000;font-size:.8rem}
+.hotel-search-page .hotel-card-info h2 {margin:0 0 10px;font-size:1.2rem;font-weight:600}
+.hotel-search-page .hotel-card-info h2 a {color:var(--navy);text-decoration:none}
+.hotel-search-page .hotel-card-info h2 span {overflow-wrap:anywhere}
+.hotel-search-page .hotel-card-info h2 img {
+  display:inline-block;width:13px;height:13px;margin:0 0 0 3px;vertical-align:middle;
+}
+.hotel-search-page .hotel-card-info p {margin:0}
+.hotel-search-page .hotel-card-action {
+  display:flex;align-items:center;justify-content:center;
+  width:95%;min-height:35px;margin:20px auto 0;
+  background:#0073cf;color:#fff;font-size:16px;text-decoration:none;text-align:center;
+}
+
+/* 좁은 두 열에서도 긴 국가·브랜드 이름을 표시 */
+@media (max-width:340px) {
+  .hotel-search-page #hotel-filter select {font-size:12px}
+}
+
+/* 한 줄 선택칸은 같은 화살표와 오른쪽 여백을 사용 */
+select:not([multiple]) {
+  appearance:none;
+  background-image:url('../img/ui-down.svg');
+  background-position:right 10px center;
+  background-size:14px;
+  background-repeat:no-repeat;
+}
+select:not([multiple]),#stay-search select,#explore-place,.member-page .original-member .joinlist select,
+.well-detail .reservation select,.account-sub select.txt_box3,
+.booking-search-form select:not([multiple]),.renew-form select {
+  padding-right:30px;
+}
+input:not([type=checkbox],[type=radio],[type=hidden],[type=button],[type=submit],[type=reset],[type=image]),
+select,textarea {border-radius:2px}

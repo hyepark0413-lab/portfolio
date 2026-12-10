@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World of Hyatt | 웰빙 체험 상세</title>
+   <link rel="stylesheet" href="css/reset.css">
+   <link rel="stylesheet" href="css/mobile_wellbeing_experience.css">
+   <link rel="stylesheet" href="css/mobile_main_before.css">
+<link rel="stylesheet" href="css/renewal.css">
+<script defer src="js/renewal.js"></script>
+</head>
+
+<body id="top" class="renew-legacy wellness-detail-page">
+
+  <!-- 헤더 -->
+  <header class="renew-header">
+  <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="renew-menu" aria-expanded="false"><img src="img/ui-menu.svg" alt="" loading="lazy"></button>
+  <a class="header-home" href="mobile_main.html" aria-label="World of Hyatt 홈"><span class="header-monogram" aria-hidden="true">H</span></a>
+  <a href="mobile_login.html" class="renew-login" aria-label="로그인"><img src="img/ui-person.svg" alt="" loading="lazy"></a>
+</header>
+    
+<!-- 햄버거 메뉴 -->
+ <dialog class="renew-menu" id="renew-menu" aria-label="전체 메뉴"></dialog>
+
+
+<!-- 체험 상세 -->
+<main class="well-detail">
+  <div class="wellmain">
+    <img id="program-photo" src="img/well-find-c1.webp" width="402" height="272" alt="">
+    <h3 id="program-name" lang="en">Balinese Cuisine and Market Tour</h3>
+  </div>
+
+  <!-- 체험 내용 -->
+  <section class="text">
+    <div class="content">
+      <div><img src="img/ui-pin.svg" alt=""><span id="program-place">Bali, Indonesia</span></div>
+      <div id="program-duration"><img src="img/ui-clock.svg" alt=""><span>5시간 30분</span></div>
+    </div>
+    <p id="program-description" lang="en">After breakfast, visit Klungkung Market, one of East Bali’s busiest village markets. See salt being made at Kusamba Salt Pans, then head to a nearby Organic Garden to learn how to use a traditional Balinese mortar and pestle (Ulekan) to prepare local cuisine.</p>
+  </section>
+
+  <!-- 체험 예약 -->
+  <form class="reservation" id="wellness-form">
+    <input type="hidden" name="program" value="well_c1">
+    <div><label for="calendar">날짜</label><input type="date" name="date" id="calendar" required></div>
+    <div>
+      <label for="startTime">시작 시간</label>
+      <select name="startTime" id="startTime" required>
+        <option value="">시간 선택</option>
+        <option>08:00</option>
+        <option>10:00</option>
+        <option>14:00</option>
+        <option>18:00</option>
+      </select>
+    </div>
+    <div><label for="people">참가자</label><select name="guests" id="people" required><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
+    <div class="reservation-buttons">
+      <a id="program-back" class="action" href="mobile_wellbeing.html">돌아가기</a>
+      <button type="submit" class="action">체험 예약</button>
+    </div>
+    <p role="alert" data-form-error></p>
+  </form>
+  <div class="well-detail-actions" hidden></div>
+</main>
+<footer class="site-footer"></footer>
+
+
+
+
+
+</body>
+
+
+
+</html>

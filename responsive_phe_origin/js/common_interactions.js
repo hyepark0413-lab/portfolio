@@ -10,7 +10,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const gnbLinks = document.querySelectorAll(".gnb-link");
   const fullmenus = document.querySelectorAll(".fullmenu-wrap");
+  const hasDestination = panel => [...panel.querySelectorAll("a[href]")]
+    .some(link => !["", "#"].includes(link.getAttribute("href").trim()));
 
+  // PC 메뉴 패널 닫기
   function hideAllMenus() {
     fullmenus.forEach((fm) => {
       fm.style.display = "none";
@@ -18,72 +21,66 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // PC 하위 메뉴 초기 상태
   function resetSubMenus() {
     fullmenus.forEach((fm) => {
       const subLinks = fm.querySelectorAll(".sub-link");
-      const rightLists = fm.querySelectorAll(".product-rightlist");
+      const panels = fm.querySelectorAll(".product-menu-panel[data-sub]");
 
-      subLinks.forEach((link, index) => {
-        link.classList.toggle("active", index === 0);
+      const firstPanel = [...panels].find(hasDestination);
+      subLinks.forEach(link => {
+        link.classList.toggle("active", link.dataset.sub === firstPanel?.dataset.sub);
       });
 
-      rightLists.forEach((list, index) => {
-        list.style.display = index === 0 ? "flex" : "none";
+      panels.forEach(panel => {
+        panel.hidden = panel !== firstPanel;
       });
     });
   }
 
+  // PC 분류에 해당하는 메뉴 표시
   function showMenu(category) {
     hideAllMenus();
 
     const target = document.querySelector(`.fullmenu-wrap[data-category="${category}"]`);
 
-    if (target) {
+    if (target && [...target.querySelectorAll(".product-menu-panel")].some(hasDestination)) {
       target.style.display = "block";
       target.classList.add("on");
     }
   }
 
   let lastScrollY = window.scrollY;
+  let isScrollUp = lastScrollY > 0;
 
-function changeHeader() {
-  if (!hero) return;
+  // 스크롤 위치에 따라 헤더 전환
+  function changeHeader() {
+    if (!hero) return;
 
-  const currentY = window.scrollY;
-  const isAfterHero = currentY >= hero.offsetHeight - 10;
-  const isScrollDown = currentY > lastScrollY;
+    const currentY = window.scrollY;
+    if (currentY !== lastScrollY) isScrollUp = currentY < lastScrollY;
 
-  if (isAfterHero) {
-    mobileTopHeader?.classList.add("is-hide");
-    pcTopHeader?.classList.add("is-hide");
+    const isAfterHero = currentY >= hero.offsetHeight - 10;
+    const showScrollHeader = currentY > 0 && isScrollUp;
+    const hideTopHeader = isAfterHero || showScrollHeader;
 
-    if (isScrollDown) {
-      // 히어로 이후 아래로 스크롤하면 스크롤 헤더 숨김
-      mobileScrollHeader?.classList.remove("is-show");
-      pcScrollHeader?.classList.remove("on");
+    mobileTopHeader?.classList.toggle("is-hide", hideTopHeader);
+    pcTopHeader?.classList.toggle("is-hide", hideTopHeader);
+    mobileScrollHeader?.classList.toggle("is-show", showScrollHeader);
+    pcScrollHeader?.classList.toggle("on", showScrollHeader);
 
-      hideAllMenus();
-    } else {
-      // 히어로 이후 위로 스크롤하면 스크롤 헤더 보임
-      mobileScrollHeader?.classList.add("is-show");
-      pcScrollHeader?.classList.add("on");
-    }
-  } else {
-    // 히어로 영역 안에서는 기존 상단 헤더
-    mobileTopHeader?.classList.remove("is-hide");
-    mobileScrollHeader?.classList.remove("is-show");
+    if (!showScrollHeader) hideAllMenus();
+    if (!isAfterHero) hero.classList.remove("is-leaving");
 
-    pcTopHeader?.classList.remove("is-hide");
-    pcScrollHeader?.classList.remove("on");
-
-    hideAllMenus();
-    hero.classList.remove("is-leaving");
+    lastScrollY = currentY;
   }
 
-  lastScrollY = currentY;
-}
-
   gnbLinks.forEach((link) => {
+    const menu = [...fullmenus].find(item => item.dataset.category === link.dataset.menu);
+    if (menu && ![...menu.querySelectorAll(".product-menu-panel")].some(hasDestination)) {
+      link.setAttribute("aria-disabled", "true");
+      link.addEventListener("click", event => event.preventDefault());
+    }
     link.addEventListener("mouseenter", function () {
       const category = this.dataset.menu;
 
@@ -93,11 +90,15 @@ function changeHeader() {
   });
 
   document.querySelectorAll(".sub-link").forEach((subLink) => {
+    const wrap = subLink.closest(".fullmenu-wrap");
+    const panels = [...(wrap?.querySelectorAll(".product-menu-panel[data-sub]") || [])];
+    const activePanel = panels.find(panel => panel.dataset.sub === subLink.dataset.sub && hasDestination(panel));
+    if (!activePanel && subLink.getAttribute("href") === "#") {
+      subLink.setAttribute("aria-disabled", "true");
+      subLink.addEventListener("click", event => event.preventDefault());
+    }
     subLink.addEventListener("mouseenter", function () {
-      const wrap = this.closest(".fullmenu-wrap");
-      const subName = this.dataset.sub;
-
-      if (!wrap || !subName) return;
+      if (!activePanel) return;
 
       wrap.querySelectorAll(".sub-link").forEach((link) => {
         link.classList.remove("active");
@@ -105,8 +106,8 @@ function changeHeader() {
 
       this.classList.add("active");
 
-      wrap.querySelectorAll(".product-rightlist").forEach((list) => {
-        list.style.display = list.dataset.sub === subName ? "flex" : "none";
+      panels.forEach(panel => {
+        panel.hidden = panel !== activePanel;
       });
     });
   });
@@ -123,84 +124,110 @@ function changeHeader() {
   resetSubMenus();
   changeHeader();
 
-/* ####################검색창 토글##################### */
-// PC 검색 토글
-const pcSearchBtns = document.querySelectorAll(".headertop .search > a");
-
-pcSearchBtns.forEach((btn) => {
-  btn.addEventListener("click", (e) => {
-    e.preventDefault();
-
-    const searchBox = btn.closest(".search");
-    if (!searchBox) return;
-
-    const input = searchBox.querySelector("input");
-    if (!input) return;
-
-    searchBox.classList.toggle("is-open");
-
-    if (searchBox.classList.contains("is-open")) {
-      input.style.display = "inline-block";
-      input.focus();
-    } else {
-      input.style.display = "none";
-      input.value = "";
-    }
-  });
-});
-
-
-// 모바일/태블릿 검색 오버레이
-const mbtbSearchBtns = document.querySelectorAll(".search-open-mbtb, .Subheader-mb .header a .search");
-const searchOverlayMbtb = document.querySelector(".search-overlay-mbtb");
-const searchInputMbtb = document.querySelector(".search-box-mbtb input");
-
-function isMbtb() {
-  return window.innerWidth <= 1919;
+/* 상품 검색: 목록의 검색 결과로 이동 */
+function submitProductSearch(input) {
+  const query = input.value.trim();
+  if (!query) {
+    input.focus();
+    return;
+  }
+  location.href = "Rlist_all_phe.html?" + new URLSearchParams({ q: query });
 }
 
-mbtbSearchBtns.forEach((btn) => {
-  btn.addEventListener("click", (e) => {
-    if (!isMbtb()) return;
+// 검색창 키보드 제출 연결
+function bindSearchInput(input) {
+  input.setAttribute("aria-label", "상품 검색");
+  input.addEventListener("keydown", event => {
+    if (event.key !== "Enter" || event.isComposing || event.keyCode === 229) return;
+    event.preventDefault();
+    submitProductSearch(input);
+  });
+}
 
-    e.preventDefault();
-
-    if (!searchOverlayMbtb || !searchInputMbtb) return;
-
-    searchOverlayMbtb.classList.add("is-open");
-
-    setTimeout(() => {
-      searchInputMbtb.focus();
-    }, 0);
+document.querySelectorAll(".headertop .search > a").forEach(button => {
+  const box = button.closest(".search");
+  const input = box?.querySelector("input");
+  if (!input) return;
+  bindSearchInput(input);
+  button.setAttribute("aria-expanded", "false");
+  function close() {
+    box.classList.remove("is-open");
+    input.style.display = "none";
+    button.setAttribute("aria-expanded", "false");
+  }
+  button.addEventListener("click", event => {
+    event.preventDefault();
+    if (box.classList.contains("is-open")) {
+      if (input.value.trim()) submitProductSearch(input);
+      else close();
+      return;
+    }
+    box.classList.add("is-open");
+    input.style.display = "inline-block";
+    button.setAttribute("aria-expanded", "true");
+    input.focus();
+  });
+  input.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    close();
+    button.focus();
   });
 });
 
-searchOverlayMbtb?.addEventListener("click", (e) => {
-  if (e.target === searchOverlayMbtb) {
-    searchOverlayMbtb.classList.remove("is-open");
+// 모바일·태블릿 검색창
+const searchOverlay = document.querySelector(".search-overlay-mbtb");
+const searchBox = searchOverlay?.querySelector(".search-box-mbtb");
+const searchInput = searchBox?.querySelector("input");
+if (searchInput) {
+  bindSearchInput(searchInput);
+  const searchTriggers = [...document.querySelectorAll(".search-open-mbtb, .Subheader-mb .header a:has(.search)")];
+  let searchTrigger;
+  searchOverlay.id ||= "godiva-search";
+  searchBox.innerHTML = '<form class="product_search_form"><button type="submit">검색</button><button type="button" class="product_search_close" aria-label="검색 닫기">×</button></form>';
+  const form = searchBox.querySelector("form");
+  form.prepend(searchInput);
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    submitProductSearch(searchInput);
+  });
 
-    if (searchInputMbtb) {
-      searchInputMbtb.value = "";
-    }
+  // 검색창 닫기와 포커스 복귀
+  function closeSearch(restoreFocus = true) {
+    searchOverlay.classList.remove("is-open");
+    searchTrigger?.setAttribute("aria-expanded", "false");
+    if (restoreFocus) searchTrigger?.focus({ preventScroll: true });
   }
-});
 
-window.addEventListener("resize", () => {
-  if (!isMbtb()) {
-    searchOverlayMbtb?.classList.remove("is-open");
+  searchTriggers.forEach(button => {
+    button.setAttribute("aria-controls", searchOverlay.id);
+    button.setAttribute("aria-expanded", "false");
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      searchTrigger = button;
+      button.setAttribute("aria-expanded", "true");
+      searchOverlay.classList.add("is-open");
+      searchInput.focus();
+    });
+  });
+  form.querySelector(".product_search_close").addEventListener("click", () => closeSearch());
+  searchOverlay.addEventListener("click", event => {
+    if (event.target === searchOverlay) closeSearch();
+  });
+  searchOverlay.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeSearch();
+  });
+  window.addEventListener("resize", () => {
+    if (searchOverlay.classList.contains("is-open") && !searchTrigger?.getClientRects().length) closeSearch(false);
+  });
+}
 
-    if (searchInputMbtb) {
-      searchInputMbtb.value = "";
-    }
-  }
-});
 
 
 
 
 
 
-  /* ###################### 자동 배너 - 페이드 전환 ########################## */
+  /* 자동 배너 - 페이드 전환 */
 
 const banner = document.querySelector(".slide_banner");
 const bannerItems = document.querySelectorAll(".slide_banner .autobanner > div");
@@ -214,6 +241,7 @@ let bannerTimer = null;
 if (banner && bannerItems.length > 0) {
   const total = bannerItems.length;
 
+  // 슬라이드 배너 전환
   function moveBanner(index) {
     if (index < 0) index = total - 1;
     if (index >= total) index = 0;
@@ -221,7 +249,10 @@ if (banner && bannerItems.length > 0) {
     bannerIndex = index;
 
     bannerItems.forEach((item, i) => {
-      item.classList.toggle("banner_on", i === bannerIndex);
+      const active = i === bannerIndex;
+      item.classList.toggle("banner_on", active);
+      const link = item.querySelector("a");
+      if (link) link.tabIndex = active ? 0 : -1;
     });
 
     indicators.forEach((idc, i) => {
@@ -229,6 +260,7 @@ if (banner && bannerItems.length > 0) {
     });
   }
 
+  // 배너 자동 전환 중지
   function stopBannerAuto() {
     if (bannerTimer) {
       clearInterval(bannerTimer);
@@ -236,9 +268,11 @@ if (banner && bannerItems.length > 0) {
     }
   }
 
+  // 배너 자동 전환 시작
   function startBannerAuto() {
     stopBannerAuto();
 
+    if (banner.contains(document.activeElement)) return;
     bannerTimer = setInterval(() => {
       moveBanner(bannerIndex + 1);
     }, 3000);
@@ -265,7 +299,13 @@ if (banner && bannerItems.length > 0) {
   });
 
   banner.addEventListener("mouseenter", stopBannerAuto);
-  banner.addEventListener("mouseleave", startBannerAuto);
+  banner.addEventListener("mouseleave", () => {
+    if (!banner.contains(document.activeElement)) startBannerAuto();
+  });
+  banner.addEventListener("focusin", stopBannerAuto);
+  banner.addEventListener("focusout", (event) => {
+    if (!banner.contains(event.relatedTarget) && !banner.matches(":hover")) startBannerAuto();
+  });
 
   moveBanner(0);
   startBannerAuto();
@@ -273,7 +313,7 @@ if (banner && bannerItems.length > 0) {
 
 
 
-  /* ###################### SIGNATURE ########################## */
+  /* SIGNATURE */
 const products = [
     {
       title: "Milk Ganache Collection",
@@ -281,8 +321,9 @@ const products = [
       sweetness: 5,
       cacao: 2,
       texture: 3,
-      price: "￦29,000",
-      href: "Rlist_assort_phe.html",
+      price: "￦57,000",
+      detailHref: "Rpro_truffle_phe.html?pack=9",
+      productsHref: "Rlist_truffle_phe.html",
       pairing: ["Cafe Latte", "Vanilla Tea"],
       gift: ["달콤한 마음을 전하는 데일리 기프트", "Sweet Gift"]
     },
@@ -293,7 +334,8 @@ const products = [
       cacao: 4,
       texture: 4,
       price: "￦34,000",
-      href: "Rpro_brownie_phe.html",
+      detailHref: "Rpro_brownie_phe.html",
+      productsHref: "Rlist_dessert_brownie_phe.html",
       pairing: ["Cabernet Sauvignon", "Americano"],
       gift: ["다양한 자리에 어울리는 홈 디저트", "Family Gift"]
     },
@@ -303,8 +345,9 @@ const products = [
       sweetness: 2,
       cacao: 5,
       texture: 4,
-      price: "￦42,000",
-      href: "Rlist_truffle_phe.html",
+      price: "￦40,000",
+      detailHref: "Rpro_truffle_phe.html",
+      productsHref: "Rlist_truffle_phe.html",
       pairing: ["Espresso", "Black Tea"],
       gift: ["진한 취향을 아는 사람을 위한 선물", "Premium Gift"]
     },
@@ -314,8 +357,9 @@ const products = [
       sweetness: 1,
       cacao: 5,
       texture: 3,
-      price: "￦46,000",
-      href: "Rlist_tablet_phe.html",
+      price: "￦13,000",
+      detailHref: "Rpro_cube_phe.html",
+      productsHref: "Rlist_cube_phe.html",
       pairing: ["Merlot", "Red Wine"],
       gift: ["특별한 저녁과 함께하는 무드 기프트", "Wine Pairing Gift"]
     }
@@ -334,7 +378,9 @@ const products = [
 
   const priceText = document.querySelector(".button_line p");
   const detailLink = document.querySelector(".button_line .view");
+  const productsLink = document.querySelector(".button_line .products");
 
+  // 시그니처 상품의 맛 정보 표시
   function setTaste(rowIndex, activeCount) {
     const tasteBars = tasteRows[rowIndex].querySelectorAll("span");
 
@@ -347,6 +393,7 @@ const products = [
     });
   }
 
+  // 시그니처 상품 탭에 맞는 내용 표시
   function changeProduct(index) {
     const product = products[index];
 
@@ -375,10 +422,8 @@ const products = [
     giftTexts[1].textContent = product.gift[1];
 
     priceText.textContent = product.price;
-    if (detailLink) {
-      detailLink.href = product.href;
-      detailLink.textContent = product.href.startsWith("Rpro_") ? "View Detail" : "View Collection";
-    }
+    if (detailLink) detailLink.href = product.detailHref;
+    if (productsLink) productsLink.href = product.productsHref;
   }
 
   tabItems.forEach((tab, index) => {
@@ -392,7 +437,13 @@ const products = [
 
 
 
-/* ####################푸터 토글##################### */
+const storeFinder = document.querySelector(".store_finder");
+storeFinder?.addEventListener("submit", () => {
+  const area = storeFinder.querySelector("#store-search").value.trim();
+  storeFinder.elements.query.value = [area, "고디바"].filter(Boolean).join(" ");
+});
+
+/* 푸터 토글 */
 const footerTitles = document.querySelectorAll("footer .Ftitle > a");
 
   footerTitles.forEach((title) => {

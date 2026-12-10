@@ -29,6 +29,7 @@ document.addEventListener("DOMContentLoaded", function () {
       li.style.cursor = "pointer";
     });
 
+    // 선택한 상품의 사진과 설명 표시
     function showItem(index) {
       bigPics.forEach(function (pic, i) {
         pic.style.display = i === index ? "block" : "none";
@@ -58,19 +59,33 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let LI_GAP, STEP, viewH, maxScroll;
     let topIndex = 0;
+    let gesture;
+
+    if (allItems.length > VISIBLE) {
+      const browser = document.createElement("div");
+      browser.className = "thumb-browser";
+      smallList.parentNode.insertBefore(browser, smallList);
+      browser.appendChild(smallList);
+      smallList.tabIndex = 0;
+      smallList.setAttribute("aria-label", "제품 선택 목록");
+      gesture = document.createElement("span");
+      gesture.className = "drag-gesture";
+      gesture.setAttribute("aria-hidden", "true");
+      gesture.innerHTML = '<svg viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 11L10 5L16 11M4 19L10 13L16 19" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      browser.appendChild(gesture);
+    }
 
     function calcValues() {
-      LI_GAP =
-        window.innerWidth >= 1920
-          ? 150
-          : window.innerWidth >= 768
-          ? 70
-          : 10;
+      LI_GAP = window.innerWidth >= 768 ? 56 : 8;
 
       const LI_H = allItems[0].offsetHeight || 100;
       STEP = LI_H + LI_GAP;
       viewH = STEP * Math.min(VISIBLE, allItems.length);
       maxScroll = Math.max(0, allItems.length - VISIBLE);
+      if (gesture) {
+        gesture.style.left = Math.max(0, allItems[0].offsetWidth / 2 - 10) + "px";
+        gesture.style.top = STEP * (VISIBLE - 1) + LI_H + 10 + "px";
+      }
     }
 
     function applyStaticLayout() {
@@ -102,6 +117,7 @@ document.addEventListener("DOMContentLoaded", function () {
       smallList.style.cursor = "grab";
 
       topIndex = Math.min(topIndex, maxScroll);
+      gesture.classList.toggle("is-at-end", topIndex === maxScroll);
 
       allItems.forEach(function (li, i) {
         const slotIndex = i - topIndex;
@@ -169,6 +185,12 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     if (allItems.length > VISIBLE) {
+      smallList.addEventListener("keydown", function (event) {
+        if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+        event.preventDefault();
+        topIndex = Math.min(maxScroll, Math.max(0, topIndex + (event.key === "ArrowDown" ? 1 : -1)));
+        applyDragLayout(true);
+      });
       smallList.addEventListener("mousedown", function (e) {
         isDragging = true;
         hasDragged = false;

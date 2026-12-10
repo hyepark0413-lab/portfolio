@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>호텔 찾기 | World of Hyatt</title>
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/renewal.css">
+<script defer src="js/renewal.js"></script>
+</head>
+<body id="top" class="renew-page">
+<header class="renew-header">
+  <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="renew-menu" aria-expanded="false"><img src="img/ui-menu.svg" alt=""></button>
+  <a class="header-home" href="mobile_main.html" aria-label="World of Hyatt 홈"><span class="header-monogram" aria-hidden="true">H</span></a>
+  <a href="mobile_login.html" class="renew-login" aria-label="로그인"><img src="img/ui-person.svg" alt=""></a>
+</header>
+<dialog class="renew-menu" id="renew-menu" aria-label="전체 메뉴"></dialog>
+<main class="renew-content search-page hotel-search-page">
+<h1>호텔 찾기</h1>
+<section class="popular-destinations" aria-labelledby="popular-name">
+  <div class="popular-heading"><h2 id="popular-name">인기 여행지</h2><div><button type="button" data-scroll-step="-1" aria-label="이전 항목"><img src="img/ui-left.svg" alt=""></button><button type="button" data-scroll-step="1" aria-label="다음 항목"><img src="img/ui-right.svg" alt=""></button></div></div>
+  <ul id="destination-strip" class="swipe-strip" tabindex="0" aria-label="인기 여행지 목록"></ul>
+</section>
+<form id="hotel-filter" class="renew-form booking-search-form" data-directory="hotel" action="mobile_hotel_search.html">
+  <label>이름 또는 지역<input name="q" type="search" placeholder="예: 서울, 도쿄, 안다즈"></label>
+  <div class="renew-fields"><label>국가<select name="country"><option value="">모든 국가</option></select></label><label>도시<select name="city"><option value="">모든 도시</option></select></label>
+  <label>브랜드<select name="brand"><option value="">모든 브랜드</option></select></label><label>여행 목적<select name="purpose"><option value="">모든 목적</option></select></label></div>
+  <input type="hidden" name="region"><div class="search-actions"><button type="submit" class="action">검색</button><button type="reset" class="text-link">초기화</button></div>
+</form>
+<section class="search-results" id="directory-results" aria-label="호텔 검색 결과" hidden>
+  <!-- 메인에서 넘어온 숙박 일정 -->
+  <p id="directory-stay" hidden></p><p id="result-count" role="status" aria-live="polite"></p><ul class="hotel-results" id="hotel-results"></ul>
+</section>
+<template id="hotel-row">
+  <li class="hotel-card">
+    <a class="hotel-card-photo" data-hotel-detail><img alt="" loading="lazy"></a>
+    <div class="hotel-card-info">
+      <h2><a data-hotel-detail><span></span><img src="img/ui-external.svg" alt=""></a></h2>
+      <p class="hotel-card-address"><span></span><br><span></span></p>
+    </div>
+    <a class="hotel-card-action" data-result-action>객실보기</a>
+  </li>
+</template>
+</main>
+<footer class="site-footer"></footer>
+</body></html>

@@ -1,25 +1,93 @@
-// **컴포넌트 분리**
-//1. function 이름() + return() ->필수 기본구조
-//2. return 안에 빈태그 또는 div
-//3. 빈태그 or div 안에 컴포넌트 이름 맘대로 만들기
-//4. 만든 각 컴포넌트 안에 원본 html의 해당 파트 복붙
-//5. class -> 전부 className으로 바꾸기
-//닫힘 태그 없는 태그들 끝에 / 꼭 입력 (input,img 등)
-//맨 하단에 rendering 꼭 써주기
+const curatedImages = [
+  "space_cur09.jpg",
+  "space_cur01.jpg",
+  "space_cur03.jpg",
+  "space_cur12.jpg",
+  "space_cur02.jpg",
+  "space_cur04.jpg",
+  "space_cur05.jpg",
+  "space_cur06.jpg",
+  "space_cur07.jpg",
+  "space_cur08.jpg",
+  "space_cur10.jpg",
+  "space_cur11.jpg"
+];
 
+const navBrands = [
+  ["lasvit","Lasvit","LIGHTS"],
+  ["glas","Glas","GLASS"],
+  ["desalto","Desalto","LIVING"],
+  ["ofyr","OFYR","OUTDOOR"]
+];
 
-function Boe() {
-  React.useEffect(function () {
-  /* ================= 1. hero 벗어나면 scroll header 등장 ================= */
-  const hero = document.querySelector(".hero");
-  const scrollHeader = document.querySelector(".scroll_header");
+const brandImages = [
+  [
+    ["lasvit_main01.jpg","lasvit_main01_hover.jpg"],
+    ["lasvit_main02.jpg","lasvit_main02_hover.jpg"],
+    ["lasvit_main03.jpg","lasvit_main03_hover.jpg"],
+    ["lasvit_main04.jpg","lasvit_main04_hover.jpg"]
+  ],
+  [
+    ["glas_main01.jpg"],
+    ["glas_main02.jpg"],
+    ["glas_main03.jpg"],
+    ["glas_main04.png"],
+    ["glas_main05.jpg"],
+    ["glas_main06.jpg"]
+  ],
+  [
+    ["desalto_main01.jpg"],
+    ["desalto_main02.jpg"],
+    ["desalto_main03.jpg"],
+    ["desalto_main04.jpg"],
+    ["desalto_main05.jpg"],
+    ["desalto_main06.jpg"],
+    ["desalto_main07.jpg"]
+  ],
+  [
+    ["ofyr_main01.jpg"],
+    ["ofyr_main02.jpg"],
+    ["ofyr_main03.jpg"],
+    ["ofyr_main04.jpg"],
+    ["ofyr_main05.jpg"],
+    ["ofyr_main06.jpg"]
+  ]
+];
 
-  if (hero && scrollHeader) {
-  scrollHeader.style.display = "flex";
+const designers = [
+  ["designer01.jpg","Sergio Bicego",["Saba Italia"]],
+  ["designer02.jpg","Marc Krusin",["Knoll","Desalto"]],
+  ["designer03.jpg","Ludovica Serafini",["Poltrona Frau","Artemide"]],
+  ["designer04.jpg","Patricia Urquiola",["Lissoni Associati","Glas Italia"]],
+  ["designer05.jpg","967arch",["Archiproducts"]],
+  ["designer06.jpg","GIL COSTE",["Saba Italia"]],
+  ["designer07.jpg","Lissoni & Partners",["Saba Italia"]],
+  ["designer08.jpg","Jaime Hayon",["Wittman"]],
+  ["designer09.jpg","Bernhard Müller",["More"]],
+  ["designer10.jpg","Bernhard Müller",["More"]],
+  ["designer11.jpg","Magnus Læssøe",["Mazo"]]
+];
+
+const inspireImages = [
+  "inspired01.jpg",
+  "inspired02.jpg",
+  "inspired03.jpeg",
+  "inspired04.jpg",
+  "inspired05.jpeg",
+  "inspired06.jpg",
+  "inspired07.png",
+  "inspired08.png"
+];
+
+function watchScrollHeader(root, listen) {
+  const hero = root.querySelector(".hero");
+  const scrollHeader = root.querySelector(".scroll_header");
+
+  if (!hero || !scrollHeader) return;
 
   let lastScrollY = window.scrollY;
 
-  window.addEventListener("scroll", function () {
+  listen(window, "scroll", function () {
     const currentScrollY = window.scrollY;
     const heroBottom = hero.offsetTop + hero.offsetHeight;
     const passedHero = currentScrollY > heroBottom - 80;
@@ -37,12 +105,14 @@ function Boe() {
   });
 }
 
-  /* ================= 2. 휠 한 번에 섹션 이동 ================= */
-  const pageSections = Array.from(document.querySelectorAll(
+function enableSectionScroll(root, listen) {
+  const pageSections = Array.from(root.querySelectorAll(
     ".hero, .philosophy, .curated_space, .brand, .designer, .material, .inspire, .showroom, footer"
   ));
 
   let sectionScrollLock = false;
+  let frameId;
+  let unlockTimer;
 
   function getPageY(element) {
     return element.getBoundingClientRect().top + window.scrollY;
@@ -85,162 +155,78 @@ function Boe() {
       window.scrollTo(0, startY + distance * eased);
 
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        frameId = requestAnimationFrame(animate);
       }
     }
 
-    requestAnimationFrame(animate);
+    frameId = requestAnimationFrame(animate);
   }
 
-  window.addEventListener("wheel", function (e) {
-  if (sectionScrollLock) {
-    e.preventDefault();
-    return;
-  }
+  listen(window, "wheel", function (e) {
+    if (e.deltaY <= 0 || Math.abs(e.deltaX) > e.deltaY) return;
 
-  if (e.deltaY < 0) {
-  return;
-}
-  const target = e.target;
-
-  if (
-    target.closest(".designer") ||
-    target.closest(".material")
-  ) {
-    return;
-  }
-
-  let currentSectionIndex = getNearestSectionIndex();
-  const currentSection = pageSections[currentSectionIndex];
-
-  let nextSectionIndex = currentSectionIndex;
-
-  if (e.deltaY > 0) {
-    nextSectionIndex += 1;
-  } else {
-    nextSectionIndex -= 1;
-  }
-
-  nextSectionIndex = Math.max(
-    0,
-    Math.min(nextSectionIndex, pageSections.length - 1)
-  );
-
-  const nextSection = pageSections[nextSectionIndex];
-
-  if (!nextSection) return;
-
-  const blockWheelPairs = [
-    [".curated_space", ".brand"],
-    [".designer", ".material"],
-    [".brand", ".designer"],
-    [".material", ".inspire"],
-    [".showroom", "footer"],
-    [".inspire", ".showroom"]
-  ];
-
-  const shouldBlockWheelMove = blockWheelPairs.some(function (pair) {
-    const fromSelector = pair[0];
-    const toSelector = pair[1];
-
-    return (
-      currentSection.matches(fromSelector) &&
-      nextSection.matches(toSelector)
-    );
-  });
-
-  if (shouldBlockWheelMove) {
-    return;
-  }
-
-  e.preventDefault();
-
-  sectionScrollLock = true;
-
-  smoothScrollTo(getPageY(nextSection), 1050);
-
-  setTimeout(function () {
-    sectionScrollLock = false;
-  }, 1150);
-}, { passive: false });
-
-  /* ================= 3. 검색 아이콘 클릭 시 input 토글 ================= */
-  const searchIcons = document.querySelectorAll('img[alt="검색"]');
-
-  searchIcons.forEach(function (icon) {
-    icon.parentElement.addEventListener("click", function (e) {
+    if (sectionScrollLock) {
       e.preventDefault();
+      return;
+    }
 
-      const header = icon.closest("header");
-      const input = header.querySelector(".search_input");
+    if (e.target.closest?.(".designer, .material")) {
+      return;
+    }
 
-      input.classList.toggle("open");
+    const currentSectionIndex = getNearestSectionIndex();
+    const currentSection = pageSections[currentSectionIndex];
+    const nextSection = pageSections[currentSectionIndex + 1];
 
-      if (input.classList.contains("open")) {
-        input.focus();
-      }
+    if (!nextSection || !currentSection.matches(".hero, .philosophy")) return;
+
+    e.preventDefault();
+
+    sectionScrollLock = true;
+
+    smoothScrollTo(getPageY(nextSection), 1050);
+
+    unlockTimer = setTimeout(function () {
+      sectionScrollLock = false;
+    }, 1150);
+  }, { passive: false });
+  return () => {
+    cancelAnimationFrame(frameId);
+    clearTimeout(unlockTimer);
+  };
+}
+
+function observeSectionMotion(root) {
+  const itemsBySection = {
+    ".philosophy": ".Ptxt_main, .Ptxt_sub",
+    ".curated_space": ".autoflow_image, .front_box",
+    ".brand": ".brand_txt, .brand_left, .button_area",
+    ".designer": ":scope > h2, :scope > ul, .drag",
+    ".inspire": ":scope > h2, :scope > p, :scope > ul"
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => {
+      target.classList.toggle("motion_on", isIntersecting);
     });
-  });
+  }, { threshold: 0.18 });
 
-  /* ================= 4. Minotti style scroll motion ================= */
-  // Material is taller than the viewport; its cards use their own reveal observer.
-  const motionSections = document.querySelectorAll(
-    ".philosophy, .curated_space, .brand, .designer, .inspire"
-  );
+  Object.entries(itemsBySection).forEach(([selector, itemSelector]) => {
+    const section = root.querySelector(selector);
+    if (!section) return;
 
-  motionSections.forEach(function (section) {
     section.classList.add("motion_section");
-
-    let motionItems = [];
-
-    if (section.classList.contains("philosophy")) {
-      motionItems = section.querySelectorAll(".Ptxt_main, .Ptxt_sub");
-    }
-
-    if (section.classList.contains("curated_space")) {
-      motionItems = section.querySelectorAll(".autoflow_image, .front_box");
-    }
-
-    if (section.classList.contains("brand")) {
-      motionItems = section.querySelectorAll(".brand_txt, .brand_left, .button_area");
-    }
-
-    if (section.classList.contains("designer")) {
-      motionItems = section.querySelectorAll(".designer > h2, .designer > ul, .designer .drag");
-    }
-
-    if (section.classList.contains("inspire")) {
-      motionItems = section.querySelectorAll(".inspire > h2, .inspire > p, .inspire > ul");
-    }
-
-    if (section.classList.contains("showroom")) {
-      motionItems = section.querySelectorAll(".showroom_image, .showroom .info");
-    }
-
-    motionItems.forEach(function (item, index) {
+    section.querySelectorAll(itemSelector).forEach((item, index) => {
       item.classList.add("motion_item");
       item.style.transitionDelay = Math.min(index * 0.14, 0.42) + "s";
     });
+    observer.observe(section);
   });
 
-  const motionObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("motion_on");
-      } else {
-        entry.target.classList.remove("motion_on");
-      }
-    });
-  }, {
-    threshold: 0.18
-  });
+  return () => observer.disconnect();
+}
 
-  motionSections.forEach(function (section) {
-    motionObserver.observe(section);
-  });
-
-  /* ================= Philosophy 등장 효과 ================= */
-  const philosophySection = document.querySelector(".philosophy");
+function revealPhilosophy(root, listen) {
+  const philosophySection = root.querySelector(".philosophy");
 
   if (philosophySection) {
     const phItems = philosophySection.querySelectorAll(
@@ -248,8 +234,6 @@ function Boe() {
     );
 
     phItems.forEach(function (item, index) {
-      item.classList.remove("reveal", "show", "left", "right");
-
       item.classList.add("ph_item");
       item.style.transitionDelay = index * 0.14 + "s";
     });
@@ -264,23 +248,23 @@ function Boe() {
       }
     }
 
-    window.addEventListener("scroll", showPhilosophy);
-    window.addEventListener("resize", showPhilosophy);
+    listen(window, "scroll", showPhilosophy);
+    listen(window, "resize", showPhilosophy);
     showPhilosophy();
   }
+}
 
-  /* ================= 5. Curated Space 무한 자동 흐름 + 부드러운 드래그 ================= */
-  const autoTrack = document.querySelector(".autoflow_image");
+function animateCurated(root, listen) {
+  const autoTrack = root.querySelector(".autoflow_image");
 
   if (autoTrack) {
     const originalItems = Array.from(autoTrack.children);
 
-    originalItems.forEach(function (item) {
-      autoTrack.appendChild(item.cloneNode(true));
-    });
-
+    const copies = originalItems.map(cloneSlide);
+    autoTrack.append(...copies);
+    let frameId;
     let autoX = 0;
-    let autoSpeed = 0.35;
+    const autoSpeed = 0.35;
     let isDragging = false;
     let startX = 0;
     let startAutoX = 0;
@@ -291,32 +275,20 @@ function Boe() {
     autoTrack.querySelectorAll("img, a").forEach(function (el) {
       el.draggable = false;
 
-      el.addEventListener("dragstart", function (e) {
+      listen(el, "dragstart", function (e) {
         e.preventDefault();
       });
     });
 
-    autoTrack.style.width = "max-content";
-    autoTrack.style.userSelect = "none";
-    autoTrack.style.cursor = "grab";
-    autoTrack.style.willChange = "transform";
-    autoTrack.style.touchAction = "pan-y";
-
     function getLoopWidth() {
-      return autoTrack.scrollWidth / 2;
+      return copies[0].offsetLeft - originalItems[0].offsetLeft;
     }
 
     function setAutoPosition() {
       const loopWidth = getLoopWidth();
 
-      if (autoX <= -loopWidth) {
-        autoX += loopWidth;
-      }
-
-      if (autoX > 0) {
-        autoX -= loopWidth;
-      }
-
+      if (loopWidth <= 0) return;
+      autoX = ((autoX % loopWidth) - loopWidth) % loopWidth;
       autoTrack.style.transform = `translate3d(${autoX}px, 0, 0)`;
     }
 
@@ -332,12 +304,12 @@ function Boe() {
         setAutoPosition();
       }
 
-      requestAnimationFrame(autoFlow);
+      frameId = requestAnimationFrame(autoFlow);
     }
 
     autoFlow();
 
-    autoTrack.addEventListener("pointerdown", function (e) {
+    listen(autoTrack, "pointerdown", function (e) {
       isDragging = true;
       startX = e.clientX;
       startAutoX = autoX;
@@ -349,7 +321,7 @@ function Boe() {
       autoTrack.setPointerCapture(e.pointerId);
     });
 
-    autoTrack.addEventListener("pointermove", function (e) {
+    listen(autoTrack, "pointermove", function (e) {
       if (!isDragging) return;
 
       const now = performance.now();
@@ -370,148 +342,23 @@ function Boe() {
       autoTrack.style.cursor = "grab";
     }
 
-    autoTrack.addEventListener("pointerup", endAutoDrag);
-    autoTrack.addEventListener("pointercancel", endAutoDrag);
-    autoTrack.addEventListener("pointerleave", function () {
-      if (isDragging) endAutoDrag();
-    });
+    listen(autoTrack, "pointerup", endAutoDrag);
+    listen(autoTrack, "pointercancel", endAutoDrag);
+    listen(autoTrack, "lostpointercapture", endAutoDrag);
+
+    return () => {
+      cancelAnimationFrame(frameId);
+      copies.forEach((item) => item.remove());
+      autoTrack.style.transform = "";
+      endAutoDrag();
+    };
   }
+}
 
-  /* ================= Brand 영역 ================= */
-  const brandLeft = document.querySelector(".brand_left");
-  const tracks = document.querySelectorAll(".image_track");
-  const tabs = document.querySelectorAll(".brand_tab");
-  const prevBtn = document.querySelector(".brand .prev");
-  const nextBtn = document.querySelector(".brand .next");
-
-  let currentBrand = "lasvit";
-  const brandIndex = {};
-
-  if (brandLeft && tracks.length) {
-    const fx = document.createElement("div");
-    fx.className = "brand_fx";
-    brandLeft.appendChild(fx);
-
-    tracks.forEach(function (track) {
-      const brand = track.dataset.brand;
-      brandIndex[brand] = 0;
-      track.style.transition = "transform 0.45s ease";
-
-      if (brand === "lasvit") {
-        track.querySelectorAll(".image_item").forEach(function (item) {
-          const defaultImg = item.querySelector(".default");
-          const hoverImg = item.querySelector(".hover");
-
-          if (!defaultImg || !hoverImg) return;
-
-          defaultImg.style.display = "block";
-          hoverImg.style.display = "none";
-
-          item.addEventListener("mouseenter", function () {
-            defaultImg.style.display = "none";
-            hoverImg.style.display = "block";
-          });
-
-          item.addEventListener("mouseleave", function () {
-            defaultImg.style.display = "block";
-            hoverImg.style.display = "none";
-          });
-        });
-      }
-    });
-
-    function realBrand(name) {
-      if (name === "living") return "desalto";
-      return name;
-    }
-
-    function showBrand(brandName) {
-      currentBrand = realBrand(brandName);
-
-      tracks.forEach(function (track) {
-        const isActive = track.dataset.brand === currentBrand;
-        track.classList.toggle("active", isActive);
-
-        if (isActive) {
-          brandIndex[currentBrand] = 0;
-          track.style.transform = "translateX(0)";
-        }
-      });
-
-      tabs.forEach(function (tab) {
-        tab.classList.toggle("active", realBrand(tab.dataset.brand) === currentBrand);
-      });
-    }
-
-    function moveImage(direction) {
-      const activeTrack = document.querySelector(`.image_track[data-brand="${currentBrand}"]`);
-      if (!activeTrack) return;
-
-      const total = activeTrack.children.length;
-
-      brandIndex[currentBrand] += direction;
-
-      if (brandIndex[currentBrand] < 0) {
-        brandIndex[currentBrand] = total - 1;
-      }
-
-      if (brandIndex[currentBrand] >= total) {
-        brandIndex[currentBrand] = 0;
-      }
-
-      activeTrack.style.transform = `translateX(-${brandIndex[currentBrand] * 100}%)`;
-    }
-
-    tabs.forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        showBrand(tab.dataset.brand);
-      });
-    });
-
-    if (prevBtn) {
-      prevBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        moveImage(-1);
-      });
-    }
-
-    if (nextBtn) {
-      nextBtn.addEventListener("click", function (e) {
-        e.preventDefault();
-        moveImage(1);
-      });
-    }
-
-    brandLeft.addEventListener("mousemove", function (e) {
-      const rect = brandLeft.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-
-      fx.style.setProperty("--x", x + "%");
-      fx.style.setProperty("--y", y + "%");
-
-      fx.className = "brand_fx on";
-
-      if (currentBrand === "lasvit") fx.classList.add("lasvit");
-      if (currentBrand === "glas") fx.classList.add("glas");
-      if (currentBrand === "desalto") fx.classList.add("desalto");
-
-      if (currentBrand === "ofyr" && brandIndex.ofyr === 0) {
-        fx.classList.add("ofyr");
-      }
-    });
-
-    brandLeft.addEventListener("mouseleave", function () {
-      fx.className = "brand_fx";
-    });
-
-    showBrand(currentBrand);
-  }
-
-  /* ================= Designer range + 마우스휠 가로 슬라이드 ================= */
-  const designerSection = document.querySelector(".designer");
-  const designerSlider = document.querySelector(".designer ul");
-  const designerRange = document.querySelector(".designer .drag");
+function scrollDesigners(root, listen) {
+  const designerSection = root.querySelector(".designer");
+  const designerSlider = root.querySelector(".designer ul");
+  const designerRange = root.querySelector(".designer .drag");
 
   if (designerSection && designerSlider && designerRange) {
     let current = 0;
@@ -529,7 +376,7 @@ function Boe() {
       designerRange.value = max > 0 ? (current / max) * 100 : 0;
     }
 
-    designerSlider.addEventListener("wheel", function (e) {
+    listen(designerSlider, "wheel", function (e) {
       const max = getMaxMove();
       if (max <= 0) return;
 
@@ -538,7 +385,7 @@ function Boe() {
       moveDesigner(current + e.deltaY);
     }, { passive: false });
 
-    designerRange.addEventListener("input", function () {
+    listen(designerRange, "input", function () {
       const max = getMaxMove();
       moveDesigner(max * (designerRange.value / 100));
     });
@@ -547,13 +394,14 @@ function Boe() {
       img.draggable = false;
     });
 
-    window.addEventListener("resize", function () {
+    listen(window, "resize", function () {
       moveDesigner(current);
     });
   }
+}
 
-  /* ================= Material 등장 효과 ================= */
-  const materialItems = document.querySelectorAll(
+function revealMaterials(root) {
+  const materialItems = root.querySelectorAll(
     ".desalto_grid > *, .glas_grid > *"
   );
 
@@ -582,24 +430,22 @@ function Boe() {
   materialItems.forEach(function (item) {
     materialObserver.observe(item);
   });
+  return () => materialObserver.disconnect();
+}
 
-  /* ================= Be Inspired 무한 슬라이드 + 클릭 중앙 이동 ================= */
-  const inspire = document.querySelector(".inspire");
-  const inspireTrack = document.querySelector(".inspire ul");
+function slideInspiration(root, listen) {
+  const inspire = root.querySelector(".inspire");
+  const inspireTrack = root.querySelector(".inspire ul");
 
   if (inspire && inspireTrack) {
     const originalItems = Array.from(inspireTrack.children);
     const originalLength = originalItems.length;
 
-    originalItems.forEach(function (item) {
-      inspireTrack.appendChild(item.cloneNode(true));
-    });
-
-    originalItems.slice().reverse().forEach(function (item) {
-      inspireTrack.insertBefore(item.cloneNode(true), inspireTrack.firstChild);
-    });
-
-    let inspireItems = Array.from(inspireTrack.children);
+    const leadingCopies = originalItems.map(cloneSlide);
+    const trailingCopies = originalItems.map(cloneSlide);
+    inspireTrack.prepend(...leadingCopies);
+    inspireTrack.append(...trailingCopies);
+    const inspireItems = [...leadingCopies, ...originalItems, ...trailingCopies];
 
     let currentIndex = originalLength + 2;
     let currentX = 0;
@@ -668,7 +514,7 @@ function Boe() {
       }
     }
 
-    inspireTrack.addEventListener("pointerdown", function (e) {
+    listen(inspireTrack, "pointerdown", function (e) {
       isDragging = true;
       startX = e.clientX;
       startMoveX = currentX;
@@ -679,14 +525,14 @@ function Boe() {
       inspireTrack.setPointerCapture(e.pointerId);
     });
 
-    inspireTrack.addEventListener("pointermove", function (e) {
+    listen(inspireTrack, "pointermove", function (e) {
       if (!isDragging) return;
 
       currentX = startMoveX + (e.clientX - startX);
       inspireTrack.style.transform = `translateX(${currentX}px)`;
     });
 
-    inspireTrack.addEventListener("pointerup", function (e) {
+    listen(inspireTrack, "pointerup", function (e) {
       if (!isDragging) return;
 
       isDragging = false;
@@ -705,26 +551,74 @@ function Boe() {
       moveToIndex(findClosestIndex(), true);
     });
 
-    inspireTrack.addEventListener("transitionend", function () {
-      resetLoop();
+    function cancelDrag() {
+      if (!isDragging) return;
+      isDragging = false;
+      inspireTrack.classList.remove("dragging");
+      moveToIndex(findClosestIndex(), true);
+    }
+
+    listen(inspireTrack, "pointercancel", cancelDrag);
+    listen(inspireTrack, "lostpointercapture", cancelDrag);
+    listen(inspireTrack, "transitionend", function (event) {
+      if (event.target === inspireTrack && event.propertyName === "transform") resetLoop();
     });
 
-    window.addEventListener("load", function () {
+    listen(window, "load", function () {
       moveToIndex(currentIndex, false);
     });
 
-    window.addEventListener("resize", function () {
+    listen(window, "resize", function () {
       moveToIndex(currentIndex, false);
     });
 
     moveToIndex(currentIndex, false);
+
+    return () => {
+      [...leadingCopies, ...trailingCopies].forEach((item) => item.remove());
+      inspireTrack.classList.remove("dragging");
+      inspireTrack.style.transition = "";
+      inspireTrack.style.transform = "";
+    };
   }
+}
+
+function cloneSlide(item) {
+  const copy = item.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  copy.querySelectorAll("a").forEach((link) => { link.tabIndex = -1; });
+  return copy;
+}
+
+function Boe() {
+  const root = React.useRef(null);
+
+  React.useEffect(() => {
+    const controller = new AbortController();
+    const listen = (element, event, handler, options) => {
+      element.addEventListener(event, handler, { ...options, signal: controller.signal });
+    };
+    const cleanups = [
+      watchScrollHeader(root.current, listen),
+      enableSectionScroll(root.current, listen),
+      observeSectionMotion(root.current),
+      revealPhilosophy(root.current, listen),
+      animateCurated(root.current, listen),
+      scrollDesigners(root.current, listen),
+      revealMaterials(root.current),
+      slideInspiration(root.current, listen),
+    ];
+
+    return () => {
+      controller.abort();
+      cleanups.forEach((cleanup) => cleanup?.());
+    };
   }, []);
 
   return (
-    <div>
+    <div ref={root}>
       <Hero />
-      <ScrollHeader />
+      <Header scroll />
       <Philosophy />
       <Curated />
       <Brand />
@@ -737,460 +631,268 @@ function Boe() {
   );
 }
 
-function Hero() {
+function Header({ scroll = false }) {
+  const [searchOpen, setSearchOpen] = React.useState(false);
+  const searchInput = React.useRef(null);
+  const searchId = React.useId();
+  const iconColor = scroll ? "black" : "white";
+
+  React.useEffect(() => {
+    if (searchOpen) searchInput.current.focus();
+  }, [searchOpen]);
+
   return (
-    <>
-      <section className="hero">
-        <div><img src="img/main_hero.jpg" alt="배경이미지" /></div>
-        <h1 className="title">BOE</h1>
-
-        {/* ###상단 고정 내비### */}
-        <header className="top_header">
-          <nav className="top_left_nav">
-            <ul>
-              <li><a href="#">BRAND</a></li>
-              <li><a href="#">DESIGNER</a></li>
-              <li><a href="#">EXHIBITION</a></li>
-            </ul>
-          </nav>
-
-          <h1><a href="index.html"><img src="img/logo_gold.png" alt="로고" /></a></h1>
-
-          <nav className="top_right_nav">
-            <ul>
-              <li><a href="#">PRESS</a></li>
-              <li><a href="#">CONTACT</a></li>
-              <li><a href="#"><img src="img/icon_insta_white.png" alt="SNS 아이콘" /></a></li>
-              <li>
-                <a href="#"><img src="img/icon_search_white.png" alt="검색" /></a>
-                <input type="text" className="search_input" placeholder="search" />
-              </li>
-            </ul>
-          </nav>
-        </header>
-      </section>
-    </>
+    <header className={scroll ? "site_header scroll_header" : "site_header top_header"}>
+      <nav className="left_nav">
+        <ul>
+          {["BRAND", "DESIGNER", "EXHIBITION"].map((label) => (
+            <li key={label}><a href="#">{label}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div className="header_logo"><a href="index.html"><img src="img/logo_gold.png" alt="BOE" /></a></div>
+      <nav className="right_nav">
+        <ul>
+          <li><a href="#">PRESS</a></li>
+          <li><a href="#">CONTACT</a></li>
+          <li><a href="#"><img src={"img/icon_insta_" + iconColor + ".png"} alt="SNS 아이콘" /></a></li>
+          <li>
+            <button type="button" className="search_toggle" aria-label="검색" aria-expanded={searchOpen}
+              aria-controls={searchId} onClick={() => setSearchOpen(!searchOpen)}>
+              <img src={"img/icon_search_" + iconColor + ".png"} alt="" />
+            </button>
+            <input type="search" id={searchId} ref={searchInput} aria-label="검색어" placeholder="search"
+              className={searchOpen ? "search_input open" : "search_input"} tabIndex={searchOpen ? 0 : -1} />
+          </li>
+        </ul>
+      </nav>
+    </header>
   );
 }
 
-function ScrollHeader() {
+function Hero() {
   return (
-    <>
-      <header className="scroll_header">
-        <nav className="scroll_left_nav">
-          <ul>
-            <li><a href="#">BRAND</a></li>
-            <li><a href="#">DESIGNER</a></li>
-            <li><a href="#">EXHIBITION</a></li>
-          </ul>
-        </nav>
-
-        <h1><a href="index.html"><img src="img/logo_gold.png" alt="로고" /></a></h1>
-
-        <nav className="scroll_right_nav">
-          <ul>
-            <li><a href="#">PRESS</a></li>
-            <li><a href="#">CONTACT</a></li>
-            <li><a href="#"><img src="img/icon_insta_black.png" alt="SNS 아이콘" /></a></li>
-            <li>
-              <a href="#"><img src="img/icon_search_black.png" alt="검색" /></a>
-              <input type="text" className="search_input" placeholder="search" />
-            </li>
-          </ul>
-        </nav>
-      </header>
-    </>
+    <section className="hero">
+      <div className="hero_image"><img src="img/main_hero.jpg" alt="배경이미지" /></div>
+      <h1 className="title">BOE</h1>
+      <Header />
+    </section>
   );
 }
 
 function Philosophy() {
   return (
-    <>
-      <section className="philosophy">
-        <video autoPlay muted loop playsInline>
-          <source src="video/philosophy_video.mp4" type="video/mp4" />
-        </video>
-        <div className="Ptxt_main">
-          <h1>Philosophy</h1>
-          <div className="Pdivider"></div>
-          <p>A Quiet Point of View</p>
-        </div>
+    <section className="philosophy">
+      <video autoPlay muted loop playsInline>
+        <source src="video/philosophy_video.mp4" type="video/mp4" />
+      </video>
+      <div className="Ptxt_main">
+        <h1>Philosophy</h1>
+        <div className="Pdivider"></div>
+        <p>A Quiet Point of View</p>
+      </div>
 
-        <div className="Ptxt_sub">
-          <p>
-            We collect forms, materials, and atmospheres that stay with a room. <br />
-            Not just furniture, but the temperature of a room. <br />
-            The room begins where objects learn to stay quiet..
-          </p>
-        </div>
-      </section>
-    </>
+      <div className="Ptxt_sub">
+        <p>
+          We collect forms, materials, and atmospheres that stay with a room. <br />
+          Not just furniture, but the temperature of a room. <br />
+          The room begins where objects learn to stay quiet.
+        </p>
+      </div>
+    </section>
   );
 }
 
 function Curated() {
   return (
-    <>
-      <section className="curated_space">
-        {/* ### 이미지 autoflow ### */}
-        <ul className="autoflow_image">
-          <li><a href="#"><img src="img/space_cur09.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur01.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur03.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur12.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur02.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur04.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur05.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur06.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur07.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur08.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur10.jpg" alt="이미지" /></a></li>
-          <li><a href="#"><img src="img/space_cur11.jpg" alt="이미지" /></a></li>
-        </ul>
+    <section className="curated_space">
+      {/* ### 이미지 autoflow ### */}
+      <ul className="autoflow_image">
+        {curatedImages.map((image) => (
+          <li key={image}><a href="#"><img src={"img/" + image} alt="이미지" /></a></li>
+        ))}
+      </ul>
 
-        {/* ### 이미지 앞 검정 박스 ### */}
-        <div className="front_box">
-          <div className="F_txt">
-            <h2>Curated Spaces</h2>
-            <div className="Fdivider"></div>
-            <p>Forms, lighting, and objects quietly composed for the way you live. Each piece is selected to bring balance, texture, and a quiet sense of presence into the room.</p>
-          </div>
-          <a href="#" className="Cbtn">Sense the Atmosphere</a>
+      {/* ### 이미지 앞 검정 박스 ### */}
+      <div className="front_box">
+        <div className="F_txt">
+          <h2>Curated Spaces</h2>
+          <div className="Fdivider"></div>
+          <p>Forms, lighting, and objects quietly composed for the way you live. Each piece is selected to bring balance, texture, and a quiet sense of presence into the room.</p>
         </div>
-      </section>
-    </>
+        <a href="#" className="Cbtn">Sense the Atmosphere</a>
+      </div>
+    </section>
   );
 }
 
 function Brand() {
+  const [brand, setBrand] = React.useState(0);
+  const [slide, setSlide] = React.useState(0);
+  const [effectVisible, setEffectVisible] = React.useState(false);
+  const effectsLayer = React.useRef(null);
+  const brandId = navBrands[brand][0];
+  const effectClass = effectVisible
+    ? " on" + (brandId !== "ofyr" || slide === 0 ? " " + brandId : "")
+    : "";
+
+  function moveSlide(direction) {
+    const total = brandImages[brand].length;
+    setSlide((index) => (index + direction + total) % total);
+  }
+
+  function moveEffect(event) {
+    const rect = event.currentTarget.getBoundingClientRect();
+    effectsLayer.current.style.setProperty("--x", ((event.clientX - rect.left) / rect.width) * 100 + "%");
+    effectsLayer.current.style.setProperty("--y", ((event.clientY - rect.top) / rect.height) * 100 + "%");
+    setEffectVisible(true);
+  }
+
   return (
-    <>
-      <section className="brand">
-        <div className="brand_txt">
-    <h2>Selected Atmospheres</h2>
-    <p>A few names, chosen for the way they change the room, where light, material, and form settle into a quiet atmosphere.</p>
-  </div>
-        {/* ### 왼쪽 이미지 탭 전체 wrap ### */}
-        <div className="brand_left">
-          {/* LASVIT */}
-          <div className="image_track active" data-brand="lasvit">
-            <div className="image_item">
-              <img className="default" src="img/lasvit_main01.jpg" alt="이미지" />
-              <img className="hover" src="img/lasvit_main01_hover.jpg" alt="이미지" />
+    <section className="brand">
+      <div className="brand_txt">
+        <h2>Selected Atmospheres</h2>
+        <p>A few names, chosen for the way they change the room, where light, material, and form settle into a quiet atmosphere.</p>
+      </div>
+      <div className="brand_left" onMouseMove={moveEffect} onMouseLeave={() => setEffectVisible(false)}>
+        <div key={brandId} className="image_track active" data-brand={brandId}
+          style={{ transform: "translateX(" + (-slide * 100) + "%)" }}>
+          {brandImages[brand].map(([image, hoverImage]) => (
+            <div key={image} className="image_item">
+              <img className="default" src={"img/" + image} alt="이미지" />
+              {hoverImage && <img className="hover" src={"img/" + hoverImage} alt="" />}
             </div>
-
-            <div className="image_item">
-              <img className="default" src="img/lasvit_main02.jpg" alt="이미지" />
-              <img className="hover" src="img/lasvit_main02_hover.jpg" alt="이미지" />
-            </div>
-
-            <div className="image_item">
-              <img className="default" src="img/lasvit_main03.jpg" alt="이미지" />
-              <img className="hover" src="img/lasvit_main03_hover.jpg" alt="이미지" />
-            </div>
-
-            <div className="image_item">
-              <img className="default" src="img/lasvit_main04.jpg" alt="이미지" />
-              <img className="hover" src="img/lasvit_main04_hover.jpg" alt="이미지" />
-            </div>
-          </div>
-
-          {/* GLAS */}
-          <div className="image_track" data-brand="glas">
-            <div className="image_item"><img src="img/glas_main01.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/glas_main02.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/glas_main03.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/glas_main04.png" alt="이미지" /></div>
-            <div className="image_item"><img src="img/glas_main05.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/glas_main06.jpg" alt="이미지" /></div>
-          </div>
-
-          {/* Desalto */}
-          <div className="image_track" data-brand="desalto">
-            <div className="image_item"><img src="img/desalto_main01.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/desalto_main02.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/desalto_main03.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/desalto_main04.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/desalto_main05.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/desalto_main06.jpg" alt="이미지" /></div>
-            <div className="image_item"><img src="img/desalto_main07.jpg" alt="이미지" /></div>
-          </div>
-
-          {/* OFYR */}
-          <div className="image_track" data-brand="ofyr">
-            <div><img src="img/ofyr_main01.jpg" alt="이미지" /></div>
-            <div><img src="img/ofyr_main02.jpg" alt="이미지" /></div>
-            <div><img src="img/ofyr_main03.jpg" alt="이미지" /></div>
-            <div><img src="img/ofyr_main04.jpg" alt="이미지" /></div>
-            <div><img src="img/ofyr_main05.jpg" alt="이미지" /></div>
-            <div><img src="img/ofyr_main06.jpg" alt="이미지" /></div>
-          </div>
-
-          <div className="arrow">
-            <a className="prev"><img src="img/icon_arrow_prev.png" alt="이전" /></a>
-            <a className="next"><img src="img/icon_arrow_next.png" alt="다음" /></a>
-          </div>
+          ))}
         </div>
-
-        {/* ### 오른쪽 버튼 탭 ### */}
-        <ul className="button_area">
-          <li className="brand_tab active" data-brand="lasvit">
-            <p><span>01</span>Lasvit</p>
-            <small>LIGHTS</small>
+        <div className="arrow">
+          <button type="button" className="prev" aria-label="이전 이미지" onClick={() => moveSlide(-1)}>
+            <img src="img/icon_arrow_prev.png" alt="" />
+          </button>
+          <button type="button" className="next" aria-label="다음 이미지" onClick={() => moveSlide(1)}>
+            <img src="img/icon_arrow_next.png" alt="" />
+          </button>
+        </div>
+        <div ref={effectsLayer} className={"brand_fx" + effectClass} aria-hidden="true" />
+      </div>
+      <ul className="button_area">
+        {navBrands.map(([id, name, category], index) => (
+          <li key={id}>
+            <button type="button" className={index === brand ? "brand_tab active" : "brand_tab"}
+              aria-pressed={index === brand} onClick={() => { setBrand(index); setSlide(0); }}>
+              <span className="brand_name"><span>{String(index + 1).padStart(2, "0")}</span>{name}</span>
+              <small>{category}</small>
+            </button>
           </li>
-
-          <li className="brand_tab" data-brand="glas">
-            <p><span>02</span>Glas</p>
-            <small>GLASS</small>
-          </li>
-
-          <li className="brand_tab" data-brand="desalto">
-            <p><span>03</span>Desalto</p>
-            <small>LIVING</small>
-          </li>
-
-          <li className="brand_tab" data-brand="ofyr">
-            <p><span>04</span>OFYR</p>
-            <small>OUTDOOR</small>
-          </li>
-        </ul>
-      </section>
-    </>
+        ))}
+      </ul>
+    </section>
   );
 }
 
 function Designer() {
   return (
-    <>
-      <section className="designer">
-        <h2>Designers</h2>
-        <ul>
-          <li>
-            <div className="designer_card"><img src="img/designer01.jpg" alt="이미지" /></div>
+    <section className="designer">
+      <h2>Designers</h2>
+      <ul>
+        {designers.map(([image, name, brands]) => (
+          <li key={image}>
+            <div className="designer_card"><img src={"img/" + image} alt={name} /></div>
             <div className="hoverbox">
-              <h3>Sergio Bicego</h3>
+              <h3>{name}</h3>
               <p className="hover_txt1">Brand</p>
               <div className="Hdivider"></div>
-              <p className="hover_txt2">Saba Italia</p>
+              {brands.map((brand) => <p key={brand} className="hover_txt2">{brand}</p>)}
               <a href="#" className="Hbtn">View the Piece</a>
             </div>
           </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer02.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>Marc Krusin</h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">Knoll</p>
-              <p className="hover_txt2">Desalto</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer03.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>Ludovica Serafini</h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">Poltrona Frau</p>
-              <p className="hover_txt2">Artemide</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer04.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>Patricia Urquiola </h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">Lissoni Associati</p>
-              <p className="hover_txt2">Glas Italia</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer05.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>967arch</h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">Archiproducts</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer06.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>GIL COSTE</h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">Saba Italia</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer07.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>Lissoni & Partners</h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">Saba Italia</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer08.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>Jaime Hayon</h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">Wittman</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer09.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>Bernhard Müller</h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">More</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer10.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>Bernhard Müller</h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">More</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-
-          <li>
-            <div className="designer_card"><img src="img/designer11.jpg" alt="이미지" /></div>
-            <div className="hoverbox">
-              <h3>Magnus Læssøe </h3>
-              <p className="hover_txt1">Brand</p>
-              <div className="Hdivider"></div>
-              <p className="hover_txt2">Mazo</p>
-              <a href="#" className="Hbtn">View the Piece</a>
-            </div>
-          </li>
-        </ul>
-        <input type="range" min="0" max="100" defaultValue="0" className="drag" />
-      </section>
-    </>
+        ))}
+      </ul>
+      <input type="range" min="0" max="100" defaultValue="0" className="drag" />
+    </section>
   );
 }
 
 function Material() {
   return (
-    <>
-      <section className="material">
-        <h2>Material, Refined</h2>
-        <div className="desalto_wrap">
-          <h2>DESALTO</h2>
-          <div className="desalto_grid">
-            <div className="grid1"><img src="img/material_metal02.jpeg" alt="이미지" /></div>
-            <p className="grid2">Where metal finds its purest voice. The ultimate expression of metal. Refined soul of metal design. In its polished weight and silent tension, the material becomes a language of clarity, depth, and timeless restraint.</p>
-            <p className="grid3"> Desalto&apos;s refined metal craftsmanship gives rise to the Clay Table, a piece of restrained proportion and sculptural refinement. Metal is shaped not only for strength, but for emotion: softened by proportion, sharpened by detail, and elevated through a precise architectural eye.</p>
-            <div className="grid4"><img src="img/material_metal01.jpg" alt="이미지" /></div>
-            <div className="grid5"><img src="img/material_metal03.jpeg" alt="이미지" /></div>
-          </div>
+    <section className="material">
+      <h2>Material, Refined</h2>
+      <div className="desalto_wrap">
+        <h2>DESALTO</h2>
+        <div className="desalto_grid">
+          <div className="grid1"><img src="img/material_metal02.jpeg" alt="이미지" /></div>
+          <p className="grid2">Where metal finds its purest voice. The ultimate expression of metal. Refined soul of metal design. In its polished weight and silent tension, the material becomes a language of clarity, depth, and timeless restraint.</p>
+          <p className="grid3"> Desalto&apos;s refined metal craftsmanship gives rise to the Clay Table, a piece of restrained proportion and sculptural refinement. Metal is shaped not only for strength, but for emotion: softened by proportion, sharpened by detail, and elevated through a precise architectural eye.</p>
+          <div className="grid4"><img src="img/material_metal01.jpg" alt="이미지" /></div>
+          <div className="grid5"><img src="img/material_metal03.jpeg" alt="이미지" /></div>
         </div>
+      </div>
 
-        <div className="glas_wrap">
-          <h2>GLAS</h2>
-          <div className="glas_grid">
-            <p className="grid1">
-              When imagining the Shimmer Collection, one may first think of the transparent finish, with its intuitive brilliance and vivid reflection of light. It responds to every shift of its color, shadow, and light to pass through the piece like a quiet visual rhythm.
-            </p>
-            <div className="grid2"><img src="img/material_glass01.jpg" alt="이미지" /></div>
-            <div className="grid3"><img src="img/material_glass02.jpg" alt="이미지" /></div>
-            <p className="grid4">Yet in high-end spaces that seek true quiet luxury, the opal finish reveals its value by softening direct reflection and diffusing light gently throughout the room.</p>
-          </div>
+      <div className="glas_wrap">
+        <h2>GLAS</h2>
+        <div className="glas_grid">
+          <p className="grid1">
+            When imagining the Shimmer Collection, one may first think of the transparent finish, with its intuitive brilliance and vivid reflection of light. It responds to every shift of its color, shadow, and light to pass through the piece like a quiet visual rhythm.
+          </p>
+          <div className="grid2"><img src="img/material_glass01.jpg" alt="이미지" /></div>
+          <div className="grid3"><img src="img/material_glass02.jpg" alt="이미지" /></div>
+          <p className="grid4">Yet in high-end spaces that seek true quiet luxury, the opal finish reveals its value by softening direct reflection and diffusing light gently throughout the room.</p>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
 
 function Inspire() {
   return (
-    <>
-      <section className="inspire">
-        <h2>Be Inspired</h2>
-        <p>Discover complete interiors shaped by furniture, light, and material.</p>
+    <section className="inspire">
+      <h2>Be Inspired</h2>
+      <p>Discover complete interiors shaped by furniture, light, and material.</p>
 
-        <ul>
-          <li><img src="img/inspired01.jpg" alt="이미지" /></li>
-          <li><img src="img/inspired02.jpg" alt="이미지" /></li>
-          <li className="active"><img src="img/inspired03.jpeg" alt="이미지" /></li>
-          <li><img src="img/inspired04.jpg" alt="이미지" /></li>
-          <li><img src="img/inspired05.jpeg" alt="이미지" /></li>
-          <li><img src="img/inspired06.jpg" alt="이미지" /></li>
-          <li><img src="img/inspired07.png" alt="이미지" /></li>
-          <li><img src="img/inspired08.png" alt="이미지" /></li>
-        </ul>
-      </section>
-    </>
+      <ul>
+        {inspireImages.map((image, index) => (
+          <li key={image} className={index === 2 ? "active" : undefined}>
+            <img src={"img/" + image} alt="이미지" />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
 function Showroom() {
   return (
-    <>
-      <section className="showroom">
-        <div className="showroom_image"><img src="img/showroom.png" alt="이미지" /></div>
-        <h2>BOE_COLLECTION</h2>
-        <div className="info">
-          <h3>With BOE</h3>
-          <address>강남구 논현동 95-16, BOE</address>
-          <p>FREE VALET SERVICE</p>
-          <p>TEL. 02 517 6326</p>
-          <a href="#" className="Ibtn">CONTACT</a>
-        </div>
-      </section>
-    </>
+    <section className="showroom">
+      <div className="showroom_image"><img src="img/showroom.png" alt="이미지" /></div>
+      <h2>BOE_COLLECTION</h2>
+      <div className="info">
+        <h3>With BOE</h3>
+        <address>강남구 논현동 95-16, BOE</address>
+        <p>FREE VALET SERVICE</p>
+        <p>TEL. 02 517 6326</p>
+        <a href="#" className="Ibtn">CONTACT</a>
+      </div>
+    </section>
   );
 }
 
 function Footer() {
   return (
-    <>
-      <footer>
-        <div>
-          <h1><img src="img/logo_white.png" alt="로고" /></h1>
+    <footer>
+      <div>
+        <h1><img src="img/logo_white.png" alt="로고" /></h1>
 
-          <ul>
-            <li>COMPANY 주식회사 보에</li>
-            <li>CEO 이신희</li>
-            <li>사업자등록번호 767-86-01426</li>
-            <li>통신판매신고 제2020-서울강남-02609호</li>
-            <li>ADDRESS 서울시 강남구 논현동 95-15</li>
-            <li><span>이용약관</span><span>개인정보처리방침</span><span>ABOUT</span></li>
-            <li>Copyright ⓒ 2026 bo-e All rights reserved.</li>
-          </ul>
-        </div>
-      </footer>
-    </>
+        <ul>
+          <li>COMPANY 주식회사 보에</li>
+          <li>CEO 이신희</li>
+          <li>사업자등록번호 767-86-01426</li>
+          <li>통신판매신고 제2020-서울강남-02609호</li>
+          <li>ADDRESS 서울시 강남구 논현동 95-15</li>
+          <li><span>이용약관</span><span>개인정보처리방침</span><span>ABOUT</span></li>
+          <li>Copyright ⓒ 2026 bo-e All rights reserved.</li>
+        </ul>
+      </div>
+    </footer>
   );
 }
 
-// 렌더링
-ReactDOM.render(
-  <Boe />,
-  document.getElementById("root")
-);
+ReactDOM.createRoot(document.getElementById("root")).render(<Boe />);

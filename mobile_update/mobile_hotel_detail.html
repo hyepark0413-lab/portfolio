@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World of Hyatt | 호텔 상세</title>
+   <link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/renewal.css">
+<link rel="stylesheet" href="css/mobile_hotel_detail.css">
+<script defer src="js/renewal.js"></script>
+</head>
+
+<body id="top" class="renew-legacy hotel-detail-page">
+
+<!-- 헤더 -->
+  <header class="renew-header">
+  <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="renew-menu" aria-expanded="false"><img src="img/ui-menu.svg" alt="" loading="lazy"></button>
+  <a class="header-home" href="mobile_main.html" aria-label="World of Hyatt 홈"><span class="header-monogram" aria-hidden="true">H</span></a>
+  <a href="mobile_login.html" class="renew-login" aria-label="로그인"><img src="img/ui-person.svg" alt="" loading="lazy"></a>
+</header>
+    
+ <dialog class="renew-menu" id="renew-menu" aria-label="전체 메뉴"></dialog>
+<main class="hotel-detail-content">
+  <nav class="hotel-detail-back" aria-label="호텔 탐색">
+    <a href="mobile_hotel_search.html"><img src="img/ui-left.svg" alt="">호텔 찾기</a>
+  </nav>
+
+  <section class="hotel-detail-hero" id="hotel-intro" aria-labelledby="detail-name">
+    <img class="hotel-detail-photo" id="detail-photo" src="img/park_seoul-property.webp" alt="파크 하얏트 서울" fetchpriority="high">
+    <div class="hotel-detail-heading">
+      <p id="detail-area">서울 · 삼성역</p>
+      <h1 id="detail-name">파크 하얏트 서울</h1>
+      <p id="detail-name-en" lang="en">Park Hyatt Seoul</p>
+      <div class="hotel-detail-actions">
+        <a class="action" id="detail-room" href="mobile_hotel_rooms.html?hotel=park-seoul">객실 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hotel-detail-overview" aria-labelledby="detail-overview-title">
+    <h2 id="detail-overview-title">호텔 소개</h2>
+    <p id="detail-description">삼성역과 코엑스가 가까워 도심 일정 사이에 머물기 좋습니다.</p>
+    <div class="hotel-detail-location">
+      <img src="img/ui-pin.svg" alt="">
+      <div>
+        <h3>주소</h3>
+        <p id="detail-street">강남구 테헤란로 606</p>
+        <p id="detail-locality">서울, 대한민국, 06174</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hotel-detail-related" id="park-content" aria-labelledby="related-title">
+    <h2 id="related-title">다른 파크 하얏트 호텔</h2>
+    <ul>
+      <li><a href="https://www.hyatt.com/park-hyatt/en-US/kulph-park-hyatt-kuala-lumpur">
+        <img src="img/parkhyatt_list1.png" alt="" loading="lazy"><span>파크 하얏트 쿠알라룸푸르</span>
+      </a></li>
+      <li><a href="https://www.hyatt.com/park-hyatt/en-US/jnbph-park-hyatt-johannesburg">
+        <img src="img/parkhyatt_list2.png" alt="" loading="lazy"><span>파크 하얏트 요하네스버그</span>
+      </a></li>
+      <li><a href="https://www.hyatt.com/park-hyatt/en-US/rakph-park-hyatt-marrakech">
+        <img src="img/parkhyatt_list3.png" alt="" loading="lazy"><span>파크 하얏트 마라케시</span>
+      </a></li>
+    </ul>
+    <a href="mobile_hotel_search.html?brand=파크 하얏트" class="text-link">파크 하얏트 호텔 더 보기</a>
+  </section>
+</main>
+<footer class="site-footer"></footer>
+</body>
+
+
+
+</html>

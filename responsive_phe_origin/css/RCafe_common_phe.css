@@ -1,0 +1,388 @@
+@charset "utf-8";
+/* 카페 메뉴 공통 */
+
+/* 카페 메뉴 바로가기 */
+.scroll_categ.pc {display: none;}
+
+/* 카페 메뉴 바로가기 */
+.scroll_categ.mb {
+  width: 100%;
+  margin: 50px 0;
+}
+
+/* 카페 메뉴 바로가기 */
+.scroll_categ.mb ul li:last-child {border: none;}
+
+.scroll_categ.mb ul li a {
+    font-family: "abel";
+    font-size: 1.2rem;
+}
+
+.scroll_categ.mb ul li:last-child::after {content: none;}
+
+/* 카페 메뉴 설명의 공통 글꼴과 정렬 */
+.menu_list:where(.cafe-sections ~ .menu_list) .list_txt {
+  text-align: center;
+  font-family: "Pretendard", serif;
+}
+
+/* 카페 상품 목록 */
+.menu_list {width: 100%;}
+
+.menu_list > div {margin-bottom: 150px;}
+
+.menu_list .small-pic {width:50%}
+
+.menu_list .hidden {display: none;}
+
+.menu_list h2 {
+  font-family: "EB Garamond",serif;
+  font-weight: 600;
+  font-size: 2rem;
+  color: #4A4036;
+  margin: 30px 15px 60px;
+}
+
+/* 카페 상품 설명 */
+.menu_list .list_txt h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* 카페 상품 설명 */
+.menu_list .list_txt small {
+  font-size: 0.85rem;
+  color: #868686;
+}
+
+/* 카페 상품 설명 */
+.menu_list .list_txt .price {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 30px 0;
+}
+
+/* 카페 상품 설명 */
+.menu_list .list_txt p {
+  font-size: 1rem;
+  line-height:1.6;}
+
+/* 카페 상품 설명 */
+.menu_list .list_txt p span {
+  font-size: 0.8rem;
+  color: #7C5D5D;
+  margin-top: 20px;
+}
+
+/* 카페 상품 설명 */
+.menu_list .list_txt span {display: block;}
+
+/* 카페 상품 목록 */
+.menu_list .small-pic li img {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.menu_list .small-pic li.active-thumb img {
+  opacity: 1;
+}
+
+.menu_list .thumb-browser {
+  position: relative;
+  width: 50%;
+}
+
+.menu_list .thumb-browser .small-pic {
+  width: 100%;
+  touch-action: pan-x pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.menu_list .thumb-browser .small-pic li,
+.menu_list .thumb-browser .small-pic img {
+  cursor: grab;
+}
+
+.menu_list .thumb-browser .small-pic.is-dragging,
+.menu_list .thumb-browser .small-pic.is-dragging li,
+.menu_list .thumb-browser .small-pic.is-dragging img {
+  cursor: grabbing;
+}
+
+.menu_list .thumb-browser .small-pic:focus-visible {
+  outline: 1px solid #C8A96A;
+  outline-offset: 5px;
+}
+
+.drag-gesture {
+  position: absolute;
+  width: 20px;
+  height: 24px;
+  z-index: 2;
+  color: #A98549;
+  pointer-events: none;
+}
+
+.drag-gesture svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.drag-gesture.is-at-end {
+  transform: rotate(180deg);
+}
+
+/* 카페 상품 목록 */
+.cafe-sections ~ .menu_list {
+  --cafe-thumb-size: clamp(48px, 14vw, 60px);
+}
+
+.cafe-sections ~ .menu_list .small-pic li {
+  width: var(--cafe-thumb-size);
+}
+
+.cafe-sections ~ .menu_list .small-pic li > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+/* 카페 상품 목록 */
+.menu_list .small-pic li.active-thumb > img {
+  border-radius: 50%;
+  outline: 1px solid #ab8150;
+  outline-offset: -1px;
+}
+
+.menu_list .small-pic li.active-thumb > button::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid #ab8150;
+  border-radius: 50%;
+  pointer-events: none;
+  content: "";
+}
+
+/* 카페 메뉴 바로가기 */
+.scroll_categ.pc.cafe-sections {
+  display: block;
+}
+
+.scroll_categ.cafe-sections ul {
+  display: flex;
+  width: 90%;
+  max-width: 1100px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px clamp(12px, 3vw, 46px);
+  margin: 24px auto;
+  padding: 20px 0;
+}
+
+.scroll_categ.pc.cafe-sections li {
+  width: clamp(90px, 16vw, 152px);
+}
+
+.cafe-sections li > a {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  contain: size;
+  transition: transform .2s;
+}
+
+/* 카페 메뉴 바로가기 */
+.scroll_categ.cafe-sections a > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cafe-sections a:focus-visible {
+  outline: 1px solid #825d30;
+  outline-offset: 5px;
+}
+
+/* 카페 상품 목록 */
+.cafe-sections ~ .menu_list > div {
+  scroll-margin-top: 108px;
+}
+
+/* 카페 상품 설명 */
+.cafe-sections ~ .menu_list .list_txt > small {
+  display: block;
+  margin-top: clamp(6px, .65vw, 12px);
+  line-height: 1.35;
+}
+@media screen and (max-width: 1439px) {
+  /* 카페 상품 목록 */
+  .cafe-sections ~ .menu_list:not(.mochi-list) .pic-wrap {
+      display: grid;
+      width: min(94%, 720px);
+      margin-inline: auto;
+      padding-inline: 0;
+      grid-template-columns: minmax(0, clamp(155px, 40vw, 300px));
+      justify-content: center;
+      align-items: center;
+      column-gap: clamp(10px, 2.4vw, 28px);
+    }
+
+  .cafe-sections ~ .menu_list:not(.mochi-list) .pic-wrap:has(.small-pic) {
+    grid-template-columns: minmax(0, clamp(155px, 40vw, 300px)) minmax(0, var(--cafe-thumb-column, var(--cafe-thumb-size)));
+  }
+
+  .cafe-sections ~ .menu_list:not(.mochi-list) .pic-wrap:has(.small-pic > li:nth-child(3)) {
+    --cafe-thumb-column: calc(var(--cafe-thumb-size) * 1.9);
+  }
+
+  .cafe-sections ~ .menu_list:not(.mochi-list) .pic-wrap:has(.small-pic > li:nth-child(4)) {
+    --cafe-thumb-column: calc(var(--cafe-thumb-size) * 1.78);
+  }
+
+  .cafe-sections ~ .menu_list:not(.mochi-list) .big-pic {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .cafe-sections ~ .menu_list:not(.mochi-list) .big-pic > img {
+    display: block;
+    margin-inline: auto;
+  }
+
+  .cafe-sections ~ .menu_list:not(.mochi-list) .pic-wrap > :is(.small-pic, .thumb-browser) {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .menu_list :is(#origin, #cakecrepe, #meal, #Waffle) .small-pic img {
+    transform: none;
+  }
+
+  .cafe-sections ~ .menu_list h2 {
+    text-align: center;
+  }
+
+  /* 카페 상품 설명 */
+  .cafe-sections ~ .menu_list .list_txt {
+      margin-inline: auto;
+      text-align: center;
+    }
+
+
+/* 1440px 미만 */
+
+  /* 상단 원형 카테고리 */
+  .cho_category.cafe-category li {
+      width: 22%;
+    }
+}
+@media screen and (min-width: 768px) {
+  /* 카페 상품 목록 */
+  .cafe-sections ~ .menu_list {
+      --cafe-thumb-size: clamp(66px, 8vw, 84px);
+    }
+
+  /* 카페 메뉴 바로가기 */
+  .scroll_categ.pc {display: block;}
+
+  .scroll_categ.pc {width: 100%;}
+
+  /* 카페 메뉴 바로가기 */
+  .scroll_categ.mb {display: none;}
+
+  /* 카페 상품 목록 */
+  .menu_list h2 {font-size: 3rem;}
+
+  /* 카페 메뉴 바로가기 */
+  .scroll_categ.pc ul li {
+    width: 22%;
+    height: fit-content;
+  }
+
+  .scroll_categ.pc ul li a img {width: 100%;}
+
+  /* 카페 상품 설명 */
+  .menu_list .list_txt h3 {font-size: 2rem;}
+
+  /* 카페 상품 설명 */
+  .menu_list .list_txt small {font-size: 1.1rem;}
+
+  /* 카페 상품 설명 */
+  .menu_list .list_txt .price {font-size: 1.6rem;}
+
+  /* 카페 메뉴 바로가기 */
+
+  /* 카페 상품 설명 */
+  .menu_list .list_txt p {font-size: 1.1rem;}
+
+  /* 카페 상품 설명 */
+  .menu_list .list_txt p span {font-size: 1rem;}
+}
+@media screen and (min-width: 1440px) {
+  /* 카페 상품 목록 */
+  .cafe-sections ~ .menu_list {
+      --cafe-thumb-size: clamp(74px, 5.5vw, 100px);
+    }
+
+  /* 카페 메뉴 바로가기 */
+  .scroll_categ.pc {display: block;}
+
+  .scroll_categ.mb {display: none;}
+
+  /* 카페 상품 목록 */
+  .menu_list h2 {
+    font-size: 4rem;
+    text-align: center;
+    margin-bottom: 200px;}
+
+  /* 카페 상품 설명 */
+  .menu_list .list_txt h3 {font-size: 2.5rem;}
+
+  .menu_list .list_txt small {font-size: 1.5rem;}
+
+  /* 카페 메뉴 바로가기 */
+  .scroll_categ.pc ul li {width: 10%;}
+
+  /* 카페 상품 설명 */
+  .menu_list .list_txt .price {font-size: 2.2rem;}
+
+  /* 카페 메뉴 바로가기 */
+
+  /* 카페 상품 설명 */
+  .menu_list .list_txt p {font-size: 1.5rem;}
+
+  .menu_list .list_txt p span {font-size: 1.25rem;}
+
+  /* 카페 상품 목록 */
+  .menu_list .content-wrap {
+    width: 90%;
+    margin: 0 auto;
+    display: flex; 
+    gap: 100px;
+    justify-content: space-around;
+    margin-bottom: 300px;
+    align-items: center;}
+}
+@media screen and (min-width: 1440px) and (hover: hover) and (pointer: fine) {
+  .cafe-sections a:hover {
+    transform: translateY(-3px);
+  }
+
+  /* 카페 상품 목록 */
+  .menu_list .small-pic li:hover img {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cafe-sections li > a {
+    transition: none;
+  }
+}

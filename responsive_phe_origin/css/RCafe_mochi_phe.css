@@ -1,0 +1,301 @@
+@charset "utf-8";
+/* 카페 모찌 페이지 */
+
+.mochi-banner > div {
+  aspect-ratio: 1920 / 633;
+  background: linear-gradient(#26170f33, #26170f33), url("../img/cafe-mochi-desktop.jpg") center top / 100% auto;
+}
+
+.mochi-banner .categ_title {
+  font-weight: 400;
+}
+
+.cafe-sections.mochi-sections a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 4px 8px;
+  line-height: 1.15;
+  color: #4a4036;
+  font-family: "Abel", sans-serif;
+  font-size: clamp(.875rem, 1.5vw, 1.2rem);
+  text-align: center;
+}
+
+.mochi-sections a::before {
+  position: absolute;
+  inset: 26% 0 0;
+  border: 1px solid #bfbfbf;
+  border-radius: 12px;
+  content: "";
+}
+
+/* 카페 메뉴 바로가기 */
+.scroll_categ.cafe-sections.mochi-sections a > img {
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 73%;
+  margin-bottom: -8%;
+}
+
+.mochi-store {
+  margin: 20px 5% 44px;
+  color: #605046;
+  text-align: center;
+  font-size: .875rem;
+}
+
+.mochi-list > div {
+  scroll-margin-top: 90px;
+  margin-bottom: clamp(148px, 13vw, 216px);
+}
+
+.mochi-list > div > h2 {
+  margin: 0 5% clamp(56px, 6vw, 100px);
+  text-align: center;
+}
+
+.mochi-list .content-wrap {
+  margin-bottom: 0;
+}
+
+.mochi-list .pic-wrap {
+  margin-bottom: clamp(78px, 10vw, 100px);
+}
+
+.mochi-list .big-pic {
+  height: clamp(175px, 31vw, 294px);
+  align-content: center;
+}
+
+.mochi-list .big-pic img {
+  display: block;
+  width: min(100%, clamp(166px, 28vw, 282px));
+  height: auto;
+  margin-inline: auto;
+  transform: none;
+}
+
+.mochi-item {
+  display: block;
+  width: 100%;
+  background: url("../img/cafe-mochi-menu.jpg") no-repeat;
+}
+
+.mochi-list .small-pic button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.mochi-list .small-pic .mochi-item {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: 1;
+  background-size: var(--thumb-size);
+  background-position: var(--thumb-position);
+  transition: opacity .2s;
+}
+
+.mochi-list .small-pic li:not(.active-thumb) button:not(:focus-visible) .mochi-item {
+  opacity: .68;
+}
+
+/* ===== 767px 이하 ===== */
+@media screen and (max-width: 767px) {
+  /* 카페 메뉴 바로가기 */
+  .scroll_categ.mochi-sections ul {
+    width: 94%;
+    max-width: 342px;
+    column-gap: 12px;
+  }
+
+  .scroll_categ.pc.mochi-sections li {
+    width: calc((100% - 24px) / 3);
+  }
+}
+
+/* ===== 1439px 이하 ===== */
+@media screen and (max-width: 1439px) {
+  .mochi-list .pic-wrap {
+    --main-photo-width: clamp(166px, 28vw, 258px);
+    --thumb-column-width: calc(var(--cafe-thumb-size) * 1.78);
+    display: grid;
+    grid-template-columns: minmax(0, var(--main-photo-width));
+    justify-content: center;
+    width: 94%;
+  }
+
+  .mochi-list .pic-wrap:has(.small-pic) {
+    grid-template-columns: minmax(0, var(--main-photo-width)) minmax(0, var(--thumb-column-width));
+    column-gap: clamp(6px, 1.3vw, 16px);
+  }
+
+  .mochi-list .pic-wrap:has(> .small-pic) {
+    grid-template-columns: minmax(0, var(--main-photo-width)) minmax(0, var(--cafe-thumb-size));
+  }
+
+  .mochi-list .big-pic {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .mochi-list .pic-wrap > :is(.small-pic, .thumb-browser) {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+    min-width: 0;
+  }
+
+}
+
+/* ===== 마우스 호버가 가능한 화면 ===== */
+@media screen and (min-width: 1440px) and (hover: hover) and (pointer: fine) {
+  .mochi-list .small-pic li:not(.active-thumb) button:hover .mochi-item {
+    opacity: 1;
+  }
+}
+
+/* ===== 1440px 이상 (PC) ===== */
+@media screen and (min-width: 1440px) {
+  .mochi-banner {
+    margin-top: var(--pc-header-height);
+  }
+
+  .mochi-banner > div {
+    height: 400px;
+    aspect-ratio: auto;
+  }
+
+  .mochi-list .content-wrap {
+    gap: clamp(120px, 9vw, 176px);
+  }
+
+  .mochi-list .pic-wrap {
+    width: 42%;
+    margin-bottom: 0;
+  }
+
+  /* 카페 상품 설명 */
+  .mochi-list .list_txt {
+    width: 42%;
+  }
+}
+
+.mochi-item[data-item="dark-praline"] {
+  --thumb-size: 441.379% 3889.655%;
+  --thumb-position: 19.293% 23.722%;
+  aspect-ratio: 245 / 204;
+  background-size: 261.224% 2764.706%;
+  background-position: 11.392% 23.326%;
+}
+
+.mochi-item[data-item="white-praline"] {
+  --thumb-size: 441.379% 3889.655%;
+  --thumb-position: 79.293% 23.722%;
+  aspect-ratio: 245 / 204;
+  background-size: 261.224% 2764.706%;
+  background-position: 86.076% 23.326%;
+}
+
+.mochi-item[data-item="matcha-cracking"] {
+  --thumb-size: 441.379% 3889.655%;
+  --thumb-position: 50.000% 35.168%;
+  aspect-ratio: 250 / 196;
+  background-size: 256.000% 2877.551%;
+  background-position: 50.000% 34.993%;
+}
+
+.mochi-item[data-item="dark-strawberry"] {
+  --thumb-size: 463.768% 4086.957%;
+  --thumb-position: 19.323% 45.383%;
+  aspect-ratio: 245 / 204;
+  background-size: 261.224% 2764.706%;
+  background-position: 11.392% 45.254%;
+}
+
+.mochi-item[data-item="dark-banana"] {
+  --thumb-size: 457.143% 4028.571%;
+  --thumb-position: 78.400% 45.309%;
+  aspect-ratio: 245 / 204;
+  background-size: 261.224% 2764.706%;
+  background-position: 86.076% 45.254%;
+}
+
+.mochi-item[data-item="matcha-strawberry"] {
+  --thumb-size: 470.588% 4147.059%;
+  --thumb-position: 19.643% 51.653%;
+  aspect-ratio: 245 / 204;
+  background-size: 261.224% 2764.706%;
+  background-position: 11.392% 51.600%;
+}
+
+.mochi-item[data-item="dubai-strawberry"] {
+  --thumb-size: 444.444% 3916.667%;
+  --thumb-position: 79.032% 51.747%;
+  aspect-ratio: 245 / 204;
+  background-size: 261.224% 2764.706%;
+  background-position: 86.076% 51.600%;
+}
+
+.mochi-item[data-item="white-strawberry"] {
+  --thumb-size: 467.153% 4116.788%;
+  --thumb-position: 19.384% 57.996%;
+  aspect-ratio: 245 / 204;
+  background-size: 261.224% 2764.706%;
+  background-position: 11.392% 57.947%;
+}
+
+.mochi-item[data-item="white-tangerine"] {
+  --thumb-size: 453.901% 4000.000%;
+  --thumb-position: 78.858% 58.001%;
+  aspect-ratio: 245 / 204;
+  background-size: 261.224% 2764.706%;
+  background-position: 86.076% 57.947%;
+}
+
+.mochi-item[data-item="double-gelato-strawberry"] {
+  --thumb-size: 444.444% 3916.667%;
+  --thumb-position: 18.750% 70.651%;
+  aspect-ratio: 260 / 200;
+  background-size: 246.154% 2820.000%;
+  background-position: 10.000% 70.735%;
+}
+
+.mochi-item[data-item="white-gelato-strawberry"] {
+  --thumb-size: 444.444% 3916.667%;
+  --thumb-position: 78.831% 70.651%;
+  aspect-ratio: 260 / 200;
+  background-size: 246.154% 2820.000%;
+  background-position: 88.158% 70.735%;
+}
+
+.mochi-item[data-item="double-gelato"] {
+  --thumb-size: 542.373% 4779.661%;
+  --thumb-position: 30.460% 84.951%;
+  aspect-ratio: 390 / 320;
+  background-size: 164.103% 1762.500%;
+  background-position: 42.000% 87.406%;
+}
+
+.mochi-item[data-item="white-gelato"] {
+  --thumb-size: 542.373% 4779.661%;
+  --thumb-position: 31.226% 93.100%;
+  aspect-ratio: 390 / 320;
+  background-size: 164.103% 1762.500%;
+  background-position: 42.000% 95.771%;
+}

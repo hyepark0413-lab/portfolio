@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>일정 | World of Hyatt</title>
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/renewal.css">
+<script defer src="js/renewal.js"></script>
+</head>
+<body id="top" class="renew-page">
+<header class="renew-header">
+  <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="renew-menu" aria-expanded="false"><img src="img/ui-menu.svg" alt=""></button>
+  <a class="header-home" href="mobile_main.html" aria-label="World of Hyatt 홈"><span class="header-monogram" aria-hidden="true">H</span></a>
+  <a href="mobile_login.html" class="renew-login" aria-label="로그인"><img src="img/ui-person.svg" alt=""></a>
+</header>
+<dialog class="renew-menu" id="renew-menu" aria-label="전체 메뉴"></dialog>
+<main class="renew-content">
+<h1>일정</h1>
+<form id="wellness-form" class="renew-form booking-search-form">
+  <label>프로그램<select name="program" required></select></label>
+  <div class="renew-fields">
+    <label>날짜<input type="date" name="date" required></label>
+    <label>인원<select name="guests" required><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  </div>
+  <button type="submit" class="action">체험 예약</button>
+  <p role="alert" data-form-error></p>
+</form>
+</main>
+<footer class="site-footer"></footer>
+</body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예약 완료 | World of Hyatt</title>
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/renewal.css">
+<script defer src="js/room-catalog.js"></script>
+<script defer src="js/renewal.js"></script>
+<script defer src="js/account-api.js"></script>
+<script defer src="js/reservation-summary.js"></script>
+<script defer src="js/reservation-complete.js"></script>
+</head>
+<body id="top" class="renew-page">
+<header class="renew-header">
+  <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="renew-menu" aria-expanded="false"><img src="img/ui-menu.svg" alt=""></button>
+  <a class="header-home" href="mobile_main.html" aria-label="World of Hyatt 홈"><span class="header-monogram" aria-hidden="true">H</span></a>
+  <a href="mobile_login.html" class="renew-login" aria-label="로그인"><img src="img/ui-person.svg" alt=""></a>
+</header>
+<dialog class="renew-menu" id="renew-menu" aria-label="전체 메뉴"></dialog>
+<main class="renew-content">
+<h1 id="confirmation-title">예약 확인</h1>
+<p id="confirmation-status" role="status"></p><dl id="confirmation" class="stay-summary"></dl><a class="action" href="mobile_mypage_reservations.html">예약 내역</a>
+</main>
+<footer class="site-footer"></footer>
+</body></html>

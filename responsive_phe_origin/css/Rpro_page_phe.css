@@ -1,9 +1,60 @@
 @charset "utf-8";
+/* 상품 상세 페이지 */
 
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abel&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abel&family=Ballet:opsz@16..72&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* 컬렉션 상품 상세 공통 */
+
+:is(.gold-product, .collection-product) .product_title {
+  top: 42px;
+}
+
+:is(.gold-product, .collection-product) .icecream_image {
+  width: 146px;
+  bottom: -78px;
+}
+
+:is(.gold-product, .collection-product) .hoverbox {
+  left: calc(100% + 8px);
+}
+
+.product-cutout .icecream_image > div:nth-child(2) img {
+  display: block;
+  width: 100%;
+}
+@media screen and (min-width: 768px) {
+
+  :is(.gold-product, .collection-product) .product_title {
+      top: 65px;
+    }
+
+  :is(.gold-product, .collection-product) .icecream_image {
+    width: 285px;
+    bottom: -88px;
+  }
+}
+@media screen and (min-width: 1440px) {
+
+  :is(.gold-product, .collection-product) .product_title {
+      top: 35%;
+    }
+
+  :is(.gold-product, .collection-product) .icecream_image {
+    width: min(300px, 40vh);
+    left: 100%;
+    right: auto;
+    bottom: auto;
+    transform: translate(-50%, -50%);
+  }
+
+  :is(.gold-product, .collection-product) .hoverbox {
+    left: 50%;
+  }
+}
 a {text-decoration: none; color: #000 }
+/* 페이지 기본 레이아웃 */
 body {
   font-family: "Cormorant Garamond", "Pretendard";
 }
@@ -65,6 +116,7 @@ button {
   animation: productBgReveal 1.25s cubic-bezier(.25, .72, .28, 1) .08s forwards;
 }
 
+/* 애니메이션 · productBgReveal */
 @keyframes productBgReveal {
   to {
     clip-path: inset(0 0 0 0);
@@ -152,6 +204,7 @@ button {
   animation: productImageIn 1.05s cubic-bezier(.2, .72, .25, 1) .42s forwards;
 }
 
+/* 애니메이션 · productImageIn */
 @keyframes productImageIn {
   from {
     opacity: 0;
@@ -264,12 +317,14 @@ button {
   pointer-events: none;
 }
 
+/* 확대 사진을 열면 JS가 .is-open 붙임 */
 .thumb.is-open {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
 }
 
+/* 페이지 기본 레이아웃 */
 body.gallery-open {
   overflow: hidden;
 }
@@ -418,16 +473,19 @@ body.gallery-open {
   background: #55493d;
 }
 
+/* 페이지 기본 레이아웃 */
 body[data-hero] {
   --hero-mobile: 174px;
   --hero-tablet: 262px;
-  --hero-desktop: 280px;
+  --hero-desktop: 258px;
+  --hero-rise: 22px;
   --hero-aspect: .83;
   --hero-overhang: 87px;
   --hero-tablet-overhang: 92px;
 }
 
 body[data-hero="tall"] {
+  --hero-rise: 8px;
   --hero-mobile: 148px;
   --hero-tablet: 214px;
   --hero-desktop: 236px;
@@ -435,6 +493,7 @@ body[data-hero="tall"] {
 }
 
 body[data-hero="pearl"] {
+  --hero-rise: 5px;
   --hero-mobile: 100px;
   --hero-tablet: 132px;
   --hero-desktop: 157px;
@@ -442,12 +501,29 @@ body[data-hero="pearl"] {
 }
 
 body[data-hero="icecream"] {
+  --hero-rise: 0px;
   --hero-mobile: 155px;
   --hero-tablet: 227px;
   --hero-desktop: 251px;
   --hero-aspect: .63;
 }
 
+body[data-hero="brownie"] {
+  --hero-mobile: 200px;
+  --hero-tablet: 296px;
+  --hero-desktop: 298px;
+  --hero-aspect: 1;
+}
+
+.product-carre[data-hero] {
+  --hero-aspect: .91;
+}
+
+.product-cube[data-hero] {
+  --hero-aspect: 1;
+}
+
+/* 페이지 기본 레이아웃 */
 body[data-hero="butters"] {
   --hero-mobile: 159px;
   --hero-tablet: 225px;
@@ -457,11 +533,14 @@ body[data-hero="butters"] {
 
 body[data-hero="baked"] {
   --hero-mobile: 194px;
-  --hero-tablet: 275px;
-  --hero-desktop: 300px;
+  --hero-tablet: 258px;
+  --hero-desktop: 304px;
+  --hero-rise: 45px;
   --hero-aspect: 1.52;
-  --hero-overhang: 61px;
-  --hero-tablet-overhang: 76px;
+  --hero-overhang: 38px;
+  --hero-tablet-overhang: 47px;
+  --hero-photo-shift: clamp(-25px, -3.5vw, -12px);
+  --hero-photo-edge: calc(var(--hero-photo-shift) - 5%);
 }
 
 body[data-hero] .icecream_image {
@@ -469,34 +548,52 @@ body[data-hero] .icecream_image {
   bottom: calc(-1 * var(--hero-overhang));
 }
 
-@media (min-width: 768px) {
+/* 브라우니 누끼 크기 */
+body[data-hero="brownie"] .icecream_image > div:nth-child(2) img {
+  transform: scale(1.1);
+}
+
+body[data-hero="baked"] .icecream_image > div:nth-child(2) img {
+  transform: translateX(var(--hero-photo-shift)) scale(1.1);
+}
+
+body[data-hero] .icecream_image > div:first-child {
+  top: 12%;
+  left: calc(var(--hero-photo-edge, 0px) - 18px);
+  transform: translateX(-100%);
+}
+
+/* ===== 768px 이상 (태블릿) ===== */
+@media screen and (min-width: 768px) {
+  /* 페이지 기본 레이아웃 */
   body[data-hero] .icecream_image {
     width: min(var(--hero-tablet), var(--hero-stack-space, 100vw));
     bottom: calc(-1 * var(--hero-tablet-overhang));
   }
 }
 
-@media (min-width: 1440px) {
+/* ===== 1440px 이상 (PC) ===== */
+@media screen and (min-width: 1440px) {
+  /* 상품 상세 오른쪽 정보 */
   body[data-hero] .product_right {
     padding-inline-start: max(9%, 172px);
   }
 
+  /* 페이지 기본 레이아웃 */
   body[data-hero] .product_btn {
     top: max(calc(35% + 145px), var(--product-action-top, 0px));
   }
 
   body[data-hero] .icecream_image {
     width: min(var(--hero-desktop), calc(64vh * var(--hero-aspect)), var(--hero-space, 300px));
+    top: calc(50% - var(--hero-rise));
     right: auto;
     bottom: auto;
     transform: translate(-50%, -50%);
   }
 
-  body[data-hero] .icecream_image > div:first-child {
-    top: -38px;
-    left: 50%;
-    transform: translateX(-50%);
-  }
+  /* 키보드로 탐색할 때도 상품 아이콘 표시 */
+  .icecream_image:has(:focus-visible) .hoverbox { opacity: 1; visibility: visible; }
 }
 
 .product_detail .intro_box > div {
@@ -523,6 +620,11 @@ body[data-hero] .icecream_image {
 .gold-product .product_detail .inform .listimg {
   max-width: 520px;
 }
+
+.gold-product .inform .packimg[hidden] {display: none !important;}
+.thumb.single-photo .thumb_prev,
+.thumb.single-photo .thumb_next,
+.thumb.single-photo .thumb_dots {display: none;}
 
 /* 수량 선택과 총 가격 영역 */
 .qty {
@@ -669,12 +771,17 @@ body[data-hero] .icecream_image {
   opacity: 1;
 }
 
+#product-options {
+  scroll-margin-top: 112px;
+}
+
 .nutrition_info {
   padding: 20px 5px;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
 }
+/* 공지사항 */
 .notice,
 .cont_info,
 .review {
@@ -707,6 +814,7 @@ body[data-hero] .icecream_image {
   background: var(--line);
 }
 
+/* 공지사항 */
 .notice {
   padding: 28px 24px 38px;
   text-align: center;
@@ -719,6 +827,7 @@ body[data-hero] .icecream_image {
   margin: 0 0 1.375rem;
   font-size: 0.6875rem;
 }
+/* 공지사항 */
 .notice > div:not(.divider2) {
   padding: 18px 0;
   display: flex;
@@ -944,8 +1053,6 @@ body[data-hero] .icecream_image {
 }
 .intro_box article {
   flex: 1;
-}
-.intro_box article {
   color: #333;
   font: 400 0.9375rem/1.85 "Pretendard", sans-serif;
 }
@@ -959,6 +1066,12 @@ body[data-hero] .icecream_image {
   width: 100%;
   margin: 0 auto 32px;
 }
+.inform h3,
+.inform article {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
 .inform h3,
 .inform small,
 .inform article,
@@ -1008,13 +1121,15 @@ body[data-hero] .icecream_image {
   font-size: 0.875rem;
   line-height: 1.7;
 }
+/* ===== 768px 이상 (태블릿) ===== */
 @media screen and (min-width: 768px) {
 
   .product_top {
     margin-top: 100px;
   }
+  /* 상품 상세 왼쪽 이미지 */
   .product_left {
-    height: 690px;
+    height: 500px;
   }
   .pro_logo {
     top: 28px;
@@ -1069,9 +1184,10 @@ body[data-hero] .icecream_image {
     max-height: 30px;
   }
 
+  /* 상품 상세 오른쪽 정보 */
   .product_right {
     /* 태블릿 좌우 여백은 화면 폭에 비례하도록 10% 유지 */
-    padding: 145px 10% 0;
+    padding: calc(var(--hero-tablet-overhang, 88px) + 30px) 10% 0;
   }
   .product_info {
     max-width: 620px;
@@ -1130,6 +1246,7 @@ body[data-hero] .icecream_image {
   .nutrition_info li {
     font-size: 0.875rem;
   }
+  /* 공지사항 */
   .notice {
     padding: 40px 20px 50px;
   }
@@ -1228,6 +1345,7 @@ body[data-hero] .icecream_image {
 
 }
 
+/* ===== 1440px 이상 (PC) ===== */
 @media screen and (min-width: 1440px) {
 
   .product_top {
@@ -1238,6 +1356,7 @@ body[data-hero] .icecream_image {
     margin-top: 0;
   }
 
+  /* 상품 상세 왼쪽 이미지 */
   .product_left {
     position: sticky;
     top: 0;
@@ -1335,14 +1454,8 @@ body[data-hero] .icecream_image {
     cursor: pointer;
     width: 100px;
   }
-  .icecream_image:hover > div:nth-child(2) img {
-    filter: brightness(.63) drop-shadow(0 17px 16px rgb(43 24 17 / 20%));
-  }
-  .icecream_image:hover .hoverbox {
-    opacity: 1;
-    visibility: visible;
-  }
 
+  /* 상품 상세 오른쪽 정보 */
   .product_right {
     min-height: 100vh;
     /* PC 54% 영역 안에서 설명 폭을 안정적으로 확보하기 위한 비율 여백 */
@@ -1379,6 +1492,7 @@ body[data-hero] .icecream_image {
     border: 1px solid var(--gold);
   }
 
+  /* 공지사항 */
   .nutrition_info,
   .notice,
   .cont_info,
@@ -1497,8 +1611,10 @@ body[data-hero] .icecream_image {
 
 }
 
+/* ===== 모션 감소 설정 ===== */
 @media screen and (prefers-reduced-motion: reduce) {
 
+  /* 상품 상세 왼쪽 이미지 */
   .product_left::before,
   .icecream_image {
     animation: none;
@@ -1510,4 +1626,103 @@ body[data-hero] .icecream_image {
   }
 
 }
+
+
+/* 상품 옵션 아래에서 Cart에 담거나 확인하기 */
+.product_cart { margin-top: 16px; }
+.product_cart_buttons { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px; max-width: 296px; }
+.product_cart_buttons button,
+.product_cart_buttons a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 8px 10px;
+  border: 1px solid var(--dark);
+  font-weight: 500;
+}
+.product_cart_buttons button {
+  background: var(--dark);
+  color: var(--cream);
+}
+.product_cart_buttons button:hover { background: #574136; }
+.product_cart_buttons a { border-color: #a48654; color: var(--dark); gap: 7px; }
+.product_cart_buttons a:hover { background: #f1e8db; }
+.product_cart_result { min-height: 23px; padding-top: 6px; font-size: .875rem; color: var(--dark); }
+.product_cart_result.is-added,
+.product_cart_result.is-error { padding: 5px 9px; margin-top: 6px; width: fit-content; background: #f1e8db; }
+.product_cart_result.is-added::before { content: "✓"; margin-right: 7px; }
+/* 사진에서 장바구니에 담으면 JS가 .cart_photo_added 붙임 */
+.icecream_image.cart_photo_added .hoverbox > div:last-child { visibility: hidden; pointer-events: none; }
+/* 마우스가 상품 이미지 위에 있을 때만 아이콘 표시 */
+/* ===== 마우스 호버가 가능한 화면 ===== */
+@media screen and (min-width: 1440px) and (hover: hover) and (pointer: fine) {
+  .icecream_image:hover > div:nth-child(2) img {
+    filter: brightness(.63) drop-shadow(0 17px 16px rgb(43 24 17 / 20%));
+  }
+  .icecream_image:hover .hoverbox {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* 브라우니 확대 갤러리 */
+body[data-hero="brownie"] .thumb > div img {
+  display: block;
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: contain;
+  background: #eeebe7;
+}
+
+/* 브라우니 상세 설명 여백 */
+body[data-hero="brownie"] .product_detail {
+  padding-top: clamp(64px, 7vw, 100px);
+  padding-bottom: clamp(76px, 9vw, 128px);
+}
+
+body[data-hero="brownie"] .product_detail .intro {
+  margin-bottom: clamp(44px, 6vw, 76px);
+}
+
+body[data-hero="brownie"] .product_detail .intro > p {
+  margin: 14px 0 0;
+}
+
+body[data-hero="brownie"] .product_detail .intro_box {
+  margin-top: clamp(24px, 4vw, 44px);
+}
+
+/* 두 번째 사진에서 제품명과 설명으로 이어지는 간격 */
+body[data-hero="brownie"] .product_detail .inform > img:first-child {
+  display: block;
+  margin-bottom: clamp(20px, 2.5vw, 32px);
+}
+
+body[data-hero="brownie"] .product_detail .inform h3 {margin-top: 0;}
+
+body[data-hero="brownie"] .product_detail .inform article {
+  margin-top: clamp(20px, 2.5vw, 30px);
+  margin-bottom: 0;
+}
+
+/* 브라우니 세트 구성 */
+.brownie-set-contents {
+  width: min(calc(100% - 48px), 34rem);
+  margin: 0 auto clamp(22px, 3vw, 36px);
+  padding-top: 16px;
+  border-top: 1px solid var(--gold);
+  color: #333;
+  font: 400 1rem/1.75 "Pretendard", sans-serif;
+  word-break: keep-all;
+}
+
+.brownie-set-contents h3 {
+  margin: 0 0 5px;
+  color: #422820;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.brownie-set-contents p {margin: 0;}
 

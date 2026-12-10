@@ -1,37 +1,39 @@
 @charset "utf-8";
+/* 메인 페이지 */
 
 @import url('https://fonts.googleapis.com/css2?family=Abel&family=Ballet:opsz@16..72&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abel&family=Ballet:opsz@16..72&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Abel&family=Ballet:opsz@16..72&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Noto+Serif+KR:wght@200..900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
-a {text-decoration: none; color: #000 }
-body {background: #E7E5DD;}
 
-/* #####################################헤더#################################### */
+/* 헤더 */
 
-/* ********************************************************* */
+
 /* 히어로 이미지 */
 .hero_img-mbtb {display: block;}
-.hero_img-pc {display: none;}
-
-.header-pc {display: none;} /*pc헤더 미리숨김*/
-.headertop {display: none;} /*pc 헤더 상단 미리숨김*/
-.gnb {display: none;} /*pc풀메뉴판 미리 숨김*/
+.hero_img-pc {display: none;} /*pc풀메뉴판 미리 숨김*/
 
 .top_header-mbtb {display: block;}
+
 a {text-decoration: none; color: #000}
+
+/* 페이지 기본 레이아웃 */
 body {background: #E7E5DD;}
 
 
 
-/* #####################################헤더#################################### */
 
-/* ********************************************************* */
+
+/* 헤더 */
+
+
 .header-pc {display: none;} /*pc헤더 미리숨김*/
+ /*pc헤더 미리숨김*/
 .headertop {display: none;} /*pc 헤더 상단 미리숨김*/
+ /*pc 헤더 상단 미리숨김*/
 .gnb {display: none;} /*pc풀메뉴판 미리 숨김*/
-/* ********************************************************* */
-/* #####################################메인 히어로#################################### */
+
+/* 메인 히어로 */
 
 /* 배경 이미지 위에 헤더랑 슬로건 올리기 */
 .hero {
@@ -59,7 +61,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* #####################################히어로 상단 헤더#################################### */
+/* 히어로 상단 헤더 */
 
 /* 헤더 상단 고정 */
 .top_header-mbtb {
@@ -96,7 +98,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* #####################################슬로건#################################### */
+/* 슬로건 */
 
 /* 슬로건 파트 */
 .slo {
@@ -152,7 +154,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* #########################스크롤 시 등장 헤더############################ */
+/* 스크롤 시 등장 헤더 */
 
 .scroll_header-mbtb {
   position: fixed;
@@ -199,7 +201,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* #####################################효과 / 인터랙션#################################### */
+/* 효과 / 인터랙션 */
 
 /* 첫 진입 시 이미지 살짝 줌아웃 */
 .hero .hero_img-mbtb img,
@@ -210,6 +212,7 @@ body {background: #E7E5DD;}
   will-change: transform, filter;
 }
 
+/* 애니메이션 · heroZoomOut */
 @keyframes heroZoomOut {
   to {
     transform: scale(1.04);
@@ -241,6 +244,7 @@ body {background: #E7E5DD;}
   will-change: opacity, transform;
 }
 
+/* 메인 첫 화면 */
 .hero.is-leaving .slo {
   opacity: 0;
   transform: translate(-50%, -24px);
@@ -283,6 +287,7 @@ body {background: #E7E5DD;}
   visibility: visible;
 }
 
+/* 애니메이션 · fadeIn */
 @keyframes fadeIn {
   0% {
     opacity: 0;
@@ -302,11 +307,12 @@ body {background: #E7E5DD;}
   transition: transform 0.45s ease;
 }
 
+
 .gift ul li:hover img {
   transform: scale(1.06);
 }
 
-/* #####################ABOUT GODIVA########################## */
+/* ABOUT GODIVA */
 .about {
   width: 100%;
   background: #DED8CC;
@@ -318,7 +324,7 @@ body {background: #E7E5DD;}
   margin: 0 auto;
 }
 
-/* ### 메인 텍스트 ### */
+/* 메인 텍스트 */
 .about_txt {
   width: 90%;
   margin: 0 auto;
@@ -353,7 +359,7 @@ body {background: #E7E5DD;}
   font-family: "Pretendard";
 }
 
-/* ### data ### */
+/* data */
 /* data 전체 */
 .data {
   display: flex;
@@ -381,13 +387,13 @@ body {background: #E7E5DD;}
   width: 90%;
 }
 
-/* ### 지도 이미지 숨김 ### */
+/* 지도 이미지 숨김 */
 .about .map {
   display: none;
 }
 
 
-/* ### 타임라인 ### */
+/* 타임라인 */
 .about .timeline {
   position: relative;
   display: flex;
@@ -425,7 +431,7 @@ body {background: #E7E5DD;}
   background: #7E6A4E;
 }
 
-/* ### 텍스트 ### */
+/* 텍스트 */
 /* 년도 */
 .about .timeline span {
   font-family: "Cormorant Garamond";
@@ -443,15 +449,15 @@ body {background: #E7E5DD;}
 }
 
 
-/* #########################자동슬라이드 배너############################ */
-/* **************숨김/표시***************** */
+/* 자동슬라이드 배너 */
+/* 숨김/표시 */
 .slide_banner .autobanner .banner-mbtb {display: block;}
 .slide_banner .autobanner .banner-pc {display: none;}
-/* ******************************* */
+
 
 .slide_banner {
   width: 100%;
-  height: 560px;
+  aspect-ratio: 912 / 1183;
   overflow: hidden;
   position: relative;
 }
@@ -478,6 +484,15 @@ body {background: #E7E5DD;}
   visibility: visible;
   pointer-events: auto;
   z-index: 1;
+}
+
+.slide_banner .autobanner > div > a {
+  display: block;
+  height: 100%;
+}
+
+#about {
+  scroll-margin-top: 110px;
 }
 
 /* 배너 이미지 */
@@ -562,7 +577,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* #########################시그니처 상품 파트################################ */
+/* 시그니처 상품 파트 */
 .signature {
   width: 100%;
   padding: 30px 10px 50px;
@@ -596,7 +611,7 @@ body {background: #E7E5DD;}
   width: 25px;
 }
 
-/* ###### 셀렉션 파트 ###### */
+/* 셀렉션 파트 */
 .selection {
   margin-top: 20px;
 }
@@ -606,7 +621,7 @@ body {background: #E7E5DD;}
   display: none;
 }
 
-/* ###왼쪽 탭### */
+/* 왼쪽 탭 */
 .selection .tab {
   display: flex;
   justify-content: center;
@@ -614,7 +629,7 @@ body {background: #E7E5DD;}
   font-family: "Cormorant Garamond", "Pretendard";
 }
 
-/* ### 탭 active 효과 ### */
+/* 탭 active 효과 */
 .selection .tab div {
   cursor: pointer;
   position: relative;
@@ -637,7 +652,7 @@ body {background: #E7E5DD;}
   text-align: center;
 }
 
-/* ### 모바일/태블릿 탭 active border ### */
+/* 모바일/태블릿 탭 active border */
 .selection .tab div.active {
   border-top: #6B402B solid 2px;
   border-bottom: #6B402B solid 2px;
@@ -669,7 +684,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* ### 이미지 ### */
+/* 이미지 */
 .image_tab {
   width: 100%;
 }
@@ -695,7 +710,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* ### 하단 텍스트 전체 ### */
+/* 하단 텍스트 전체 */
 .recom_tab {
   width: 90%;
   margin: 0 auto;
@@ -725,7 +740,7 @@ body {background: #E7E5DD;}
   margin-top: 10px;
 }
 
-/* ##### taste range #### */
+/* taste range */
 .taste {
   border-top: 1px solid #E2D4C3;
   border-bottom: 1px solid #E2D4C3;
@@ -762,7 +777,7 @@ body {background: #E7E5DD;}
   background: #6B402B;
 }
 
-/* ### recom_box 영역 ### */
+/* recom_box 영역 */
 .recom_box {
   display: flex;
   justify-content: center;
@@ -801,54 +816,54 @@ body {background: #E7E5DD;}
 }
 
 
-/* ### 가격, 버튼 라인 ### */
+/* 가격, 버튼 라인 */
 
 /* 정렬 */
 .button_line {
-  display: flex;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: auto repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 8px;
   margin-top: 10px;
 }
 
 /* 가격 */
 .button_line p {
-  font-size: 1.5rem;
+  white-space: nowrap;
+  font-size: clamp(1.2rem, 6vw, 1.5rem);
   font-family: "Pretendard";
   font-weight: 600;
-  margin-right: 15px;
 }
 
-
-/* 버튼 공통 style */
-.button_line a {  
+/* 추천 상품 링크 */
+.button_line a {
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 150px;
-  height: 37px;
-  font-family: "Cormorant Garamond";
-  font-size: 1rem;
-  font-weight: 500;
-}
-
-/* view 버튼*/
-.button_line .view {
-  border: #6B402B solid 1px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 1px solid #6B402B;
   color: #6B402B;
+  font-family: "Cormorant Garamond";
+  font-size: clamp(.75rem, 3.7vw, 1rem);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-
-
-/* add cart 버튼 */
-.button_line .cart {
+.button_line .view {
   background: #6B402B;
   color: #FFF8ED;
 }
 
+.button_line .view:hover {background: #533020;}
+.button_line .products:hover {background: rgb(107 64 43 / 8%);}
 
+.button_line a:focus-visible {
+  outline: 2px solid #6B402B;
+  outline-offset: 3px;
+}
 
-
-/* ######################아틀리에 노트############################ */
+/* 아틀리에 노트 */
 .atelier {
   width: 100%;
   
@@ -917,7 +932,7 @@ body {background: #E7E5DD;}
   margin-right: 10px;
 }
 
-/* ###################### GIFT ########################## */
+/* GIFT */
 .gift {
   width: 100%;
   background: #DED8CC;
@@ -1002,9 +1017,10 @@ body {background: #E7E5DD;}
 }
 
 
-/* ##################### STORE ######################## */
+/* STORE */
 .store_back-pc {display: none;}
 
+/* 매장 소개 */
 .store {
   width: 100%;
   position: relative;
@@ -1065,6 +1081,7 @@ body {background: #E7E5DD;}
 
 .store .store_finder input {
   background: rgb(215, 215, 215, 0.3);
+  font-size: 1.125rem;
   border: #726447 solid 1px;
   width: 100%;
   height: 40px;
@@ -1073,11 +1090,15 @@ body {background: #E7E5DD;}
 }
 
 .store .store_finder input::placeholder {
+  font-size: .8333rem;
   color: #B9B9B9;
 }
 
 /* 검색 버튼 */
-.store_finder a {
+.store_finder button {
+  border: 0;
+  cursor: pointer;
+  color: #000;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1089,9 +1110,10 @@ body {background: #E7E5DD;}
   font-weight: 500;
 }
 
-/* ##########################와인 페어링 섹션############################## */
+/* 와인 페어링 섹션 */
 .wine-pc {display: none;}
 
+/* 와인 페어링 */
 .wine {
   width: 100%;
   padding: 20px 20px 60px 20px;
@@ -1159,7 +1181,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* ####################이미지 카테고리 ####################*/
+/* 이미지 카테고리 */
 .categ .wrap {display: none;}
 
 .categ {
@@ -1212,7 +1234,7 @@ body {background: #E7E5DD;}
 
 
 
-/* ##########################브랜드 스토리############################ */
+/* 브랜드 스토리 */
 .brandstory div .pc{display: none;}
 .brandstory div .mb {display: block;}
 .brandstory {
@@ -1265,13 +1287,14 @@ body {background: #E7E5DD;}
   bottom: 90px; left: 50%;
   transform: translateX(-50%);
 }
-@media screen and (min-width:768px) and (max-width:1919px) {
+/* ===== 768~1919px ===== */
+@media screen and (min-width: 768px) and (max-width: 1919px) {
 
-/* #####################################메인 히어로#################################### */
+/* 메인 히어로 */
 
 /* 배경 이미지 위에 헤더랑 슬로건 올리기 */
 
-/* #####################################히어로 상단 헤더#################################### */
+/* 히어로 상단 헤더 */
 
 /* 상단 헤더 로고 */
 .top_header-mbtb h1 {
@@ -1285,7 +1308,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* #####################################슬로건#################################### */
+/* 슬로건 */
 
 /* 슬로건 파트 */
 .slo small {
@@ -1306,7 +1329,7 @@ body {background: #E7E5DD;}
   width: 200px;
 }
 
-/* #########################스크롤 시 등장 헤더############################ */
+/* 스크롤 시 등장 헤더 */
 
 .scroll_header-mbtb .top {
   gap: 20px;
@@ -1318,7 +1341,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* #####################ABOUT GODIVA########################## */
+/* ABOUT GODIVA */
 
 .about .about_wrap {
   display: flex;
@@ -1327,7 +1350,7 @@ body {background: #E7E5DD;}
   align-items: center;
 }
 
-/* ### 메인 텍스트 ### */
+/* 메인 텍스트 */
 .about_txt {
   width: 100%;
 }
@@ -1347,7 +1370,7 @@ body {background: #E7E5DD;}
   font-size: 1.2rem;
 }
 
-/* ### data ### */
+/* data */
 /* data 전체 */
 .data {
   display: flex;
@@ -1369,7 +1392,7 @@ body {background: #E7E5DD;}
   width: 100%;
 }
 
-/* ### 지도 이미지 표시 ### */
+/* 지도 이미지 표시 */
 .about .map {
   display: block;
   width: 40%;
@@ -1379,19 +1402,19 @@ body {background: #E7E5DD;}
   width: 100%;
 }
 
-/* ### 타임라인 ### */
+/* 타임라인 */
 .about .timeline {
   width: 45%;
 }
 
 
-/* ### 텍스트 ### */
+/* 텍스트 */
 /* 년도 */
 .about .timeline span {
   font-size: 2rem;
 }
 
-/* #########################자동슬라이드 배너############################ */
+/* 자동슬라이드 배너 */
 /* 태블릿은 모바일/태블릿용 이미지 사용 */
 .slide_banner .autobanner .banner-mbtb {
   display: block;
@@ -1471,7 +1494,7 @@ body {background: #E7E5DD;}
 
 
 
-/* #########################시그니처 상품 파트################################ */
+/* 시그니처 상품 파트 */
 .signature {
   width: 90%;
   margin: 0 auto;
@@ -1496,18 +1519,18 @@ body {background: #E7E5DD;}
 }
 
 
-/* ###### 셀렉션 파트 ###### */
+/* 셀렉션 파트 */
 .selection {
   margin-top: 30px;
 }
 
-/* ###왼쪽 탭### */
+/* 왼쪽 탭 */
 .selection .tab {
   gap: 10px;
 }
 
 
-/* ### 모바일/태블릿 탭 active border ### */
+/* 모바일/태블릿 탭 active border */
 .selection .tab div.active {
   border-top: #6B402B solid 2px;
   border-bottom: #6B402B solid 2px;
@@ -1532,7 +1555,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* ### 이미지 ### */
+/* 이미지 */
 .image_tab {
   width: 100%;
 }
@@ -1543,7 +1566,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* ### 하단 텍스트 전체 ### */
+/* 하단 텍스트 전체 */
 .recom_tab {
   width: 100%;
 }
@@ -1561,7 +1584,7 @@ body {background: #E7E5DD;}
   font-size: 1.05rem;
 }
 
-/* ##### taste range #### */
+/* taste range */
 
 /* 개별 range */
 .taste div {
@@ -1580,7 +1603,7 @@ body {background: #E7E5DD;}
   height: 7px;
 }
 
-/* ### recom_box 영역 ### */
+/* recom_box 영역 */
 
 /* 개별 박스 */
 .recom_box div {
@@ -1600,31 +1623,15 @@ body {background: #E7E5DD;}
 }
 
 
-/* ### 가격, 버튼 라인 ### */
+/* 가격, 버튼 라인 */
 
 /* 정렬 */
-.button_line {
-  justify-content: space-between;
+.button_line p {font-size: 2rem;}
+.button_line a {
+  min-height: 45px;
 }
 
-/* 가격 */
-.button_line p {
-  font-size: 2rem;
-  margin-right: 25px;
-}
-
-
-/* 버튼 공통 style */
-.button_line a {  
-  width: 230px;
-  height: 45px;
-  font-size: 1rem;
-}
-
-
-
-
-/* ######################아틀리에 노트############################ */
+/* 아틀리에 노트 */
 .atelier .ate_txt {
   padding: 35px 35px 60px 35px;
 }
@@ -1652,7 +1659,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* ###################### GIFT ########################## */
+/* GIFT */
 /* 메인 텍스트 */
 .gift .gift_txt small {
   font-size: 1.5rem;
@@ -1692,8 +1699,9 @@ body {background: #E7E5DD;}
 }
 
 
-/* ##################### STORE ######################## */
+/* STORE */
 .store_back-pc {display: none;}
+/* 매장 소개 */
 .store img {
   aspect-ratio: 1/1;
 }
@@ -1737,15 +1745,16 @@ body {background: #E7E5DD;}
 }
 
 /* 검색 버튼 */
-.store_finder a {
+.store_finder button {
   height: 45px;
   font-size: 1.2rem;
   margin-top: 20px;
 }
 
-/* ##########################와인 페어링 섹션############################## */
+/* 와인 페어링 섹션 */
 .wine-pc {display: none;}
 
+/* 와인 페어링 */
 .wine {
   padding: 60px 30px;
 }
@@ -1783,7 +1792,7 @@ body {background: #E7E5DD;}
 
 
 
-/* ########################이미지카테고리########################### */
+/* 이미지카테고리 */
 .categ div .wrap {display: none;}
 .categ ul li a img {
       width: 95%;
@@ -1793,7 +1802,7 @@ body {background: #E7E5DD;}
       font-size: 3rem;
 }
 
-/* ##########################브랜드 스토리############################ */
+/* 브랜드 스토리 */
 .brandstory img {
       width: 100%; height: 700px;
 }
@@ -1819,7 +1828,8 @@ body {background: #E7E5DD;}
 
 }
 
-@media screen and (min-width:1440px) {
+/* ===== 1440px 이상 (PC) ===== */
+@media screen and (min-width: 1440px) {
 
 
 /* section {
@@ -1832,11 +1842,12 @@ body {background: #E7E5DD;}
 
 .hero_img-mbtb {display: none;}
 .hero_img-pc {display: block;}
+/* 모바일·태블릿 첫 화면 헤더 */
 .top_header-mbtb {display: none;} /*모바일+태블릿 공통 탑 헤더 숨김*/
 
 
 
-/* ###########################히어로############################### */
+/* 히어로 */
 /* 배경 이미지 */
 .hero_img-pc img {
   display: block;
@@ -1844,7 +1855,7 @@ body {background: #E7E5DD;}
   object-fit: cover;
 }
 
-/* #################고정 히어로 헤더################## */
+/* 고정 히어로 헤더 */
 .headertop { 
     position: fixed; 
     top: 0; 
@@ -1933,12 +1944,13 @@ body {background: #E7E5DD;}
 }
 
 
-/* ===== 스크롤 헤더 ===== */
+/* 스크롤 헤더 */
 .headertop.is-hide {
   opacity: 0;
   pointer-events: none;
 }
 
+/* PC 전체 메뉴 */
 .gnb { 
   width: 100%;
   background: transparent;
@@ -1964,48 +1976,10 @@ body {background: #E7E5DD;}
 }
 
 
-.gnb .gnb-list a {
-  color: #fff; 
-  font-weight: 400;
-  font-family: "Cormorant Garamond";
-  font-size: 1.1rem;
-}
 
-/* 풀메뉴- 왼쪽 탭메뉴 */
-.full-leftlist {
-  min-width: 150px; /* 고정 너비 */
-  flex-shrink: 0;   /* 줄어들지 않게 */
-  margin-left: 64px;
-  font-size: 1.1rem;
-  font-family: "Pretendard";
-  font-weight: 300;
-}
+/* 메인 히어로 */
 
-/* 풀메뉴 오른쪽 이미지 메뉴 */
-.product-rightlist {
-  display: flex;
-  justify-content: start; /* space-between → flex-start */
-  align-items: center;
-  margin-left: 32px;
-  gap: 24px;
-  text-align: center;
-  font-family: "abel",serif;
-  flex: 1; /* 나머지 공간 차지 */
-  margin-top: 55px;
-}
-
-
-.product-rightlist li a {
-  width: 150px;
-  height: 128px;
-  display: block;
-}
-
-
-
-/* #####################################메인 히어로#################################### */
-
-/* #####################################슬로건#################################### */
+/* 슬로건 */
 
 /* 슬로건 파트 */
 .slo {
@@ -2050,7 +2024,7 @@ body {background: #E7E5DD;}
   color:#000;
 }
 
-/* #####################ABOUT GODIVA########################## */
+/* ABOUT GODIVA */
 .about {
   width: 100%;
   height: 660px;
@@ -2066,7 +2040,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* ### 텍스트 영역 ### */
+/* 텍스트 영역 */
 .about_txt {
   width: 40%;
   font-family: "Noto Serif KR";
@@ -2101,7 +2075,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* ### 지도 이미지 ### */
+/* 지도 이미지 */
 .about .about_wrap .map {
   width: 15%;
   display: block;
@@ -2112,7 +2086,7 @@ body {background: #E7E5DD;}
   display: block;
 }
 
-/* ### data ### */
+/* data */
 /* data 전체 */
 .data {
   display: flex;
@@ -2140,7 +2114,7 @@ body {background: #E7E5DD;}
   width: 90%;
 }
 
-/* ### 타임라인 ### */
+/* 타임라인 */
 .about .timeline {
   position: relative;
   display: flex;
@@ -2179,7 +2153,7 @@ body {background: #E7E5DD;}
   background: #7E6A4E;
 }
 
-/* ### 텍스트 ### */
+/* 텍스트 */
 /* 년도 */
 .about .timeline span {
   font-family: "Cormorant Garamond";
@@ -2197,11 +2171,11 @@ body {background: #E7E5DD;}
     font-size: 1.05rem;
 }
 
-/* #########################자동슬라이드 배너############################ */
-/* **************숨김/표시***************** */
+/* 자동슬라이드 배너 */
+/* 숨김/표시 */
 .slide_banner .autobanner .banner-mbtb {display: none;}
 .slide_banner .autobanner .banner-pc {display: block;}
-/* ******************************* */
+
 
 .slide_banner {
   height: auto;
@@ -2251,7 +2225,7 @@ body {background: #E7E5DD;}
 
 
 
-/* #########################시그니처 상품 파트################################ */
+/* 시그니처 상품 파트 */
 .signature {
     width: 85%;
     margin: 0 auto;
@@ -2295,7 +2269,7 @@ body {background: #E7E5DD;}
     width: 25px;
   }
 
-  /* ###### 셀렉션 파트 ###### */
+  /* 셀렉션 파트 */
   .selection {
     margin-top: 40px;
     display: flex;
@@ -2304,7 +2278,7 @@ body {background: #E7E5DD;}
     align-items: center;
   }
 
-  /* ###왼쪽 탭### */
+  /* 왼쪽 탭 */
   .selection .tab {
     width: 26%;
     display: flex;
@@ -2396,7 +2370,7 @@ body {background: #E7E5DD;}
     color: #5F5045;
   }
 
-  /* ### 이미지 ### */
+  /* 이미지 */
   .image_tab {
     width: 32%;
   }
@@ -2420,7 +2394,7 @@ body {background: #E7E5DD;}
     object-fit: cover;
   }
 
-  /* ### 오른쪽 텍스트 전체 ### */
+  /* 오른쪽 텍스트 전체 */
   .recom_tab {
     width: 36%;
     margin: 0;
@@ -2450,7 +2424,7 @@ body {background: #E7E5DD;}
     margin-top: 15px;
   }
 
-  /* ##### taste range #### */
+  /* taste range */
   .taste {
     border-top: 1px solid #E2D4C3;
     border-bottom: 1px solid #E2D4C3;
@@ -2484,7 +2458,7 @@ body {background: #E7E5DD;}
     background: #6B402B;
   }
 
-  /* ### recom_box 영역 ### */
+  /* recom_box 영역 */
   .recom_box {
     display: flex;
     justify-content: center;
@@ -2520,56 +2494,20 @@ body {background: #E7E5DD;}
     color: #C8A96A;
   }
 
-  /* ### 가격, 버튼 라인 ### */
+  /* 가격, 버튼 라인 */
   .button_line {
-    display: flex;
-    justify-content: flex-start;
-    gap: 10px;
+    gap: 12px;
     margin-top: 16px;
   }
 
-  .button_line p {
-    font-size: 1.7rem;
-    font-family: "Pretendard";
-    font-weight: 600;
-    margin-right: 8px;
-  }
+  .button_line p {font-size: 1.7rem;}
 
   .button_line a {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 140px;
-    height: 48px;
-    font-family: "Cormorant Garamond";
+    min-height: 48px;
     font-size: 1.1rem;
-    font-weight: 500;
   }
 
-  .button_line .view {
-    border: #6B402B solid 1px;
-    color: #6B402B;
-  }
-
-  .button_line .view:hover {
-    background: rgb(107, 64, 43, 0.7);
-    border: none;
-    color: #FFF8ED;
-  }
-
-  .button_line .cart {
-    background: #6B402B;
-    color: #FFF8ED;
-  }
-
-  .button_line .cart:hover {
-    background: rgb(107, 64, 43, 0.7);
-    color: #FFF8ED;
-  }
-
-
-
-/* ######################아틀리에 노트############################ */
+/* 아틀리에 노트 */
 .atelier {
   /* height: 70vh; */
   display: flex;
@@ -2616,7 +2554,7 @@ body {background: #E7E5DD;}
 
 
 
-/* ###################### GIFT ########################## */
+/* GIFT */
 .gift {
   padding: 100px 0;
 }
@@ -2627,6 +2565,7 @@ body {background: #E7E5DD;}
   align-items: end;
 }
 
+/* 선물 소개 */
 .gift .gift_txt small {
   font-size: 1.5rem;
 }
@@ -2672,7 +2611,7 @@ body {background: #E7E5DD;}
 }
 
 
-/* ##################### STORE ######################## */
+/* STORE */
 .store .store_back-pc {display: block;}
 .store .store_back-mbtb {display: none;}
 
@@ -2742,12 +2681,12 @@ body {background: #E7E5DD;}
 }
 
 /* 검색 버튼 */
-.store_finder a {
+.store_finder button {
   height: 50px;
   margin-top: 20px;
 }
 
-/* ##########################와인 페어링 섹션############################## */
+/* 와인 페어링 섹션 */
 /* 와인 이미지 */
 .wine-pc {display: block;}
 .wine-pc img {
@@ -2757,6 +2696,7 @@ body {background: #E7E5DD;}
   opacity: 55%;
 }
 
+/* 와인 페어링 */
 .wine {
   padding:0;
   display: flex;
@@ -2819,7 +2759,7 @@ body {background: #E7E5DD;}
 
 
 
-/* ####################이미지 카테고리 ####################*/
+/* 이미지 카테고리 */
 .categ {
       /* padding: 10px; */
 }
@@ -2946,7 +2886,7 @@ body {background: #E7E5DD;}
   border: transparent solid 1px;
 }
 
-/* ##########################브랜드스토리 ############################*/
+/* 브랜드스토리 */
 .brandstory div .mb {display: none;}
 .brandstory div .pc {display: block;}
 
@@ -2993,6 +2933,84 @@ body {background: #E7E5DD;}
 
 }
 
+/* 자동 배너 사진과 상품 설명 */
+.slide_banner .campaign-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
 
+.slide_banner .campaign-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
+.slide_banner .campaign-copy {
+  position: absolute;
+  top: 10%;
+  left: 12%;
+  right: 10%;
+  color: #f0dfc7;
+}
+
+.slide_banner .campaign-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #cc9f66;
+  font: 500 .72rem/1.2 "Raleway", sans-serif;
+  letter-spacing: .14em;
+}
+
+.slide_banner .campaign-copy h2 {
+  margin: 0;
+  color: inherit;
+  font: 500 clamp(2rem, 7.3vw, 3.4rem)/1.02 "EB Garamond", serif;
+}
+
+.slide_banner .campaign-rule {
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin: 13px 0;
+  background: #cc9f66;
+}
+
+.slide_banner .campaign-copy p {
+  margin: 0;
+  color: inherit;
+  font: 400 clamp(.73rem, 2.9vw, .92rem)/1.55 "Noto Serif KR", serif;
+  word-break: keep-all;
+}
+
+.slide_banner .autobanner > div > a:focus-visible {
+  outline: 2px solid #cc9f66;
+  outline-offset: -5px;
+}
+
+@media screen and (min-width: 768px) {
+  .slide_banner .campaign-label {font-size: clamp(.9rem, 1.55vw, 1.35rem);}
+  .slide_banner .campaign-copy h2 {font-size: clamp(3.3rem, 7.1vw, 6rem);}
+  .slide_banner .campaign-rule {width: 48px; margin: 20px 0;}
+  .slide_banner .campaign-copy p {font-size: clamp(1rem, 2.05vw, 1.65rem);}
+}
+
+@media screen and (min-width: 1440px) {
+  .slide_banner {aspect-ratio: 1984 / 528;}
+  .slide_banner .campaign-copy {
+    top: 50%;
+    left: 9%;
+    right: 54%;
+    transform: translateY(-50%);
+  }
+  .slide_banner .campaign-label {font-size: clamp(.85rem, 1.25vw, 1.3rem);}
+  .slide_banner .campaign-copy h2 {font-size: clamp(2.9rem, 4.2vw, 5.4rem);}
+  .slide_banner .campaign-rule {margin: 17px 0;}
+  .slide_banner .campaign-copy p {font-size: clamp(.92rem, 1.23vw, 1.4rem);}
+}
+
+@media screen and (max-width: 350px) {
+  .slide_banner .campaign-copy h2 {font-size: 1.75rem;}
+  footer .foot2 p::after {margin-left: 12px;}
+}
 

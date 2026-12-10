@@ -1,0 +1,118 @@
+/* 원본 객실 카드의 크기, 흰색 배경과 파란 버튼 */
+.room-card {
+  width:90%;margin:10px auto 20px;padding-bottom:15px;
+  background:#fff;box-shadow:2px 2px 3px rgba(0,0,0,.2);
+}
+.room-copy {padding:8px 10px 0}
+.room-copy h3 {font-size:1rem;font-weight:600;color:var(--navy);overflow-wrap:anywhere}
+.room-copy .room-facts,.room-features {font-size:.8rem;line-height:1.55;color:#5f5f5f}
+.room-facts:empty {display:none}
+.room-copy summary {padding:8px 0;color:var(--navy);font-size:.8rem;cursor:pointer}
+.room-features {padding-left:16px;margin:0 0 6px}
+.room-features li {list-style:disc}
+.room-copy .room-price {margin:10px 0 0;text-align:right;font-size:.85rem;font-weight:600;color:var(--navy)}
+.room-select {
+  display:flex;align-items:center;justify-content:center;
+  width:95%;min-height:35px;margin:14px auto 0;
+  border:0;background:#0073cf;color:#fff;font-size:16px;text-decoration:none;
+}
+.room-filter {display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:.8rem}
+
+/* 객실마다 독립적으로 좌우 이동하는 사진 */
+.room-gallery {position:relative}
+.room-photos {
+  display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  overscroll-behavior-inline:contain;touch-action:pan-x pan-y pinch-zoom;
+}
+.room-photos img {
+  display:block;flex:0 0 100%;width:100%;aspect-ratio:369 / 231;
+  object-fit:cover;scroll-snap-align:start;-webkit-user-drag:none;
+}
+.room-gallery button {
+  position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;
+  width:44px;height:44px;padding:0;border:0;background:transparent;cursor:pointer;
+}
+.room-gallery button img {width:24px;height:24px}
+.room-prev {left:4px}
+.room-prev img {transform:rotate(180deg)}
+.room-next {right:4px}
+
+/* 날짜와 인원 검색 */
+.room-page #stay-form input[type=date] {display:block;appearance:none}
+.stay-actions {display:grid;grid-template-columns:minmax(68px,1fr) minmax(0,2fr);align-items:end;gap:9px}
+.room-page #stay-form .stay-actions > button {min-height:36px;height:36px;padding-block:0}
+
+/* 객실 분류 바로가기와 그룹 제목 */
+#room-note:empty {display:none}
+#room-groups {
+  display:flex;overflow-x:auto;scrollbar-width:none;
+  margin:16px auto 28px;width:100%;
+}
+#room-groups a {
+  position:relative;display:flex;align-items:center;justify-content:center;
+  flex:1 0 auto;min-height:44px;padding:4px 5px;white-space:nowrap;
+  color:#82603f;font-size:clamp(.7rem,3vw,.82rem);font-weight:600;text-align:center;text-decoration:none;
+}
+#room-groups a:not([hidden]) ~ a:not([hidden])::before {
+  content:"";position:absolute;left:0;top:32%;bottom:32%;border-left:1px solid #cbbba6;pointer-events:none;
+}
+.room-group {margin:24px 0 48px;scroll-margin-top:68px}
+.room-group > h2 {
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  width:90%;margin:0 auto 14px;padding-bottom:4px;border-bottom:1px solid #cbbba6;
+  font-size:1.18rem;font-weight:700;
+}
+.room-group > h2 small {font-size:.73rem;color:var(--brown);white-space:nowrap}
+.room-group-title {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.room-group-toggle {
+  display:grid;place-items:center;flex:0 0 44px;min-height:44px;
+  padding:0;border:0;background:transparent;cursor:pointer;
+}
+.room-group-toggle img {width:18px;height:18px}
+.room-group-toggle[aria-expanded="true"] img {transform:rotate(180deg)}
+
+/* 예약 입력과 확인 내용을 같은 너비로 정렬 */
+.reservation-page {width:min(90%,420px);margin-inline:auto;padding-inline:0}
+.reservation-stay {background:var(--cream)}
+.reservation-stay img {width:100%;aspect-ratio:369 / 231;object-fit:cover}
+.reservation-stay img:not([hidden]) {display:block}
+.reservation-room {padding:12px 14px 6px}
+.reservation-room h2 {margin:0;font-size:1.3rem;line-height:1.35}
+.reservation-room p {margin:4px 0 0;color:#65523d;font-size:.94rem;font-weight:600}
+.reservation-stay #reservation-summary {grid-template-columns:minmax(0,1fr);gap:3px;margin:0;padding:0 14px 12px;color:#655e56;font-size:.85rem}
+.reservation-stay #reservation-summary dt {display:none}
+.reservation-page .stay-summary dd {min-width:0;overflow-wrap:anywhere}
+.reservation-price {margin-top:22px;padding:12px 14px;background:var(--cream);border-block:1px solid #d9cfc0}
+.reservation-price h2 {margin:0 0 8px;font-size:1rem}
+.reservation-price .stay-summary {grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:0;font-size:.88rem}
+.reservation-price dd {text-align:right;font-variant-numeric:tabular-nums}
+.reservation-price .stay-summary :is(dt,dd):nth-last-child(-n+2) {
+  padding-top:8px;border-top:1px solid #d9cfc0;color:var(--navy);font-weight:700;
+}
+.reservation-page #reserve-form {width:100%;margin:22px auto 12px;padding:0;background:transparent;border:0}
+.reservation-page #reserve-form[hidden] {display:none}
+.reservation-page fieldset {display:grid;gap:10px;min-width:0;margin:0;padding:0;border:0}
+.reservation-page fieldset + fieldset {margin-top:16px}
+.reservation-page legend {margin-bottom:6px;padding:0;font-size:1.2rem;font-weight:700}
+.reservation-page #reserve-form label {color:inherit;font-size:.9rem;font-weight:400}
+.reservation-page .reserve-required {margin:0;text-align:right;font-size:.75rem}
+.reservation-page .reserve-label {margin:0;font-size:.9rem}
+.reserve-required span,.reserve-label span,.reserve-mark {color:#ad3030}
+.reserve-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.reserve-options {display:flex;flex-wrap:wrap;gap:6px 14px}
+.reservation-page #reserve-form .reserve-options label {display:flex;align-items:center;gap:5px;min-height:32px;font-size:.85rem}
+.reservation-page #reserve-form :is(input:not([type=checkbox]),select,textarea) {
+  width:100%;min-width:0;min-height:32px;padding:4px 8px;border:0;border-radius:2px;background-color:#d9d9d9;
+}
+.reservation-page #reserve-form select:not([multiple]) {padding-right:30px}
+.reservation-page #reserve-form input::placeholder {font-size:.8rem}
+.reservation-page textarea {font:inherit;color:var(--ink)}
+.reservation-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:min(100%,320px);margin:22px auto 0}
+.reservation-page #reserve-form .action,.reservation-actions a {
+  display:flex;align-items:center;justify-content:center;min-height:42px;
+  padding:6px;border:0;border-radius:0;background:#0073cf;color:#fff;font:inherit;text-decoration:none;
+}
+.reservation-actions #back-to-rooms {background:#d1cfcc;color:#393735}
+
+.room-photos[tabindex] {cursor:grab;user-select:none}
+.room-photos.is-dragging {cursor:grabbing;scroll-snap-type:none}

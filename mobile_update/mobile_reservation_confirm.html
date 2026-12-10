@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>예약 확인 | World of Hyatt</title>
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/renewal.css">
+<link rel="stylesheet" href="css/room.css">
+<script defer src="js/room-catalog.js"></script>
+<script defer src="js/renewal.js"></script>
+<script defer src="js/account-api.js"></script>
+<script defer src="js/reservation-confirm.js"></script>
+</head>
+<body id="top" class="renew-page">
+<header class="renew-header">
+  <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="renew-menu" aria-expanded="false"><img src="img/ui-menu.svg" alt=""></button>
+  <a class="header-home" href="mobile_main.html" aria-label="World of Hyatt 홈"><span class="header-monogram" aria-hidden="true">H</span></a>
+  <a href="mobile_login.html" class="renew-login" aria-label="로그인"><img src="img/ui-person.svg" alt=""></a>
+</header>
+<dialog class="renew-menu" id="renew-menu" aria-label="전체 메뉴"></dialog>
+<main class="renew-content reservation-page">
+<p>표시 요금은 참고용입니다. 실제 요금은 호텔 공식 사이트에서 확인해 주세요.</p>
+<section class="reservation-stay" aria-label="선택한 객실">
+  <img id="reservation-photo" alt="" hidden>
+  <div class="reservation-room" id="reservation-room" hidden>
+    <h2 id="reservation-hotel"></h2>
+    <p id="reservation-room-name"></p>
+  </div>
+  <dl id="reservation-summary" class="stay-summary"></dl>
+</section>
+<section class="reservation-price" id="reservation-price" hidden>
+  <h2>가격 상세정보</h2>
+  <dl class="stay-summary" id="reservation-cost"></dl>
+</section>
+<form id="reserve-form" method="post" class="renew-form userbox">
+  <fieldset>
+    <legend>예약 고객 정보</legend>
+    <p class="reserve-required"><span>*</span> 필수 입력 항목</p>
+    <p class="reserve-label"><span>*</span> 성명</p>
+    <div class="reserve-pair">
+      <input name="familyName" aria-label="성" placeholder="성" autocomplete="family-name" required>
+      <input name="givenName" aria-label="이름" placeholder="이름" autocomplete="given-name" required>
+    </div>
+    <p class="reserve-label">성명(영문)</p>
+    <div class="reserve-pair">
+      <input name="englishFamilyName" aria-label="영문 성" placeholder="Family name">
+      <input name="englishGivenName" aria-label="영문 이름" placeholder="First name">
+    </div>
+    <p class="reserve-label"><span>*</span> 연락처</p>
+    <div class="reserve-pair reserve-phone">
+      <select aria-label="국가번호" name="dialCode" autocomplete="tel-country-code"><option value="+82">82(대한민국)</option><option value="+81">81(일본)</option><option value="+1">1(미국·캐나다)</option><option value="+86">86(중국)</option><option value="+44">44(영국)</option><option value="">직접 입력</option></select>
+      <input type="tel" name="phone" aria-label="전화번호" placeholder="01012345678" autocomplete="tel-national" required>
+    </div>
+    <label><span><span class="reserve-mark">*</span> 이메일</span><input type="email" name="email" autocomplete="email" placeholder="hyatt@naver.com" required></label>
+  </fieldset>
+  <fieldset>
+    <legend>주소</legend>
+    <label>국가/지역<select name="country" autocomplete="country-name"><option value="">선택</option><option>대한민국</option><option>일본</option><option>미국</option><option>중국</option><option>영국</option><option>기타</option></select></label>
+    <label>도시<input name="city" autocomplete="address-level2" placeholder="서울"></label>
+    <label>우편번호<input name="postalCode" autocomplete="postal-code"></label>
+    <label>주소<input name="address" autocomplete="address-line1"></label>
+    <label>아파트, 스위트, 위치 등<input name="addressDetail" autocomplete="address-line2"></label>
+  </fieldset>
+  <fieldset>
+    <legend>특별 요청</legend>
+    <p class="reserve-label">추가침대</p>
+    <div class="reserve-options">
+      <label><input type="checkbox" name="extraBed" value="간이 침대">간이 침대</label>
+      <label><input type="checkbox" name="crib" value="유아용 침대">유아용 침대</label>
+    </div>
+    <p class="reserve-label">체크인/체크아웃</p>
+    <div class="reserve-options">
+      <label><input type="checkbox" name="earlyCheckin" value="얼리 체크인">얼리 체크인</label>
+      <label><input type="checkbox" name="lateCheckout" value="레이트 체크아웃">레이트 체크아웃</label>
+    </div>
+    <p class="reserve-label">접근성 시설</p>
+    <div class="reserve-options">
+      <label><input type="checkbox" name="visionAid" value="시각 보조기기">시각 보조기기</label>
+      <label><input type="checkbox" name="hearingAid" value="청각 보조기기">청각 보조기기</label>
+      <label><input type="checkbox" name="nearLift" value="엘리베이터 근처 객실">엘리베이터 근처 객실</label>
+    </div>
+    <label>추가 요청사항<textarea name="requestDetail" rows="3"></textarea></label>
+  </fieldset>
+  <fieldset>
+    <legend>여행사와 여행 플래너</legend>
+    <label>고객의 하얏트 월드 번호<input name="memberNumber"></label>
+    <label>여행사 ID<input name="plannerNumber"></label>
+    <label>여행사 하얏트 월드 번호<input name="agencyNumber"></label>
+  </fieldset>
+  <fieldset>
+    <legend>예약 정보 확인</legend>
+    <label class="check-line"><input type="checkbox" name="confirmed" value="1" required> 객실 및 투숙객 정보를 확인했습니다.</label>
+  </fieldset>
+  <div class="reservation-actions">
+    <a id="back-to-rooms" href="mobile_hotel_rooms.html">돌아가기</a>
+    <button type="submit" class="action" disabled>예약하기</button>
+  </div>
+  <p role="alert" data-form-error></p>
+</form>
+<a id="reservation-recover" class="text-link" href="mobile_hotel_rooms.html" hidden>돌아가기</a>
+</main>
+<footer class="site-footer"></footer>
+</body></html>

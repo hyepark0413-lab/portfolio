@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>객실 비교 | World of Hyatt</title>
+<link rel="stylesheet" href="css/reset.css">
+<link rel="stylesheet" href="css/renewal.css">
+<link rel="stylesheet" href="css/room.css">
+<script defer src="js/room-catalog.js"></script>
+<script defer src="js/renewal.js"></script>
+</head>
+<body id="top" class="renew-page">
+<header class="renew-header">
+  <button type="button" class="menu-toggle" aria-label="메뉴 열기" aria-controls="renew-menu" aria-expanded="false"><img src="img/ui-menu.svg" alt=""></button>
+  <a class="header-home" href="mobile_main.html" aria-label="World of Hyatt 홈"><span class="header-monogram" aria-hidden="true">H</span></a>
+  <a href="mobile_login.html" class="renew-login" aria-label="로그인"><img src="img/ui-person.svg" alt=""></a>
+</header>
+<dialog class="renew-menu" id="renew-menu" aria-label="전체 메뉴"></dialog>
+<main class="renew-content room-page">
+<h1>객실 비교</h1>
+<p id="room-hotel"></p>
+<form id="stay-form" class="renew-form booking-search-form" action="mobile_hotel_rooms.html">
+  <input type="hidden" name="hotel">
+  <div class="renew-fields">
+    <label>체크인<input type="date" name="arrival" required></label>
+    <label>체크아웃<input type="date" name="departure" required></label>
+  </div>
+  <div class="stay-actions">
+    <label>인원<select name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+    <button type="submit" class="action">객실 보기</button>
+  </div>
+</form>
+<p id="room-note" role="status"></p>
+<label class="room-filter" hidden><input type="checkbox" id="accessible-rooms"> 접근 가능한 객실만</label>
+<nav id="room-groups" aria-label="객실 분류" hidden></nav>
+<div id="rooms"></div>
+
+<template id="room-row">
+  <li class="room-card">
+    <div class="room-gallery" hidden>
+      <div class="room-photos" aria-label="객실 사진"></div>
+      <button type="button" class="room-prev" aria-label="이전 객실 사진" hidden><img src="img/brand-chevron.svg" alt=""></button>
+      <button type="button" class="room-next" aria-label="다음 객실 사진" hidden><img src="img/brand-chevron.svg" alt=""></button>
+    </div>
+    <div class="room-copy">
+      <h3></h3>
+      <p class="room-facts"></p>
+      <details><summary>객실 상세</summary><ul class="room-features"></ul></details>
+      <p class="room-price"></p>
+    </div>
+    <a class="room-select" hidden>객실 선택</a>
+  </li>
+</template>
+</main>
+<footer class="site-footer"></footer>
+</body></html>

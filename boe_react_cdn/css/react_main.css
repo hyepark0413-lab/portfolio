@@ -16,15 +16,7 @@ body {
 }
 
 /* 배경이미지 */
-.hero div { 
-  width: 100%;
-}
 
-.hero div img {
-  width: 100%;
-  object-fit: cover;
-  display: block;
-}
 
 /* 배경 타이틀 */
 .hero .title {
@@ -37,54 +29,54 @@ body {
   font-weight: 150;
 }
 
-/* ### 상단 내비게이션 ### */
-.top_header {
+/* 헤더 공통 */
+.site_header {
   width: 100%;
   display: flex;
   justify-content: space-around;
   align-items: center;
+}
+
+.top_header {
   position: absolute;
   top: 20px;
 }
 
-/* 로고 */
-.top_header h1 { 
-  width: 100px;
-}
-.top_header h1 img {
+.header_logo { width: 100px; }
+
+.hero_image img,
+.header_logo img {
   width: 100%;
   object-fit: cover;
   display: block;
 }
 
-/* 메뉴 텍스트 */
-.top_header ul li a {
+.site_header nav a {
   font-size: 1.3rem;
-  font-family: "Cormorant Garamond";
+  font-family: "Cormorant Garamond", serif;
   font-weight: 300;
-  color: #fff;
 }
 
-/* 왼쪽 내비 */
-.top_left_nav ul { 
+.top_header nav a { color: #fff; }
+
+.site_header nav ul {
   width: 100%;
   display: flex;
   gap: 100px;
 }
 
-/* 오른쪽 내비 */
-.top_right_nav ul {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 100px;
-}
+.right_nav ul { align-items: center; }
 
-/* 아이콘 */
-
-.top_right_nav ul li img {
+.right_nav img {
   width: 25px;
   vertical-align: middle;
+}
+
+.search_toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
 }
 
 /* 검색창 */
@@ -101,12 +93,12 @@ body {
   letter-spacing: 1px;
 
   overflow: hidden;
-  outline: none;
+  visibility: hidden;
   transition: width 0.35s ease, opacity 0.35s ease, padding-left 0.35s ease;
 }
 
 .search_input::placeholder {
-  color: #b9b9b9;;
+  color: #b9b9b9;
 }
 
 .scroll_header .search_input {
@@ -119,6 +111,7 @@ body {
 
 /* JS가 open 클래스 붙이면 열림 */
 .search_input.open {
+  visibility: visible;
   width: 170px;
   opacity: 1;
   padding-left: 10px;
@@ -126,10 +119,7 @@ body {
 
 /* ################# 스크롤 시 등장 내비게이션 ################### */
 .scroll_header {
-  width: 100%; height: fit-content;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
+  height: fit-content;
 
   background: rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(7px);
@@ -140,8 +130,9 @@ body {
   opacity: 0;
   transform: translateY(-100%);
   pointer-events: none;
+  visibility: hidden;
 
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0s linear 0.45s;
 }
 
 /* hero 벗어나면 JS가 show 클래스 붙임 */
@@ -149,48 +140,9 @@ body {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;
+  visibility: visible;
+  transition-delay: 0s;
 }
-
-/* 로고 */
-.scroll_header h1 { 
-  width: 100px;
-}
-.scroll_header h1 img {
-  width: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* 메뉴 텍스트 */
-.scroll_header ul li a {
-  font-size: 1.3rem;
-  font-family: "Cormorant Garamond";
-  font-weight: 300;
-  color: #000;
-}
-
-/* 왼쪽 내비 */
-.scroll_left_nav ul { 
-  width: 100%;
-  display: flex;
-  gap: 100px;
-}
-
-/* 오른쪽 내비 */
-.scroll_right_nav ul {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 100px;
-}
-
-/* 아이콘 */
-
-.scroll_right_nav ul li img {
-  width: 25px;
-  vertical-align: middle;
-}
-
 
 /* ################### Philosophy #################### */
 
@@ -219,7 +171,7 @@ body {
 .philosophy {
   position: relative;
   width: 100%;
- 
+
   overflow: hidden;
 
   text-align: center;
@@ -280,17 +232,22 @@ body {
 }
 
 /* ################# Curated space################# */
-.curated_space { 
+.curated_space {
+  overflow: hidden;
   width: 100%;
   padding: 270px 0 150px;
   position: relative;
 }
 
 .autoflow_image {
-  width: 100%;
+  position: relative;
+  width: max-content;
   display: flex;
   gap: 20px;
-  overflow: hidden;
+  user-select: none;
+  cursor: grab;
+  will-change: transform;
+  touch-action: pan-y;
 }
 
 .autoflow_image li a {
@@ -339,7 +296,7 @@ body {
   margin: 20px auto;
 }
 
-.F_txt p { 
+.F_txt p {
   line-height: 2.5;
   font-size: 1.3rem;
   font-weight: 200;
@@ -371,7 +328,7 @@ body {
 }
 
 /* ####################### Brand image track ######################### */
-.brand { 
+.brand {
   width: 100%;
   display: flex;
   align-items: center;
@@ -440,7 +397,9 @@ body {
 }
 
 /* 이미지 */
-.image_track > div img {
+.image_track > div img,
+.desalto_grid > div img,
+.glas_grid > div img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -448,14 +407,21 @@ body {
 }
 
 /* Lasvit hover 이미지는 처음에 숨김 */
-.image_track[data-brand="lasvit"] .hover {
+.image_track[data-brand="lasvit"] .hover,
+.image_track[data-brand="lasvit"] .image_item:hover .default {
   display: none;
 }
 
+.image_track[data-brand="lasvit"] .image_item:hover .hover {
+  display: block;
+}
+
 /* 화살표 */
-.brand .brand_left .arrow a {
+.brand .brand_left .arrow button {
   width: 30px;
   height: 30px;
+  padding: 0;
+  border: 0;
   background: none;
   display: block;
   position: absolute;
@@ -464,7 +430,7 @@ body {
   cursor: pointer;
 }
 
-.brand .brand_left .arrow a img {
+.brand .brand_left .arrow button img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -487,11 +453,14 @@ body {
 
 /* 개별 탭 */
 .button_area .brand_tab {
-  /* background: #282828; */
+  display: block;
+  background: transparent;
+  border: 0;
+  text-align: left;
   width: 100%;
   height: 155px;
   border-bottom: #434343 solid 1px;
-  padding: 25px 0 0 25px;
+  padding: 0 0 0 25px;
   position: relative;
   cursor: pointer;
   transition: background 0.35s ease;
@@ -501,19 +470,22 @@ body {
   background: #3A352B;
 }
 
-.button_area .brand_tab:last-child {
+.button_area li:last-child .brand_tab {
   border-bottom: none;
 }
 
 /* 탭-브랜드 이름 */
-.brand .brand_tab p {
+.brand .brand_name {
+  position: absolute;
+  top: 25px;
+  left: 25px;
   font-size: 2.5rem;
   font-family: "Cormorant Garamond";
   color: #fff;
 }
 
 /* 탭-번호 */
-.brand .brand_tab p span {
+.brand .brand_name span {
   color: #D1B886;
   display: inline-block;
   margin-right: 15px;
@@ -566,11 +538,11 @@ body {
       rgba(255,120,180,0.06),
       rgba(120,210,255,0.03),
       rgba(255,245,160,0.03),
-     
+
 
       transparent 10%
     );
- 
+
 }
 
 /* Desalto 금속 하이라이트 - 약하게 */
@@ -645,7 +617,7 @@ body {
 }
 
 /* 디자이너 카드 이미지 */
-.designer ul .designer_card img { 
+.designer ul .designer_card img {
   width: 100%;
   display: block;
 }
@@ -791,7 +763,6 @@ body {
 
 
 /* #################### Material Refined ####################### */
-/* philosophy+material 공통 */
 
 /* ################ scroll reveal effect ################ */
 .reveal {
@@ -826,7 +797,7 @@ body {
   font-weight: 200;
   margin-left: 100px;
   margin-bottom: 100px;
-} 
+}
 
 /* ### 데살토 ### */
 /* 데살토 전체 wrap */
@@ -849,7 +820,8 @@ body {
 }
 
 /* ### 데살토 그리드 ### */
-.desalto_grid {
+.desalto_grid,
+.glas_grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: auto auto auto;
@@ -873,14 +845,6 @@ body {
   overflow: hidden;
   justify-self: center;
   aspect-ratio: 1 / 1.2;
-}
-
-/* 이미지 */
-.desalto_grid > div img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
 }
 
 /* 왼쪽 위 이미지 */
@@ -926,15 +890,6 @@ body {
   padding: 200px 0;
 }
 
-/* ### 글라스 그리드 ### */
-.glas_grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto auto;
-  width: 90%;
-  margin: 0 auto;
-}
-
 /* 글라스 타이틀 */
 .glas_wrap h2 {
   font-size: 5.5rem;
@@ -952,19 +907,11 @@ body {
   aspect-ratio: 1 / 1.2;
 }
 
-/* 이미지 */
-.glas_grid > div img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
 /* 왼쪽 위 텍스트 */
 .glas_grid .grid1 {
   grid-column: 1 / 2;
   grid-row: 1 / 2;
-  justify-self: center; 
+  justify-self: center;
   padding-top: 100px;
 }
 
@@ -973,7 +920,7 @@ body {
   grid-column: 2 / 3;
   grid-row: 1 / 2;
   justify-self: center;
-  
+
 }
 
 /* 왼쪽 아래 이미지 */
@@ -995,7 +942,7 @@ body {
 /* ######################## Be Inspired######################## */
 .inspire {
   width: 100%;
-  padding: 0px 0 400px;
+  padding: clamp(100px, 14vw, 200px) 0 400px;
   color: #fff;
   font-family: "Raleway";
   overflow: hidden;
@@ -1020,6 +967,8 @@ body {
 
 /* 이미지 카드 리스트 */
 .inspire ul {
+  position: relative;
+  touch-action: pan-y;
   display: flex;
   align-items: center;
   gap: 40px;
@@ -1128,7 +1077,7 @@ body {
   border-bottom: #686868 solid 1px;
   width: 300px;
   text-align: center;
-  padding: 15px 0; 
+  padding: 15px 0;
   margin:80px 0 50px;
 }
 
