@@ -229,6 +229,8 @@ document.addEventListener("DOMContentLoaded", function () {
         if (event.pointerId === activePointer) finishDrag(true);
       });
       smallList.addEventListener("lostpointercapture", function (event) {
+        // 터치한 이미지에서 목록으로 캡처가 넘어갈 때 자식의 해제 이벤트는 무시한다.
+        if (event.target !== smallList) return;
         if (event.pointerId === activePointer) finishDrag(true);
       });
       smallList.addEventListener("dragstart", function (event) { event.preventDefault(); });
